@@ -1,0 +1,39 @@
+flowchart TB
+    YOU(["👤 YOU · CEO<br/>direction · approvals · taste"])
+
+    subgraph BRAIN["🧠 CONTROL"]
+        PO["Product Owner<br/>plans · delegates · remembers · digests"]
+        POL["Policy & Rights officer<br/>veto on risky content"]
+    end
+
+    subgraph RESEARCH["🔎 RESEARCH: what to make"]
+        N1["Niche Scout"] <-->|"debate"| N2["Red Team"]
+        A1["Angle Miner<br/>sub-niche → angles → formats"] <--> A2["Outlier Forensics<br/>watches winning videos"]
+    end
+
+    subgraph MAKE["🎬 BATCH FACTORY: make ~10 videos"]
+        W1["Writers' room<br/>research · script · edit · viewer panel"]
+        W2["Pre-production<br/>shot list · archive media · voice · music · motion"]
+        W3["Assembly ⇄ QA<br/>render · check · fix"]
+        W4["Thumbnail lab + titles"]
+        W1 --> W2 --> W3 --> W4
+    end
+
+    subgraph SHIP["📈 PUBLISH & LEARN: 3-4 per month"]
+        P1["Ready shelf → calendar → upload"]
+        P2["Analytics → lessons → better recipes"]
+        P1 --> P2
+    end
+
+    YOU <-->|"PRs on phone"| PO
+    PO --> N1
+    N2 -->|"✅ GATE 1 niche"| A1
+    A2 -->|"✅ GATE 2 ideas"| W1
+    W1 -.->|"✅ GATE 3 scripts"| W2
+    W4 -->|"✅ GATE 4 video + title + thumb"| P1
+    P1 -.->|"✅ GATE 5 publish"| P1
+    P2 -->|"learning loop"| PO
+    POL -.checks.- W1 & W4 & P1
+
+    HUB[["⚙️ STUDIO HUB: queue · workers · quota manager · cache · dashboard"]]
+    HUB -.powers.- MAKE
