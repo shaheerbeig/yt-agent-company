@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Hub</title>
+<meta name="claude:search" content="A control-room dashboard for an AI-run YouTube studio. It shows each agent's status and current job, the decisions waiting on the owner, an activity feed, credit budgets, and a sortable list of niche candidates with scores. Also called an agent board, mission control or ops hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f4,#111315);--panel:light-dark(#ffffff,#1b1e21);--ink:light-dark(#121416,#eef0f2);--mute:light-dark(#5d646b,#9aa3ab);--line:light-dark(#dcdfe2,#2c3135);--deck:#16191c;--deckink:#f4f6f8;--red:#e8251a;--run:#2fbf71;--wait:#ffb020;--idle:light-dark(#b9bfc5,#4a5157)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin-bottom:14px}h3{font-size:17px}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deck{background:var(--deck);color:var(--deckink)}
+.deck .mute{color:#a7b0b8}
+.mute{color:var(--mute)}
+small,.small{font-size:13px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.fig b{display:block;font:700 34px/1 "Inter Tight",sans-serif}
+.fig span{font-size:13px;color:#a7b0b8}
+.ask{margin-top:24px;display:grid;gap:10px}
+.askc{background:var(--red);color:#fff;border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.askc.prep{background:#2a2f33}
+.askc b{font-size:17px}
+.gates{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.gate{padding:6px 12px;border-radius:999px;border:1px solid #3a4146;font-size:13px;color:#c9d0d6}
+.gate.on{background:var(--deckink);color:var(--deck);border-color:var(--deckink);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dept{grid-column:1/-1;font:600 13px Inter;color:var(--mute);margin-top:10px}
+.agent{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.agent:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--wait);outline-offset:2px}
+.agent.off{opacity:.55}
+.agent .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--idle)}
+.running .dot{background:var(--run);box-shadow:0 0 0 4px color-mix(in srgb,var(--run) 25%,transparent)}
+.waiting .dot{background:var(--wait)}
+.done .dot{background:var(--ink)}
+.blocked .dot{background:var(--red)}
+@media(prefers-reduced-motion:no-preference){.running .dot{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 8px transparent}}}
+.st{font-size:13px;color:var(--mute)}
+.last{font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:0;max-height:520px;overflow:auto}
+.feed li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed time{font-size:13px;color:var(--mute)}
+.feed b{font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px}
+button.on{background:var(--ink);color:var(--bg)}
+.meter{margin-bottom:16px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--run)}
+.bar i.hi{background:var(--red)}
+.ms{display:grid;gap:8px}
+.ms div{display:flex;gap:10px;align-items:center}
+.pill{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.done{background:var(--ink);color:var(--bg)}
+.pill.running{background:var(--run);color:#06210f;border-color:var(--run)}
+.pill.next{border-color:var(--wait)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:600}
+tr.top10 td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:12px;max-width:min(640px,92vw);background:var(--panel);color:var(--ink);padding:20px}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band deck"><div class="wrap">
+  <div class="top">
+    <div><h1 id="headline">Studio Hub</h1><p class="mute" id="sub">Loading…</p></div>
+    <p class="small mute" id="stamp"></p>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="gates" id="gates" aria-label="Approval gates"></div>
+  <div class="ask" id="ask"></div>
+</div></header>
+
+<section class="band" id="agents"><div class="wrap">
+  <h2>Agents</h2>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" id="ops"><div class="wrap cols">
+  <div>
+    <h2>Activity</h2>
+    <div class="ctl"><select id="ff" aria-label="Filter by agent"><option value="">All agents</option></select></div>
+    <div class="panel"><ul class="feed" id="feed"></ul></div>
+  </div>
+  <div>
+    <h2>Credits this month</h2>
+    <div class="panel" id="budget"></div>
+    <h2 style="margin-top:28px">Build plan</h2>
+    <div class="panel ms" id="ms"></div>
+  </div>
+</div></section>
+
+<section class="band" id="niches"><div class="wrap">
+  <h2>Niche candidates</h2>
+  <div class="ctl">
+    <button id="nTop" class="on" type="button">Top 10</button>
+    <button id="nBlue" type="button">Blue ocean</button>
+    <button id="nAll" type="button">All</button>
+    <input id="nq" type="search" placeholder="Search niches" aria-label="Search niches">
+  </div>
+  <div class="scroll"><table class="stack" id="nt"><thead><tr>
+    <th><button data-k="name" type="button">Niche</button></th>
+    <th><button data-k="category" type="button">Category</button></th>
+    <th><button data-k="total" type="button">Score /40</button></th>
+    <th><button data-k="rpm_estimate_usd" type="button">RPM est.</button></th>
+    <th>Main risk</th></tr></thead><tbody id="nb"></tbody></table></div>
+  <p class="small mute" id="nnote"></p>
+</div></section>
+
+<dialog id="dlg"><div id="dlgb"></div><form method="dialog"><button type="submit" style="margin-top:14px">Close</button></form></dialog>
+
+<script>
+{
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = ts => { const d = new Date(ts); return isNaN(d) ? '' : d.toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}); };
+const ago = ts => { const m = Math.round((Date.now() - new Date(ts)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m/60) + ' h ago' : Math.round(m/1440) + ' d ago'; };
+
+const ev = D.events.slice().sort((a,b) => a.ts < b.ts ? 1 : -1);
+const lastBy = {};
+for (const e of ev) if (!lastBy[e.agent]) lastBy[e.agent] = e;
+const stateOf = a => { const e = lastBy[a.id]; if (!a.built && !e) return 'planned'; if (!e) return 'idle'; return e.status === 'running' ? 'running' : e.status === 'waiting' ? 'waiting' : e.status === 'blocked' ? 'blocked' : 'done'; };
+const label = {running:'Working', waiting:'Waiting on you', blocked:'Blocked', done:'Idle, last job done', idle:'Idle', planned:'Not built yet'};
+
+const running = D.agents.filter(a => stateOf(a) === 'running');
+const asks = D.decisions.waiting_on_ceo || [];
+const ready = asks.filter(x => x.status === 'ready');
+$('#headline').textContent = ready.length ? ready.length + (ready.length > 1 ? ' decisions need you' : ' decision needs you') : running.length ? running.length + (running.length > 1 ? ' agents at work' : ' agent at work') : 'All quiet';
+$('#sub').textContent = running.length ? 'Now: ' + running.map(a => a.name + ' (' + lastBy[a.id].msg + ')').join(' · ') : 'Nothing running right now.';
+$('#stamp').textContent = 'Snapshot ' + fmt(D.generated) + ' · refreshed after each agent job';
+const built = D.agents.filter(a => a.built).length;
+$('#figs').innerHTML = [[running.length, 'working now'], [built + '/' + D.agents.length, 'agents built'], [ev.length, 'events logged'], [D.niches.length, 'niches found']].map(([v,l]) => `<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+$('#gates').innerHTML = D.gates.map((g,i) => `<span class="gate${i === D.current_gate ? ' on' : ''}">${i+1}. ${esc(g)}</span>`).join('');
+$('#ask').innerHTML = asks.map(x => `<div class="askc${x.status === 'ready' ? '' : ' prep'}"><b>${esc(x.status === 'ready' ? 'Your decision: ' : 'Coming to you: ')}${esc(x.title)}</b><span>${esc(x.detail)}</span></div>`).join('');
+
+let dept = '';
+$('#board').innerHTML = D.agents.map(a => { const s = stateOf(a), e = lastBy[a.id]; const h = a.dept !== dept ? `<div class="dept">${esc(a.dept)}</div>` : ''; dept = a.dept;
+  return h + `<button type="button" class="agent ${s}${a.built ? '' : ' off'}" data-id="${esc(a.id)}"><div class="row"><h3>${esc(a.name)}</h3><span class="dot" aria-hidden="true"></span></div><span class="st">${esc(label[s])}${e ? ' · ' + esc(ago(e.ts)) : ' · ' + esc(a.milestone)}</span><span class="last">${esc(e ? e.msg : a.role)}</span></button>`; }).join('');
+$('#board').addEventListener('click', ev2 => { const b = ev2.target.closest('.agent'); if (!b) return; const a = D.agents.find(x => x.id === b.dataset.id); const mine = ev.filter(e => e.agent === a.id);
+  $('#dlgb').innerHTML = `<h2>${esc(a.name)}</h2><p>${esc(a.role)}</p><p class="small mute">${esc(a.dept)} · ${esc(a.milestone)} · ${a.built ? 'built' : 'not built yet'}</p>` + (mine.length ? '<ul class="feed">' + mine.map(e => `<li><time>${esc(fmt(e.ts))}</time><span>${esc(e.msg)}</span></li>`).join('') + '</ul>' : '<p class="mute">No activity yet.</p>');
+  $('#dlg').showModal(); });
+
+const names = Object.fromEntries(D.agents.map(a => [a.id, a.name]));
+$('#ff').innerHTML += [...new Set(ev.map(e => e.agent))].map(a => `<option value="${esc(a)}">${esc(names[a] || a)}</option>`).join('');
+const feed = () => { const f = $('#ff').value; const rows = ev.filter(e => !f || e.agent === f);
+  $('#feed').innerHTML = rows.length ? rows.map(e => `<li><time>${esc(fmt(e.ts))}</time><span><b>${esc(names[e.agent] || e.agent)}</b> ${esc(e.msg)}</span></li>`).join('') : '<li class="empty">No events.</li>'; };
+$('#ff').addEventListener('change', feed); feed();
+
+$('#budget').innerHTML = D.budget.map(b => { const p = b.cap ? Math.min(100, b.used / b.cap * 100) : (b.used ? 100 : 0);
+  return `<div class="meter"><div class="row" style="display:flex;justify-content:space-between"><b>${esc(b.name)}</b><span>${esc(b.used)} / ${esc(b.cap)}</span></div><div class="bar"><i class="${p > 80 ? 'hi' : ''}" style="width:${p}%"></i></div></div>`; }).join('') + '<p class="small mute">Caps are enforced by the guard. Logged spend only; vidIQ also shows its own balance.</p>';
+$('#ms').innerHTML = D.milestones.map(m => `<div><span class="pill ${esc(m.status)}">${esc(m.status)}</span><span><b>${esc(m.id)}</b> ${esc(m.name)}</span></div>`).join('');
+
+let mode = 'top', key = 'total', dir = -1;
+const nrows = () => { const q = $('#nq').value.toLowerCase();
+  let r = D.niches.filter(n => mode === 'all' || (mode === 'top' ? n.top10 : n.blue_ocean)).filter(n => !q || (n.name + ' ' + n.category + ' ' + (n.one_liner || '')).toLowerCase().includes(q));
+  r.sort((a,b) => { const x = a[key] ?? '', y = b[key] ?? ''; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+  $('#nb').innerHTML = r.length ? r.map((n,i) => `<tr class="${n.top10 ? 'top10' : ''}" data-i="${D.niches.indexOf(n)}" style="cursor:pointer"><td><b>${esc(n.name)}</b><br><span class="small mute">${esc(n.one_liner || '')}</span></td><td>${esc(n.category)}</td><td class="n">${esc(n.total)}</td><td>${esc(n.rpm_estimate_usd ?? '')}</td><td class="small">${esc(n.main_risk || '')}</td></tr>`).join('') : `<tr><td colspan="5" class="empty">${D.niches.length ? 'No niche matches.' : 'The Niche Scout is still researching. Results appear here when it finishes.'}</td></tr>`;
+  $('#nnote').textContent = D.niches.length ? D.niches.length + ' niches from ' + D.niche_file + '. Tap a row for proof channels and example videos. Scores are agent estimates; RPM figures are public estimates, not measured.' : ''; };
+for (const [id, m] of [['#nTop','top'],['#nBlue','blue'],['#nAll','all']]) $(id).addEventListener('click', () => { mode = m; for (const b of ['#nTop','#nBlue','#nAll']) $(b).classList.toggle('on', b === id); nrows(); });
+$('#nq').addEventListener('input', nrows);
+document.querySelectorAll('th button').forEach(b => b.addEventListener('click', () => { dir = key === b.dataset.k ? -dir : (b.dataset.k === 'total' ? -1 : 1); key = b.dataset.k; nrows(); }));
+$('#nb').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const n = D.niches[+tr.dataset.i]; const s = n.scores || {};
+  const safe = u => /^https?:\/\//.test(u || '') ? u : '';
+  $('#dlgb').innerHTML = `<h2>${esc(n.name)}</h2><p>${esc(n.one_liner || '')}</p><p class="small mute">${Object.entries(s).map(([k,v]) => esc(k) + ' ' + esc(v)).join(' · ')}</p>` +
+    (n.proof_channels?.length ? '<h3>Proof channels</h3><ul>' + n.proof_channels.map(c => `<li>${safe(c.url) ? `<a href="${esc(safe(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)} ${c.subs ? '· ' + esc(c.subs) : ''} ${c.note ? '· ' + esc(c.note) : ''}</li>`).join('') + '</ul>' : '') +
+    (n.example_ideas?.length ? '<h3>Example videos</h3><ul>' + n.example_ideas.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') +
+    (n.main_risk ? `<p><b>Main risk:</b> ${esc(n.main_risk)}</p>` : '');
+  $('#dlg').showModal(); });
+if (!D.niches.some(n => n.top10)) { mode = 'all'; $('#nTop').classList.remove('on'); $('#nAll').classList.add('on'); }
+nrows();
+}
+</script>
+</body>
+</html>

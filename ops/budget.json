@@ -1,5 +1,5 @@
 {
-  "_comment": "Monthly credit caps per service. Changing caps = CEO decision (separate PR titled [RULES]). Ledger: ops/ledger/usage-YYYY-MM.jsonl",
+  "_comment": "Monthly credit caps per service. Changing caps = CEO decision (asked in chat). Ledger: ops/ledger/usage-YYYY-MM.jsonl",
   "services": {
     "vidiq": {
       "match": "^mcp__vidIQ__",
