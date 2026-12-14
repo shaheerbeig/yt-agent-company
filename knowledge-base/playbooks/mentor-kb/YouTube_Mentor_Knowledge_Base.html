@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>YouTube Mentor Knowledge Base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --panel:#ffffff; --panel2:#f7f7f5;
+  --ink:#141412; --ink2:#3d3d38; --muted:#6b6b64;
+  --line:#e2e2dc; --line2:#cfcfc6;
+  --red:#c81e1e; --red-soft:#fdeeee;
+  --green:#177245; --green-soft:#e6f4ec;
+  --amber:#9a6a00; --amber-soft:#fdf3d7;
+  --blue:#175cd3; --blue-soft:#eaf1fe;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131311; --bg2:#1a1a18; --panel:#1c1c1a; --panel2:#22221f;
+    --ink:#f2f2ec; --ink2:#d6d6cc; --muted:#a3a398;
+    --line:#33332e; --line2:#45453e;
+    --red:#ff6b6b; --red-soft:#3a1d1d;
+    --green:#4ade80; --green-soft:#173325;
+    --amber:#fbbf24; --amber-soft:#38300f;
+    --blue:#7db4ff; --blue-soft:#1b2c47;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.15;margin:0}
+a{color:var(--blue)}
+.mono{font-family:"IBM Plex Mono",monospace}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Layout */
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;gap:0}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px 28px 24px;border-right:1px solid var(--line)}
+.sidebar .brand{font-family:"Archivo";font-weight:800;font-size:1.05rem;line-height:1.25}
+.sidebar .brand span{color:var(--red)}
+.sidebar .sub{font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.5}
+.navlist{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.navlist a{display:flex;align-items:center;gap:8px;padding:9px 10px;min-height:36px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:.9rem;font-weight:500}
+.navlist a:hover,.navlist a.active{background:var(--bg2);color:var(--ink)}
+.navlist a .n{font-family:"IBM Plex Mono";font-size:.68rem;color:var(--muted);width:20px;flex:none}
+.side-note{margin-top:24px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel2);font-size:.78rem;color:var(--ink2);line-height:1.55}
+.main{padding:32px 36px 80px;min-width:0}
+.mobilebar{display:none}
+
+/* Hero */
+.eyebrow{font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:600}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;letter-spacing:-.01em;margin-top:10px;max-width:16em}
+.hero p.lede{font-size:1.08rem;color:var(--ink2);max-width:44em;margin-top:14px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:32px;border:1px solid var(--line2);border-radius:999px;font-size:.8rem;font-weight:500;color:var(--ink2);background:var(--panel)}
+.chip strong{color:var(--ink)}
+.searchbar{margin-top:22px;display:flex;gap:8px;max-width:560px}
+.searchbar input{flex:1;padding:10px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:.95rem}
+.searchbar input::placeholder{color:var(--muted)}
+.search-count{font-size:.82rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+
+/* Alert */
+.alert{margin-top:28px;border:1.5px solid var(--red);background:var(--red-soft);border-radius:12px;padding:20px 22px}
+.alert .tag{font-family:"IBM Plex Mono";font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.alert h2{font-size:1.3rem;margin-top:8px}
+.alert p{color:var(--ink2);margin:10px 0 0;max-width:52em}
+.alert p strong{color:var(--ink)}
+.alert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.alert-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.alert-box .lbl{font-family:"IBM Plex Mono";font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.alert-box .big{font-family:"Archivo";font-weight:800;font-size:1.5rem;margin-top:4px}
+.alert-box .small{font-size:.85rem;color:var(--ink2);margin-top:2px}
+
+/* Sections */
+section{margin-top:56px;scroll-margin-top:20px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-num{font-family:"IBM Plex Mono";font-size:.8rem;font-weight:600;color:#fff;background:var(--red);border-radius:6px;padding:5px 9px;flex:none;margin-top:3px}
+@media (prefers-color-scheme: dark){ .sec-num{color:#131311} }
+.sec-head h2{font-size:1.65rem;font-weight:800}
+.sec-head p{margin:6px 0 0;color:var(--ink2);max-width:46em}
+h3.subhead{font-size:1.12rem;font-weight:700;margin:30px 0 10px}
+p.body{color:var(--ink2);max-width:48em}
+p.body strong, li strong{color:var(--ink)}
+ul.tight{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+ul.tight li{margin-top:6px;max-width:48em}
+.src{font-size:.78rem;color:var(--muted)}
+.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.verified{font-family:"IBM Plex Mono";font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--green-soft);color:var(--green);vertical-align:2px;white-space:nowrap}
+.index-tag{font-family:"IBM Plex Mono";font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--amber-soft);color:var(--amber);vertical-align:2px;white-space:nowrap}
+.official-tag{font-family:"IBM Plex Mono";font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue);vertical-align:2px;white-space:nowrap}
+
+/* Cards & grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:18px}
+.card h3{font-size:1.02rem;font-weight:700}
+.card p{color:var(--ink2);font-size:.93rem;margin:8px 0 0}
+.card .who{font-family:"IBM Plex Mono";font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rank{display:flex;gap:14px;border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel);margin-top:12px}
+.rank .rnum{font-family:"Archivo";font-weight:800;font-size:1.6rem;color:var(--red);flex:none;width:38px}
+.rank h3{font-size:1.05rem}
+.rank p{color:var(--ink2);font-size:.93rem;margin:6px 0 0;max-width:52em}
+.pill{display:inline-block;font-family:"IBM Plex Mono";font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:10px}
+.pill.go{background:var(--green-soft);color:var(--green)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.stop{background:var(--red-soft);color:var(--red)}
+
+/* Tables */
+.tbl-wrap{margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{font-family:"IBM Plex Mono";font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--muted);background:var(--panel2);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--ink)}
+td.num, th.num{font-family:"IBM Plex Mono";font-size:.85rem;white-space:nowrap}
+.go-t{color:var(--green);font-weight:600}
+.warn-t{color:var(--amber);font-weight:600}
+.stop-t{color:var(--red);font-weight:600}
+
+/* Scorecard */
+.scorecard{border:1.5px solid var(--ink);border-radius:12px;padding:20px 22px;margin-top:18px;background:var(--panel)}
+.scorecard h3{font-size:1.1rem}
+.scorecard>p{color:var(--ink2);font-size:.92rem;margin-top:6px;max-width:48em}
+.check-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.check-row .ct{font-weight:600;font-size:.95rem}
+.check-row .cd{font-size:.85rem;color:var(--ink2);margin-top:2px;max-width:40em}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;min-height:38px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"].b-go{background:var(--green);border-color:var(--green);color:#fff}
+.seg button[aria-pressed="true"].b-warn{background:var(--amber);border-color:var(--amber);color:#fff}
+.seg button[aria-pressed="true"].b-stop{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){ .seg button[aria-pressed="true"]{color:#131311} }
+.verdict{margin-top:16px;border-radius:8px;padding:16px 18px;background:var(--panel2);border:1px solid var(--line);display:none}
+.verdict.show{display:block}
+.verdict .v-big{font-family:"Archivo";font-weight:800;font-size:1.25rem}
+.verdict p{margin:4px 0 0;color:var(--ink2);font-size:.92rem}
+
+/* Ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.rung{border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:8px;padding:14px;background:var(--panel)}
+.rung.hot{border-top-color:var(--red)}
+.rung .rn{font-family:"IBM Plex Mono";font-weight:600;font-size:1.3rem}
+.rung .rt{font-weight:700;font-size:.92rem;margin-top:4px}
+.rung p{font-size:.83rem;color:var(--ink2);margin:6px 0 0}
+
+/* Funnel */
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.fstep{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--red-soft)}
+.fstep .fl{font-family:"IBM Plex Mono";font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--red);font-weight:600}
+.fstep .ft{font-weight:700;margin-top:4px;font-size:.95rem}
+.fstep p{font-size:.85rem;color:var(--ink2);margin:4px 0 0}
+
+/* Details */
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin-top:10px}
+details summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary .cn{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--red);font-weight:600;flex:none}
+details .dbody{padding:0 18px 16px;color:var(--ink2);font-size:.93rem}
+details .dbody strong{color:var(--ink)}
+
+/* Mentors */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{font:inherit;font-size:.85rem;font-weight:600;padding:8px 16px;min-height:38px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.mentor{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel)}
+.mentor h3{font-size:1.05rem}
+.mentor .role{font-size:.82rem;color:var(--muted);margin-top:2px}
+.mentor p{font-size:.9rem;color:var(--ink2);margin:10px 0 0}
+.mentor .start{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2);font-size:.85rem;color:var(--ink2)}
+.mentor .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.mtag{font-family:"IBM Plex Mono";font-size:.65rem;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+.mentor.hidden,.card.hidden,.rank.hidden,[data-search].hidden{display:none}
+
+.callout{border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel2);padding:16px 18px;margin-top:16px}
+.callout .cl{font-family:"IBM Plex Mono";font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.callout p{margin:6px 0 0;color:var(--ink2);font-size:.93rem}
+.callout p strong{color:var(--ink)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;font-size:.82rem;color:var(--muted);max-width:52em}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{padding:22px 18px 64px}
+  .mobilebar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 0}
+  .mobilebar a{flex:none;display:inline-flex;align-items:center;padding:8px 14px;min-height:38px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);text-decoration:none;font-size:.85rem;font-weight:500;background:var(--panel)}
+  .grid2,.grid3,.mentor-grid,.alert-grid,.ladder,.funnel{grid-template-columns:1fr}
+  .check-row{grid-template-columns:1fr}
+  table{font-size:.82rem}
+  th,td{padding:9px 10px}
+  td.num,th.num{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="mobilebar" aria-label="Sections">
+  <a href="#verdict">Verdict</a><a href="#find">Find</a><a href="#validate">Validate</a><a href="#test">Test</a><a href="#packaging">Packaging</a><a href="#formats">Formats</a><a href="#zero">0 Views</a><a href="#ypp">YPP &amp; Pakistan</a><a href="#contradictions">Contradictions</a><a href="#mentors">Mentors</a><a href="#open">Open Questions</a>
+</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Mentor Knowledge<br>Base <span>— YouTube</span></div>
+    <div class="sub">Lessons combined from verified YouTube mentors, organised by topic. Source of truth for the 90-day YouTube-only lock: 5 Dec 2026 – 5 Mar 2027.</div>
+    <nav class="navlist" aria-label="Sections">
+      <a href="#verdict"><span class="n">01</span>The verdict</a>
+      <a href="#find"><span class="n">02</span>Find a niche</a>
+      <a href="#validate"><span class="n">03</span>Validate it</a>
+      <a href="#test"><span class="n">04</span>Test it</a>
+      <a href="#packaging"><span class="n">05</span>Titles, hooks, retention</a>
+      <a href="#formats"><span class="n">06</span>Formats &amp; angles</a>
+      <a href="#zero"><span class="n">07</span>0 views &amp; mistakes</a>
+      <a href="#ypp"><span class="n">08</span>YPP &amp; Pakistan</a>
+      <a href="#contradictions"><span class="n">09</span>Where mentors disagree</a>
+      <a href="#mentors"><span class="n">10</span>Mentor directory</a>
+      <a href="#open"><span class="n">11</span>Open questions</a>
+      <a href="#sources"><span class="n">12</span>Sources</a>
+    </nav>
+    <div class="side-note"><strong>How to read the tags</strong><br>
+      <span class="official-tag">OFFICIAL</span> YouTube policy, not opinion.<br><br>
+      <span class="verified">VERIFIED LIVE</span> Source opened and read on 5 Dec 2026.<br><br>
+      <span class="index-tag">INDEX</span> Search snippet or secondary summary — treat with more caution.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="eyebrow">Source of truth · Researched 5 Dec 2026</div>
+      <h1>What the mentors actually teach — combined, checked, and flagged where they disagree.</h1>
+      <p class="lede">Built from Ammar Nisar, Think Media, Nick Nimmin, vidIQ, Roberto Blake, Derral Eves, TubeBuddy, Matt Par and the 2026-verified faceless educators. Every number carries its source. Mentor opinion is never presented as YouTube policy — official rules are tagged and kept separate.</p>
+      <div class="meta-row">
+        <span class="chip"><strong>90-day lock</strong> 5 Dec 2026 – 5 Mar 2027</span>
+        <span class="chip"><strong>Audience</strong> USA / UK, English, faceless</span>
+        <span class="chip"><strong>Budget</strong> PKR 5,000–10,000 / month</span>
+        <span class="chip"><strong>Time</strong> 2–3 h weekdays · 4–5 h weekends</span>
+      </div>
+      <div class="searchbar">
+        <input type="search" id="kb-search" placeholder="Search this base — try “outlier”, “CTR”, “baby”, “0 views”…" aria-label="Search the knowledge base">
+      </div>
+      <div class="search-count" id="search-count" aria-live="polite"></div>
+    </div>
+
+    <div class="alert" data-search="ypp partner program 8000 watch hours february 2027 deadline terms">
+      <div class="tag">Read this first — time-sensitive</div>
+      <h2>YouTube doubles the Partner Program bar on 1 Feb 2027 — inside your 90-day lock.</h2>
+      <p>Announced on YouTube's Official Blog on 10 Aug 2026, with operational detail on YouTube's separate “Changes to the YouTube Partner Program” Help page (reported by Search Engine Journal and Sirency, linked below): new applicants from 1 Feb 2027 need <strong>8,000 qualified watch hours</strong> (was 4,000) or <strong>20 million qualified Shorts views</strong> (was 10M). A channel started 5 Dec 2026 will almost certainly apply under the new bar. That makes <strong>long-form the monetisation route</strong>, with Shorts as discovery only — Shorts-feed views do not count toward watch hours.</p>
+      <div class="alert-grid">
+        <div class="alert-box"><div class="lbl">Until 31 Jan 2027</div><div class="big">4,000 hrs / 10M</div><div class="small">1,000 subs + 4,000 watch hours in 12 months, or 10M Shorts views in 90 days.</div></div>
+        <div class="alert-box"><div class="lbl">From 1 Feb 2027</div><div class="big">8,000 hrs / 20M</div><div class="small">Subs unchanged at 1,000. Existing partners keep status but must accept updated terms by 31 Jan 2027.</div></div>
+      </div>
+      <p><strong>Two warnings:</strong> the main YPP overview page fetched on 5 Dec 2026 still showed the old figures in its body text — verify in YouTube Studio &gt; Earn before planning. And YouTube has <strong>not</strong> published what happens to applications still pending on 1 Feb 2027. Do not treat 31 Jan as a guaranteed “apply by” deadline — that claim is unverified creator inference (see Contradiction 11).</p>
+      <p class="src">Sources: <a href="https://www.sirency.com/blog/youtube-monetization-changes-2027">SirenCY — Monetization Changes 2027</a> · <a href="https://www.searchenginejournal.com/youtube-updates-partner-program-terms-shorts-payout-rules/585331/">Search Engine Journal</a> · <a href="https://support.google.com/youtube/answer/72851">YouTube Help — YPP eligibility</a> <span class="official-tag">OFFICIAL</span></p>
+    </div>
+
+    <!-- 01 VERDICT -->
+    <section id="verdict" data-search="verdict ranking psychology stickman relationship baby scolding dad interests ranked">
+      <div class="sec-head"><span class="sec-num">01</span><div><h2>The verdict on your four interests</h2><p>Ranked by the evidence in this base — proven channels, RPM estimates, production cost, and policy risk. Not by hype.</p></div></div>
+
+      <div class="rank"><div class="rnum">1</div><div>
+        <h3>Psychology / self-improvement — stickman</h3>
+        <p>Strongest fit. Proven stickman channels exist (Psychology Insight, StickFigure Explains, Revers Hub), the topics are evergreen, US/UK long-form RPM estimates run <strong>$4–$10</strong>, production is cheap, and narration carries the video — no face, no expensive footage.</p>
+        <span class="pill go">CORE NICHE — GO</span>
+        <p class="src">RPM: <a href="https://faceless.my/niches/faceless-psychology-channel/">faceless.my</a> · <a href="https://autober.net/niches">Autober</a> <span class="index-tag">INDEX</span> — estimates, never guarantees.</p>
+      </div></div>
+
+      <div class="rank"><div class="rnum">2</div><div>
+        <h3>Relationship psychology</h3>
+        <p>Same engine, similar audience. RPM estimates <strong>conflict directly</strong>: $3–$8 (Autober) vs $8–$20 claimed (FluxNote). Plan on $3–$8; treat $8–$20 as unverified. One hard rule: narrating Reddit posts (r/relationships, r/AmItheAsshole) verbatim is exactly what the reused-content policy catches — stories must be rewritten with original commentary.</p>
+        <span class="pill go">STRONG SECOND ANGLE</span>
+        <p class="src"><a href="https://fluxnote.io/guides/faceless-youtube-channel-relationship-advice">FluxNote guide</a> <span class="index-tag">INDEX</span> · Conflict flagged in §09.</p>
+      </div></div>
+
+      <div class="rank"><div class="rnum">3</div><div>
+        <h3>Stickman survival / “what if” stories</h3>
+        <p>Proven template: second-person, disaster + days + place (“Zombie Outbreak: 30 Days Locked Inside a Supermarket” — 3.2M views on a 56.7K-sub channel). Works as a second format inside the same channel family, with Shorts cut from each long video.</p>
+        <span class="pill go">PROVEN FORMAT — TEST IT</span>
+        <p class="src"><a href="https://stickreel.com/faceless-youtube-channel-ideas">StickReel — 7 faceless ideas with real examples</a> <span class="verified">VERIFIED LIVE</span></p>
+      </div></div>
+
+      <div class="rank"><div class="rnum">4</div><div>
+        <h3>Baby scolding dad cartoon</h3>
+        <p>A real Shorts trend — role reversal, baby as boss/judge, warm payoff. But it carries the <strong>highest risk in this base</strong>: animated baby characters are a signal YouTube uses to auto-classify a channel as Made for Kids (comments, end screens and personalised ads off; RPM ~$1–$3), the same-situation-same-outcome template is what the repetitive/inauthentic-content rule targets, and <strong>no mentor teaches it as a curriculum niche</strong>. Use it only as a Shorts test angle inside a family-comedy-for-adults channel — never as the core long-form niche.</p>
+        <span class="pill stop">TEST ANGLE ONLY — HIGH RISK</span>
+        <p class="src">Examples: <a href="https://www.youtube.com/shorts/cDV2IWm2Ufc">Daddy Mommy &amp; Me</a> · <a href="https://www.youtube.com/shorts/vgscqoS6iLE">Baby Boss FIRES His Dad</a> <span class="index-tag">INDEX</span> · Made-for-Kids risk in §08.</p>
+      </div></div>
+
+      <div class="callout"><div class="cl">Budget reality</div>
+        <p>PKR 5,000–10,000/month covers <strong>one paid tool at most</strong> — vidIQ Boost ($19/mo) or 1of10 Basic ($19/mo), both ~US$19 as reported Nov 2026. Everything else in this base is free: YouTube autocomplete, the Studio Research tab, manual outlier checks, CapCut free, and YouTube's own free Test &amp; Compare. Do <strong>not</strong> buy TubeBuddy Legend (~$29.99/mo reported) for A/B testing — YouTube's free native tool does titles and thumbnails now.</p>
+      </div>
+    </section>
+
+    <!-- 02 FIND -->
+    <section id="find" data-search="find niche discovery method autocomplete audience problem competitor research account 20 titles">
+      <div class="sec-head"><span class="sec-num">02</span><div><h2>Find a niche — the convergent method</h2><p>vidIQ, Nick Nimmin, Think Media, 1of10, OutlierKit and Ammar Nisar teach different flavours of the same thing: start from an audience and a proven outlier, never from a “best niches” list.</p></div></div>
+
+      <div class="grid2">
+        <div class="card" data-search="think media one sentence audience problem format narrow deep">
+          <div class="who">Think Media / Sean Cannell</div>
+          <h3>One sentence, or it's not a niche</h3>
+          <p>A channel must be describable in one sentence: <strong>specific audience + specific problem + specific format</strong>. “Go narrow and deep” — one medication, one regional fishing technique beats a broad category every time.</p>
+          <p class="src"><a href="https://pod.wave.co/podcast/the-think-media-podcast/474-dont-start-youtube-like-everyone-else-my-2026-strategy">Think Media Podcast Ep. 474 — 2026 strategy</a> <span class="index-tag">INDEX</span></p>
+        </div>
+        <div class="card" data-search="nick nimmin search intent solve problems autocomplete google trends comments">
+          <div class="who">Nick Nimmin · via vidIQ</div>
+          <h3>Search intent first</h3>
+          <p>“When you're thinking of search, you've got to think of intent of the viewer, what are people actually searching for that I can make content for?… The path there is to solve people's problems.” Method: YouTube autocomplete, Google Trends, repeated questions in comments, Studio Research/Trends.</p>
+          <p class="src"><a href="https://vidiq.com/how-to-get-more-views-on-youtube/">vidIQ — How to Get More Views in 2026</a> <span class="verified">VERIFIED LIVE</span></p>
+        </div>
+        <div class="card" data-search="vidiq four questions 30 50 ideas smaller channels evidence enjoy">
+          <div class="who">vidIQ</div>
+          <h3>The 4 pre-commitment questions</h3>
+          <p>1) Can I produce <strong>30–50 useful video ideas</strong> for this audience? 2) Is there evidence people want these topics? 3) Are <strong>smaller channels</strong> succeeding with related content? 4) Do I enjoy it enough to keep improving? A specific promise (“kettlebell workouts for people over 40”) gives YouTube a clear viewer; “fitness” gives it nothing.</p>
+          <p class="src"><a href="https://vidiq.com/how-to-get-more-views-on-youtube/">vidIQ</a> <span class="verified">VERIFIED LIVE</span></p>
+        </div>
+        <div class="card" data-search="ammar nisar niche research classes urdu demand competition geography monetisation timing jump">
+          <div class="who">Ammar Nisar · Pakistan, Urdu/Hindi</div>
+          <h3>Niche research as a multi-class subject</h3>
+          <p>His reported curriculum puts core concepts <em>before</em> niche research (Classes 3–4), then Niche Research Parts 1–3 (Classes 5–7), then a dedicated class on <strong>when to jump on a niche</strong> (Class 8). Evaluation factors: audience demand, competition, content volume, recent channel performance, video formats, <strong>viewer geography</strong>, monetisation potential, production difficulty, content availability, long-term growth. His timing rule: “a niche should not be selected only because another creator is earning from it.”</p>
+          <p class="src"><a href="https://coursehit.com/ammar-nisar-youtube-automation-course">CourseHit summary of Ammar's course</a> <span class="verified">VERIFIED LIVE</span> — secondary aggregator; curriculum is <em>reported</em>, not verified from his own channel. No numeric thresholds were found — see §11.</p>
+        </div>
+        <div class="card" data-search="derral eves content buckets audience development ideal viewer competition gaps">
+          <div class="who">Derral Eves · The YouTube Formula</div>
+          <h3>Audience first, then 3–5 content buckets</h3>
+          <p>Identify the ideal viewer (demographics, psychographics, viewing behaviour), study competitors for what works and where the gaps are, then define <strong>3–5 recurring content buckets</strong> the audience actually wants.</p>
+          <p class="src"><a href="https://www.uscreen.tv/blog/youtube-success-derral-eves/">Uscreen — Derral Eves on YouTube success</a> <span class="index-tag">INDEX</span></p>
+        </div>
+        <div class="card" data-search="roberto blake audience avatar pain points goals pillars storytelling">
+          <div class="who">Roberto Blake</div>
+          <h3>Build the audience avatar</h3>
+          <p>An imaginary ideal viewer: what they value, demographics, geography, age, pain points, goals. Write ideas, target sponsors and align content to that avatar. Pillars: storytelling, emotional connection, variety <em>within</em> the pillars.</p>
+          <p class="src"><a href="https://www.youtube.com/watch?v=oNGvHztJKaw">“Find Your Niche and FINALLY Beat the Algorithm”</a> <span class="index-tag">INDEX</span> — via AI summary, treat with caution.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Outlier-first discovery (1of10 / FacelessCampus method)</h3>
+      <ul class="tight">
+        <li>List the <strong>top 10 competitor channels</strong> in the niche. Sort each channel's uploads by Popular and by views/hour.</li>
+        <li>Build a <strong>format inventory</strong>, not a title list: count which formats repeat across several channels (“I tried X for 30 days”, “X explained in plain language”, “beginner vs pro”, “the mistake everyone makes with Y”).</li>
+        <li>A format that beats usual views on <strong>several</strong> channels is a pattern. One that worked once on one channel is a spike.</li>
+        <li>Use a <strong>separate research account</strong> that only clicks faceless videos, so your homepage shows the niche — not your personal taste.</li>
+      </ul>
+      <p class="src">Source: <a href="https://facelesscampus.com/learn/youtube-outlier-and-competitor-research/">FacelessCampus — outlier &amp; competitor research</a> <span class="index-tag">INDEX</span></p>
+
+      <div class="callout"><div class="cl">The 20-title test</div>
+        <p>Before committing to a niche, <strong>write 20 video titles</strong>. If you run dry at 12, the niche is too narrow — pick a wider angle. If all 20 sound like the same video, YouTube may agree with you (that's the repetitive-content risk). Converges with vidIQ's 30–50 idea test.</p>
+        <p class="src"><a href="https://shortscrafter.com/blog/stick-figure-youtube-channel">ShortsCrafter — stick figure channel guide</a> <span class="verified">VERIFIED LIVE</span></p>
+      </div>
+
+      <h3 class="subhead">Angles inside one niche — Think Media's 4 format machines</h3>
+      <div class="grid2">
+        <div class="card"><h3>How-To</h3><p>Evergreen and searchable — but saturated. Search intent carries it.</p></div>
+        <div class="card"><h3>How I</h3><p>Personal story and results. Your own journey as the proof.</p></div>
+        <div class="card"><h3>How They</h3><p>Someone else's story — borrowed credibility when you have no results yet.</p></div>
+        <div class="card"><h3>I Tried</h3><p>An experiment. “Document, don't create” — the equaliser for new creators with no case studies.</p></div>
+      </div>
+      <p class="body" style="margin-top:14px">For stickman, angles are <strong>title templates</strong>, not topics: “Zombie outbreak: 30 days locked inside a ___”, “Psychology of people who ___”, “How to actually ___ in N minutes”. Full angle list in §06.</p>
+    </section>
+
+    <!-- 03 VALIDATE -->
+    <section id="validate" data-search="validate validation outlier median demand supply competition go no-go scorecard vidiq niche finder rpm">
+      <div class="sec-head"><span class="sec-num">03</span><div><h2>Validate it — before you make a single video</h2><p>The outlier is the central signal every mentor uses: a video's views compared to <em>its own channel's</em> usual views. Never compare a video to another channel's subscribers.</p></div></div>
+
+      <h3 class="subhead">Why views-vs-subscribers misleads</h3>
+      <p class="body">A 200K-view video means little on a 2M-sub channel; on a 500-sub channel it means viewers wanted that subject badly. Nick Nimmin's own teardown makes the point: 933K subs, but median long-form views of <strong>4.6K</strong> — “subscriber count tells you about the past; the median tells you about now.” Always use the channel's <strong>median of its last 10–15 videos</strong>, never the average.</p>
+      <p class="src">Source: <a href="https://PimpMyViews.com/blog/youtube-channel-teardown-outliers">PimpMyViews — channel teardown</a> <span class="index-tag">INDEX</span></p>
+
+      <h3 class="subhead">Outlier definitions disagree — pick one bar and keep it constant</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Method</th><th>Outlier definition</th><th>Pass bar</th></tr>
+        <tr><td><strong>Manual</strong> (WhatBlag / FacelessCampus)</td><td>Video views ÷ channel's <strong>median</strong> of last 10–15 videos</td><td class="num">≥ 3×</td></tr>
+        <tr><td><strong>vidIQ</strong></td><td>Views ÷ channel's usual</td><td class="num">flags 5×+</td></tr>
+        <tr><td><strong>1of10</strong> (Nate Curtiss filter)</td><td>Last 6 months, ≥50,000 views, ≥10 min long</td><td class="num">≥ 2×</td></tr>
+        <tr><td><strong>ViralShooter / 1of10 tab</strong></td><td>Last 30 days; must also clear 100K views (long) / 500K (Short)</td><td class="num">≥ 10×</td></tr>
+        <tr><td><strong>OutlierKit</strong></td><td>Small-channel outlier rate across the niche</td><td class="num">≥ 50% of channels &lt;20K subs have a ≥3× video</td></tr>
+      </table></div>
+      <p class="body" style="margin-top:10px">The principle is unanimous; the number is a tool setting. This base uses <strong>3×</strong>, per the manual method. Worked example from OutlierKit: a 549-subscriber channel with a 5,975-view video = a <strong>23.2×</strong> outlier. Warning: views far ahead of subs can be paid promotion — exclude those videos.</p>
+
+      <div class="scorecard" data-search="scorecard interactive go no-go check demand competition outlier monetisation sponsor">
+        <h3>Run the check yourself — OutlierKit's 5-check scorecard</h3>
+        <p>Tap a verdict for each check, based on a niche you're researching. The decision rule is OutlierKit's own: <strong>demand and small-channel outlier rate carry a veto</strong> — if either is a no-go, the niche is a no-go no matter what else passes. The author states these are his working rules of thumb, <em>not</em> industry standards.</p>
+        <div id="checks"></div>
+        <div class="verdict" id="verdict-box" role="status"></div>
+        <p class="src" style="margin-top:12px">Source: <a href="https://alpha.outlierkit.com/resources/validate-youtube-niche-for-client/">OutlierKit — Validate a YouTube Niche</a> <span class="verified">VERIFIED LIVE</span></p>
+      </div>
+
+      <h3 class="subhead">vidIQ Niche Finder (free, no account)</h3>
+      <p class="body">Viability score 0–100 = <strong>40% inverted competition + 40% growth potential + 20% monetisation</strong>. Bands: viability <strong>≥75 strong</strong>, 50–74 mixed, &lt;50 limited · demand ≥70 high, 40–69 moderate · competition &lt;40 low, 40–69 medium, ≥70 high · monetisation (0–10 scale) ≥7 high. Estimated RPM is US long-form; Shorts are modelled at just <strong>2% of the long-form rate</strong>. Compare 2–3 ideas and pick steady demand with matchable competition. Note: vidIQ's demand score is <em>relative</em> (0–100), not a monthly search count — never quote it as search volume.</p>
+      <p class="src">Source: <a href="https://vidiq.com/youtube-niche-finder/">vidIQ Niche Finder</a> <span class="index-tag">INDEX</span></p>
+
+      <h3 class="subhead">Pass / fail summary</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Check</th><th>Pass</th><th>Fail</th></tr>
+        <tr><td>vidIQ viability</td><td class="go-t">≥ 75</td><td class="stop-t">&lt; 50</td></tr>
+        <tr><td>Small channels with a ≥3× outlier</td><td class="go-t">≥ 50% of channels &lt;20K subs</td><td class="stop-t">&lt; 25%</td></tr>
+        <tr><td>Demand (OutlierKit)</td><td class="go-t">3+ search terms &gt;1,000/month</td><td class="stop-t">Nothing &gt;500/month</td></tr>
+        <tr><td>Competition (OutlierKit)</td><td class="go-t">Top 15 mostly &lt;20K subs, none &gt;100K</td><td class="stop-t">Top all &gt;500K, no small channel active</td></tr>
+        <tr><td>Title test</td><td class="go-t">20 titles written easily</td><td class="stop-t">Dry at 12</td></tr>
+        <tr><td>Idea test (vidIQ)</td><td class="go-t">30–50 ideas possible</td><td class="stop-t">No</td></tr>
+      </table></div>
+
+      <h3 class="subhead">RPM — estimates only, and they follow the <em>viewer</em></h3>
+      <p class="body">RPM follows the <strong>viewer's country, not the creator's</strong>. Pakistani audience ≈ $0.20–$1 per 1,000 views; mostly US/UK/CA English ≈ $5–$12; US/UK high-value niches $12–$25+. That is the entire economic case for English, US/UK-targeted content from Pakistan. YouTube publishes no per-view rate — every figure below is a secondary model or a creator claim.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Niche (US/UK long-form)</th><th>Estimate</th><th>Trust note</th></tr>
+        <tr><td>Psychology</td><td class="num">$4 – $10</td><td>Two sources agree on the range</td></tr>
+        <tr><td>Dark psychology, 8–20 min</td><td class="num">$4.58 – $8.40</td><td>Model-generated — loosest estimate in this base</td></tr>
+        <tr><td>Relationships</td><td class="num">$3 – $8 <span class="warn-t">vs $8 – $20 claimed</span></td><td>Direct conflict — plan on $3–$8 (§09)</td></tr>
+        <tr><td>Investing / personal finance (vidIQ model)</td><td class="num">$4.80 – $12.80</td><td>Stated model, Oct 2026. A $25–$60 roundup claim conflicts — don't plan on it</td></tr>
+        <tr><td>Made-for-Kids content</td><td class="num">$1 – $3</td><td>Structurally lower vs $5–$15 general audience</td></tr>
+        <tr><td>Shorts (dark psychology)</td><td class="num">$0.08 – $0.14</td><td>Discovery money, not living money</td></tr>
+      </table></div>
+      <p class="src">Sources: <a href="https://tubemind.io/blog/youtube-rpm-in-pakistan-2026">TubeMind — RPM in Pakistan 2026</a> · <a href="https://vidiq.com/youtube-niches/investing/">vidIQ — investing niche</a> · <a href="https://aiearnermaker.com/youtube-niches/dark-psychology-and-mindset">AIEarnerMaker</a> <span class="index-tag">INDEX</span></p>
+    </section>
+
+    <!-- 04 TEST -->
+    <section id="test" data-search="test testing how many videos 33 rule kill continue pivot batches shorts long-form cadence thresholds impressions">
+      <div class="sec-head"><span class="sec-num">04</span><div><h2>Test it — batches, ladders, and the kill decision</h2><p>“How many videos before I judge?” is the most-quantified disagreement in this whole base. The resolution: different numbers measure different things.</p></div></div>
+
+      <div class="tbl-wrap"><table>
+        <tr><th>Creator</th><th class="num">Number</th><th>What it actually measures</th></tr>
+        <tr><td>Adam Ivy</td><td class="num">6</td><td>Video where YouTube worked out his audience cluster (earlier videos 100–300 views; video 6 jumped to 20K+)</td></tr>
+        <tr><td>Caleb Boxx</td><td class="num">10 → 15</td><td>First 10 normally get 10–100 views. Judge at 15: ~5,000 views on every other video, or quality/niche is off</td></tr>
+        <tr><td>Steffen Miro</td><td class="num">15</td><td>Any good niche should blow up within 15; if it flatlines, stop and go back to niche research</td></tr>
+        <tr><td>Romayroh</td><td class="num">15–20</td><td>Over 100,000 impressions = YouTube picked the channel up; under that, start a new channel</td></tr>
+        <tr><td><strong>Matt Par</strong></td><td class="num"><strong>33</strong></td><td>One video takes off on average inside the first 33 — the “33 rule”</td></tr>
+        <tr><td>Paddy Galloway</td><td class="num">30–50</td><td>At 1–2/week — the establishment / skill phase</td></tr>
+        <tr><td>Fabio Morena</td><td class="num">50</td><td>2/week for 6 months. No 100K-view video by then = something is wrong</td></tr>
+        <tr><td>Roberto Blake · Colin and Samir</td><td class="num">100</td><td>Enough data / truly develop a style. Biggest YouTubers had &lt;5,000 subs after their first 100</td></tr>
+      </table></div>
+      <p class="src">Corpus of 955 strategy videos, Oct 2026: <a href="https://becomeviral.com/blog/how-many-videos-before-youtube-channel-takes-off">BecomeViral — How Many Videos Before a Channel Takes Off?</a> <span class="verified">VERIFIED LIVE</span></p>
+
+      <h3 class="subhead">Your ladder for the 90-day lock</h3>
+      <p class="body">The 48-creator consensus in that corpus: <strong>do not judge a channel before 30–50 videos</strong>, and think in batches of 5–10 — never react emotionally to one video. Scaled to 90 days, the ladder is:</p>
+      <div class="ladder">
+        <div class="rung"><div class="rn">&lt;10</div><div class="rt">Keep uploading</div><p>No judgement. The first ~10 videos are calibration — YouTube is learning who the channel is for.</p></div>
+        <div class="rung hot"><div class="rn">10</div><div class="rt">First review</div><p>A few videos over 1,000 views = moderate signal, continue to 20–30. <strong>Nothing over 100 views = concerned — fix the content before spending more.</strong> Nothing over 1,000 <em>impressions</em> = possible account trust problem (Arnas).</p></div>
+        <div class="rung hot"><div class="rn">20–30</div><div class="rt">The decision point</div><p>Still nothing working = the pivot question. Check the kill test below before deciding it's the niche.</p></div>
+        <div class="rung"><div class="rn">33–50</div><div class="rt">Niche verdict</div><p>Matt Par's 33 and Fabio's 50 live here. 90% of creators quit within the first 20 (Dave Jeltema) — the ladder exists so you don't.</p></div>
+      </div>
+      <div class="callout"><div class="cl">Videos can take months</div>
+        <p>One documented video sat ~4 months, another ~100 days, then did 300K views in a day. Evergreen videos can take <strong>6 months</strong> to pick up. A flat first week is not a verdict — and the median long-form video gets only <strong>234 views in its first week</strong> (vidIQ analysis of 38.2M videos), with 70.1% getting under 1,000.</p>
+        <p class="src"><a href="https://vidiq.com/blog/post/increase-youtube-views/">vidIQ — Why Are My Videos Not Getting Views?</a> <span class="verified">VERIFIED LIVE</span></p>
+      </div>
+
+      <h3 class="subhead">Kill vs continue — run this test, not a gut feeling</h3>
+      <ul class="tight">
+        <li><strong>Fabio Morena:</strong> after 50, check whether <em>competitors in the same niche still pull views</em>. If yes — your videos are the problem. If no — pivot.</li>
+        <li><strong>Matt Par:</strong> if an evergreen niche has proven channels and you see no traction, <strong>change the content type inside the niche, not the niche</strong>. “Pulling the plug on a type of content” was his biggest growth lever.</li>
+        <li><strong>Aprilynne Alter:</strong> 50 failures in the same lane = make a new hypothesis.</li>
+        <li><strong>BecomeViral's plain version:</strong> “Are people starting 3 months ago and making 30k a month, and their videos suck? If so, it's a skill issue. Are there no new channels, and the biggest channels barely making 30k a month? Then it's probably not a good niche.”</li>
+        <li><strong>Sunk-cost warning:</strong> “What you don't gain in money you gain in experience… If you lose the obsession after 20 or 30 videos, maybe go start another channel.”</li>
+      </ul>
+
+      <h3 class="subhead">Shorts vs long-form — different jobs, different tests</h3>
+      <ul class="tight">
+        <li><strong>Long-form</strong> earns watch hours (YPP) and mid-roll ads. <strong>Shorts</strong> are discovery. Shorts-feed views do <strong>not</strong> count toward the 4,000/8,000 watch hours <span class="official-tag">OFFICIAL</span>.</li>
+        <li><strong>Shorts judgement point — flagged conflict:</strong> Biolinky says judge at <strong>20–30 Shorts</strong>, not 10 (3–5/week; the 20th Short regularly outperforms the first by 10×+). Sydium claims <strong>200+</strong> before the algorithm consistently recognises the niche. The 200 figure is a single-guide outlier claim — <strong>do not plan a 200-Short test</strong> inside 90 days at 2–3 h/day. Use 20–30.</li>
+        <li><strong>Ratio (AIR, 18,000 channels, Mar 2025–Mar 2026):</strong> optimal Shorts share is <strong>25–40% of uploads</strong> (~1–2 Shorts/week alongside long-form). Above 55% Shorts crowds out long-form; below 10% is essentially long-only. Mixing helped subs in fitness/food/business/education; it flipped in gaming/science/entertainment at scale. Correlational, not causal.</li>
+        <li><strong>Shorts signals</strong> are swipe-away rate and watch-through, not CTR. Best Shorts run 20–45s (Sydium). A Short must serve the <strong>same audience and promise</strong> as the long-form it feeds, or the views don't convert (vidIQ).</li>
+        <li><strong>vidIQ on testing directions:</strong> “Testing is often better than guessing… publish a small number of videos in each [direction] and compare both audience response and your willingness to keep creating them.”</li>
+      </ul>
+      <p class="src">Sources: <a href="https://biolinky.co/blog/youtube-shorts-strategy-2026">Biolinky — Shorts strategy 2026</a> · <a href="https://sydium.com/blog/youtube-shorts-growth-guide">Sydium — Shorts growth guide</a> · <a href="https://air.io/en/audience-growth/do-youtube-shorts-help-your-long-form-videos-grow-data-from-18000-channels">AIR — 18,000-channel dataset</a> <span class="index-tag">INDEX</span></p>
+
+      <div class="callout"><div class="cl">Cadence that fits your hours</div>
+        <p>Matt Par / BecomeViral: start <strong>1 long-form per week</strong>, raise later; faceless channels: <strong>2–3 better videos/week, NOT 7/week</strong>. ShortsCrafter's stickman schedule: <strong>1 horizontal 8–10 min video/week + 2–3 Shorts (60–90s) cut from it</strong>. That fits 2–3 h weekdays once scripting is counted. A daily-Shorts plan does not.</p>
+      </div>
+
+      <h3 class="subhead">Thresholds to watch while testing</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Signal</th><th>Reading</th></tr>
+        <tr><td>Impressions &gt;1,000/video, no views</td><td><strong>Skill / packaging problem</strong> — not a shadowban (BecomeViral)</td></tr>
+        <tr><td>No video above 1,000 impressions after 10 uploads</td><td>Possible account trust problem (Arnas)</td></tr>
+        <tr><td>&gt;100,000 impressions after 15–20 videos</td><td>Channel has been picked up (Romayroh)</td></tr>
+        <tr><td>First 10 videos at 10–100 views each</td><td>Normal (Caleb Boxx)</td></tr>
+        <tr><td>Nothing over 100 views after 10 uploads</td><td><strong>Content problem, not algorithm problem</strong> (BecomeViral)</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 05 PACKAGING -->
+    <section id="packaging" data-search="packaging title thumbnail hook retention ctr viewer psychology first 30 seconds view framework test compare">
+      <div class="sec-head"><span class="sec-num">05</span><div><h2>Titles, thumbnails, hooks, retention</h2><p>Diagnose in order. vidIQ's VIEW framework: Visibility (impressions) → Interest (CTR) → Engagement (retention) → Watch Next. Fix the weakest stage first — never all four at once.</p></div></div>
+
+      <h3 class="subhead">Finding topics</h3>
+      <ul class="tight">
+        <li>YouTube + Google <strong>autocomplete</strong>, Studio Research/Trends, Google Trends, repeated <strong>comment questions</strong>, and outlier videos (§03).</li>
+        <li><strong>Ammar Nisar, Class 10 (Topic Research):</strong> audience questions, competing channels, recent high-performing videos, search demand, recommended-feed trends — a mix of evergreen and emerging topics.</li>
+        <li><strong>Do not copy an outlier 1:1.</strong> “Take a strategy and a format that is already working and plug in a new keyword” (BecomeViral). Copying the video itself is what the reused-content policy targets.</li>
+      </ul>
+
+      <h3 class="subhead">Title psychology</h3>
+      <div class="grid2">
+        <div class="card"><div class="who">Think Media / Sean Cannell</div><h3>The formula</h3><p><strong>Title Style + Reason to Click + Who It's For = Winning Title.</strong> Style: how-to (problem-solving) or story (curiosity). Reason: solve a problem, fix a mistake, surprise, reach a goal. Who: new moms, business owners, beginners…</p><p class="src"><a href="https://www.instagram.com/reel/DSDSKvIj7zp/">Sean Cannell, Instagram reel, Dec 2025</a> <span class="index-tag">INDEX</span></p></div>
+        <div class="card"><div class="who">Jake Thomas · Think Media Podcast Ep. 373</div><h3>Never be original with titles</h3><p>Model titles on previously successful videos. Three click-worthy emotions: <strong>fear, curiosity, desire</strong>.</p><p class="src"><a href="https://pod.wave.co/podcast/the-think-media-podcast/373-he-found-the-secret-to-viral-youtube-titles-for-any-channel-9cbb1ebc">Podcast Ep. 373</a> <span class="index-tag">INDEX</span></p></div>
+        <div class="card"><div class="who">vidIQ</div><h3>What works</h3><p>Specific result/benefit, a clear question, a number (concrete scope), contrast or an unexpected outcome, an open loop the video <em>genuinely</em> resolves. Overpromising gets the click — then viewers leave and engagement weakens.</p></div>
+        <div class="card"><div class="who">Derral Eves</div><h3>Under 60 characters</h3><p>Deliver on the title/thumbnail promise at the start, re-engage, deliver again at the end, tease a follow-up.</p></div>
+      </div>
+      <p class="body" style="margin-top:12px"><strong>Stickman titles:</strong> ask the question the video answers (“Why did the Roman Empire fall?”) and save cleverness for the script. “How to <em>actually</em> ___ in N minutes” — “actually” signals not-the-usual-advice. Lowercase, casual titles feel like a friend, not a guru.</p>
+
+      <h3 class="subhead">Thumbnail psychology</h3>
+      <ul class="tight">
+        <li><strong>vidIQ:</strong> one obvious focal point, readable contrast, face/emotion when it fits, minimal text, a visual question or result. Thumbnail and title must <strong>complement, not repeat</strong> each other — one establishes the topic, the other creates curiosity.</li>
+        <li><strong>Nick Nimmin:</strong> clean, readable, high contrast, minimal text — thumbnails that “stop the scroll”.</li>
+        <li><strong>Stickman-specific:</strong> a frame from the video is a <em>weak</em> thumbnail — white and flat, thin lines vanish in a grid. Use <strong>one large stick figure, an exaggerated expression, a saturated background, 2–4 words in heavy type</strong>. The expression does most of the work at thumbnail size.</li>
+        <li><strong>Test, don't guess:</strong> YouTube Studio <strong>Test &amp; Compare</strong> is free and native — up to 3 titles/thumbnails, winner decided by <strong>watch-time share</strong>, usually within 2 weeks. Shorts, premieres and made-for-kids videos can't be tested <span class="official-tag">OFFICIAL</span>. vidIQ's starting move: take your lowest-CTR video from the last 3 months, redesign it, run the test.</li>
+      </ul>
+
+      <h3 class="subhead">CTR benchmarks — the only official anchor is YouTube's own</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Source</th><th>Bands</th></tr>
+        <tr><td><strong>YouTube Help</strong> <span class="official-tag">OFFICIAL</span></td><td>Half of all channels and videos sit at <strong>2–10%</strong> impressions CTR. High CTR + low watch time = clickbait signal.</td></tr>
+        <tr><td>vidIQ (directional)</td><td>1–2% low · 2–4% average · 4–7% strong · 7–10% excellent</td></tr>
+        <tr><td>Secondary compilations</td><td>4–10% “healthy”, excellent 10%+, poor &lt;2% — treat as rough only</td></tr>
+      </table></div>
+      <p class="body" style="margin-top:10px">Never judge CTR in isolation: search viewers have stronger intent than homepage viewers, and a broader audience lowers CTR while raising total views. Compare a video to <strong>your own channel's typical CTR for the same traffic source</strong>.</p>
+
+      <h3 class="subhead">The hook — mentors differ on the window, agree on the job</h3>
+      <ul class="tight">
+        <li><strong>Shorts:</strong> hook in <strong>1–2 seconds</strong> (Biolinky); the first 1–3 seconds need fast movement or a compelling question.</li>
+        <li><strong>Nick Nimmin:</strong> the first <strong>30 seconds</strong> must tell the viewer they're in the right place — not introduce yourself. “Hooks precede credibility, every single time.” Hook inside the first 5s, pattern interrupt every 30–60s. Keep a viewer past 30s and most continue.</li>
+        <li><strong>vidIQ (Dan Carson):</strong> restate the promise and preview the payoff; show the result first, then explain how it happened; present the central problem immediately; open a question the video resolves. Cut logo animations, broad welcomes, and any background that can wait. A sharp drop in the first 30s = rewrite the opening before changing anything else.</li>
+        <li><strong>Derral Eves:</strong> curiosity gap, pattern interrupt in the first 5s, Promise + Proof, data-as-hook (lead with a surprising number).</li>
+        <li><strong>Think Media “Perfect Video Recipe”:</strong> Big Idea (topic/title/thumbnail) → Hook (curiosity, tension, tease, credibility) → Content (“Be brief. Be bright. Be fun. Be done.”) → Transition to another video — never announce the ending.</li>
+        <li><strong>George Blackman (retention):</strong> hold back the main takeaway and build tension “without annoying your viewer”, so the retention graph stays flat.</li>
+      </ul>
+
+      <h3 class="subhead">Retention &amp; viewer psychology</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Video length</th><th>vidIQ pass bar (avg % viewed)</th><th>Stretch</th></tr>
+        <tr><td>5–15 min</td><td class="num">&gt; 40%</td><td class="num" rowspan="2">50%+ = excellent, not “pass”</td></tr>
+        <tr><td>Over 15 min</td><td class="num">&gt; 30%</td></tr>
+      </table></div>
+      <ul class="tight">
+        <li><strong>Read the graph:</strong> <em>dips</em> = skipped/left (repetition, long transition, tangent, promised answer too slow). <em>Spikes</em> = rewatched/shared — study that moment's pacing, subject and delivery, and reuse the pattern. Steep drop in the first 30s = weak hook. A gradual decline is normal.</li>
+        <li><strong>Techniques (vidIQ):</strong> change the visual when the idea changes; examples instead of repeated explanation; preview what's next; break long processes into visible steps; remove dead air; chapters; vary delivery.</li>
+        <li><strong>Derral Eves:</strong> average view duration is the most important metric; CTR + retention drive recommendations; satisfaction signals (likes, comments, shares, post-video subs) matter too.</li>
+        <li><strong>George Alexander (scripting):</strong> hook → body → payoff → call to action; <strong>one emotion per video</strong>, amplified by the thumbnail, hook, body and ending — not four different emotions.</li>
+        <li><strong>Packaging biases:</strong> vidIQ's Dan Carson teaches that six psychological biases decide whether a video gets watched or skipped. The article fetched for this base names that video but does not list all six — so they are <strong>not listed here rather than invented</strong>. Retrieve the vidIQ video before quoting them (§11).</li>
+      </ul>
+    </section>
+
+    <!-- 06 FORMATS -->
+    <section id="formats" data-search="formats angles stickman examples channels script length words survival psychology interactive documentary listicle">
+      <div class="sec-head"><span class="sec-num">06</span><div><h2>Formats &amp; angles — with real channel proof</h2><p>A format beats volume. Across every proven example below, the pattern is the same: a title template, not a topic list — and narration carries the video.</p></div></div>
+
+      <div class="callout"><div class="cl">How to pick a format for a niche — the convergent rule</div>
+        <p>ShortsCrafter's test: <strong>“Can the narrator's story be acted out by stick figures in a plain setting? If yes, the format adds something. If the viewer wants to see the real thing, stick figures get in the way.”</strong> Skip niches that need real footage or faces: product reviews, gaming, travel, news, reactions.</p>
+        <p class="src"><a href="https://shortscrafter.com/blog/stick-figure-youtube-channel">ShortsCrafter</a> <span class="verified">VERIFIED LIVE</span></p>
+      </div>
+
+      <h3 class="subhead">Proven stickman / cartoon channels (checked Nov 2026, via StickReel)</h3>
+      <div class="grid2">
+        <div class="card"><div class="who">Ink Explainer · 159K subs</div><h3>Ancient humans / prehistory</h3><p>Top video: <strong>18M views</strong> — “What Did Ancient Humans Actually Do All Day?” (11:12). Long-form 8–15 min, sources linked under the video.</p></div>
+        <div class="card"><div class="who">Nobody Gets In · 56.7K subs</div><h3>Stickman survival, 2nd person</h3><p>Top video: <strong>3.2M views</strong> — “Zombie Outbreak: 30 Days Locked Inside a Supermarket” (10:41). Long 8–12 min + Shorts parts. Title template: disaster + days + place. Sequels stretch to 150 days.</p></div>
+        <div class="card"><div class="who">Psychology Insight · 41.9K subs</div><h3>Psychology explained</h3><p>Top video: <strong>188K views</strong> — “Psychology Facts About People Who Stay Up Late” (6:48). Mid-length 5–8 min, evergreen topics.</p></div>
+        <div class="card"><div class="who">Revers Hub · 122K subs</div><h3>“Psychology of people who…” Shorts</h3><p>Top video: <strong>5M views</strong> — “Psychology of People Who Don't Get Tattoos” (0:56). Shorts 45–60s; the title <em>is</em> the format; comments arguing = engagement.</p></div>
+        <div class="card"><div class="who">StickFigure Explains · 113K subs</div><h3>Self-improvement stickman</h3><p>Top video: <strong>4.8M views</strong> — “how to actually quit any addiction in 9 minutes”. Long-form 6–10 min.</p></div>
+        <div class="card"><div class="who">Historically · 1.63M subs</div><h3>Bizarre history, fast &amp; funny</h3><p>Top video: <strong>3.5M views</strong> — “The Shortest War EVER”. Long 10–30 min + Shorts. Hand-animated, “No AI” — the narrator's personality is the moat.</p></div>
+        <div class="card"><div class="who">stickmanstorys22 · 3.99K subs</div><h3>Interactive stories</h3><p>Top video: <strong>25K views</strong> — “14 floors up full reversed votes movie” (22:47). Story parts as Shorts, each ending on a viewer vote, full compilation as long-form. Proof a tiny channel can work this format.</p></div>
+        <div class="card"><div class="who">The shared lesson</div><h3>Spend time on the script + first 10 seconds</h3><p>Every one of the seven runs on a repeatable title template and strong narration — not on upload volume.</p></div>
+      </div>
+      <p class="src">Source: <a href="https://stickreel.com/faceless-youtube-channel-ideas">StickReel — 7 faceless channel ideas with real examples</a> <span class="verified">VERIFIED LIVE</span></p>
+
+      <h3 class="subhead">Angles inside one niche — psychology, worked out</h3>
+      <ul class="tight">
+        <li><strong>Self-descriptive topics</strong> (viewers recognise themselves): night owls, overthinkers, people who replay conversations, people who can't stand silence, people who are always early.</li>
+        <li><strong>“Psychology of people who ___” from both sides:</strong> tattoos vs no tattoos scored 166K vs 5M views — same format, opposite angle, a <strong>30× difference</strong>. Always test both sides of a trait.</li>
+        <li><strong>Cognitive biases</strong> — named effects viewers can catch themselves doing.</li>
+        <li><strong>Relationship / social psychology:</strong> “Why we're attracted to people who are bad for us”, “Psychology of first impressions”.</li>
+        <li><strong>Self-improvement:</strong> “how to actually stop overthinking in 7 minutes”.</li>
+      </ul>
+
+      <h3 class="subhead">Other faceless formats mentors teach</h3>
+      <div class="grid3">
+        <div class="card"><h3>AI documentary</h3><p>Level up with Blessing's workflow: topic → script → scene prompts → footage → voiceover → CapCut edit → music/text → export. Worked example: the Roman Empire.</p></div>
+        <div class="card"><h3>Listicle</h3><p>“Psychology of people who…” (Shorts, &lt;60s) and “7 PROVEN Ways…” (Nimmin). Numbers promise concrete scope.</p></div>
+        <div class="card"><h3>Narrated explainer</h3><p>Relationship advice: story → script (1,300–1,600 words for 8–10 min) → AI voiceover → stock/animation assembly in CapCut (free) or Descript ($15/mo).</p></div>
+      </div>
+
+      <h3 class="subhead">Script lengths — plan your writing time</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Video</th><th class="num">Words</th><th>Note</th></tr>
+        <tr><td>Short, 30–60s</td><td class="num">110–130</td><td>One idea, one payoff</td></tr>
+        <tr><td>Short, 60–90s</td><td class="num">170–190</td><td></td></tr>
+        <tr><td>Long, 6–8 min</td><td class="num">950–1,100</td><td>Under the mid-roll line</td></tr>
+        <tr><td>Long, 8–10 min</td><td class="num">1,300–1,500</td><td><strong>8 min is the mid-roll line</strong> — matters under the 8,000-hour bar</td></tr>
+        <tr><td>Long, 10–12 min</td><td class="num">1,625–1,800</td><td></td></tr>
+        <tr><td>Long, 12–15 min</td><td class="num">1,950–2,250</td><td>Picture changes ~every 5 seconds throughout</td></tr>
+      </table></div>
+      <p class="src">Source: <a href="https://shortscrafter.com/blog/stick-figure-youtube-channel">ShortsCrafter</a> <span class="verified">VERIFIED LIVE</span> — arithmetic for planning, not a promise.</p>
+
+      <h3 class="subhead">Baby scolding dad — the format as observed (not mentor-taught)</h3>
+      <p class="body">Shorts-first, role reversal (baby as boss/judge), little or no dialogue, cute reactions, everyday family moments, warm payoff (a hug). Observed examples: “Dad Tried Everything… Baby Fixed It in 1 Second”; “What If Your Baby Reviewed You on YouTube?” (Baby Leo roasts dad, 1/10 rating); “Baby Boss FIRES His Dad!”; “Dibs on Daddy” — AI-animated and labelled altered/synthetic. <strong>No mentor in this base teaches it by name</strong> — it is an observed trend, and its Made-for-Kids and repetitive-template risks are covered in §07 and §08.</p>
+      <p class="src">Examples: <a href="https://www.youtube.com/watch?v=Q4iQptxFBHA">Baby Leo roasts dad</a> · <a href="https://www.youtube.com/shorts/jKwDCJHxGPA">Dibs on Daddy</a> <span class="index-tag">INDEX</span></p>
+    </section>
+
+    <!-- 07 ZERO VIEWS -->
+    <section id="zero" data-search="0 views zero shadowban mistakes diagnosis funnel impressions clicks retention demonetisation reused inauthentic ai policy made for kids">
+      <div class="sec-head"><span class="sec-num">07</span><div><h2>0 views, common mistakes &amp; demonetisation risk</h2><p>Almost every “0 views” case is one of four causes — and almost none of them is a shadowban.</p></div></div>
+
+      <h3 class="subhead">vidIQ's 4-cause diagnosis</h3>
+      <div class="grid2">
+        <div class="card"><h3>1 · Weak packaging</h3><p>Impressions but low CTR → fix the title/thumbnail <em>before</em> re-editing anything.</p></div>
+        <div class="card"><h3>2 · No demand</h3><p>Barely any impressions → the topic was never validated. Go back to §03.</p></div>
+        <div class="card"><h3>3 · Poor retention</h3><p>Clicks but early exits; the graph drops in the first 30s → the hook must deliver on the title immediately; cut the slow intro; tighten pacing.</p></div>
+        <div class="card"><h3>4 · Weak channel signals</h3><p>The problem runs across many videos, or the channel is new with no audience data → tighten the niche, publish consistently, study your own overperformers.</p></div>
+      </div>
+      <div class="funnel">
+        <div class="fstep"><div class="fl">No impressions</div><div class="ft">= demand / topic problem</div><p>The video was never shown. Packaging can't fix a topic nobody wants.</p></div>
+        <div class="fstep"><div class="fl">Impressions, no clicks</div><div class="ft">= packaging problem</div><p>Shown but not chosen. Title and thumbnail only.</p></div>
+        <div class="fstep"><div class="fl">Clicks, no watch time</div><div class="ft">= content problem</div><p>Chosen but not kept. Hook and retention only.</p></div>
+      </div>
+      <p class="src">Source: <a href="https://vidiq.com/blog/post/increase-youtube-views/">vidIQ</a> <span class="verified">VERIFIED LIVE</span>, updated 17 Jun 2026.</p>
+
+      <h3 class="subhead">What YouTube itself says about few/no views</h3>
+      <ul class="tight">
+        <li>“YouTube needs time to identify the right audience… New videos may initially be shown to a small group… The channel has limited audience data.” Check: video is <strong>Public</strong>; no copyright/age/Guidelines restrictions; Studio → Analytics → Content for impressions, CTR, AVD and traffic sources.</li>
+        <li><strong>Do not</strong> buy views, use view-exchange, or repeatedly watch your own video — invalid traffic is filtered. “YouTube does not guarantee a specific number of impressions or views.”</li>
+        <li><strong>vidIQ adds:</strong> a new upload is tested for <strong>24–72 hours</strong> with a small audience before a wider push. Confirm HD processing has finished. The first ~10 videos act as calibration.</li>
+        <li><strong>Nick Nimmin, bluntly:</strong> “The reason you didn't get any views is because you haven't developed the skills to create the kind of content that would draw the right viewer — not because there was something wrong with the algorithm.” The algorithm is response-based.</li>
+        <li><strong>Community warm-up advice (unverified — treat cautiously):</strong> spend 20–30 min/day watching/liking/commenting in-niche as a viewer; verify phone/ID for intermediate/advanced features; upload Shorts at 9:16, 1080×1920, with <strong>no TikTok watermark</strong>; niche keywords in the title and first two lines of the description.</li>
+      </ul>
+      <p class="src">Sources: <a href="https://support.google.com/youtube/thread/463325594?hl=en">YouTube Help Community</a> <span class="official-tag">OFFICIAL</span> (community thread) · <a href="https://vidpros.com/insiders/nick-nimmin-youtube-channel-growth/">Nick Nimmin via VidPros</a> <span class="index-tag">INDEX</span></p>
+
+      <h3 class="subhead">Mistakes the mentors converge on</h3>
+      <ul class="tight">
+        <li><strong>Random, unfocused content</strong> — dilutes channel focus and confuses recommendations. Never ask friends/family outside the niche to subscribe or watch (Nimmin, vidIQ, Think Media).</li>
+        <li><strong>Chasing unrelated trends</strong> — one click, never a return (vidIQ).</li>
+        <li><strong>Tags/hashtag obsession</strong> — tags are “useless many years ago — and still are today” (Nimmin). Spend that time on topic, thumbnail, hook.</li>
+        <li><strong>Slow intro, logo, “welcome back”</strong> — cut it (vidIQ, Nimmin, Derral Eves).</li>
+        <li><strong>Overpromising packaging</strong> — high CTR + low watch time reads as a clickbait signal <span class="official-tag">OFFICIAL</span>.</li>
+        <li><strong>Copying a giant channel</strong> (Bright Side, The Infographics Show) with no model for your level — “That's not a niche problem. That's a modeling problem” (BecomeViral).</li>
+        <li><strong>Volume over quality</strong> — daily generic AI uploads are exactly what the inauthentic-content rule targets (below).</li>
+        <li><strong>Quitting at video 7–10</strong> — 90% quit within the first 20 (Dave Jeltema).</li>
+        <li><strong>No end screen / no next video</strong> — the session ends and the Watch Next stage fails (vidIQ).</li>
+        <li><strong>Stickman-specific:</strong> auto-posting a generic video every day; the same character in the same situation with the same outcome (ShortsCrafter).</li>
+      </ul>
+
+      <h3 class="subhead">Demonetisation: AI, reused &amp; inauthentic content <span class="official-tag">OFFICIAL POLICY</span></h3>
+      <ul class="tight">
+        <li><strong>AI is not banned.</strong> TeamYouTube FAQ: “Channels using AI can still be eligible for monetization, provided they follow YouTube's monetization policies.” Rejection risk is when content is “not clearly original” or YouTube “cannot tell that you made the content”.</li>
+        <li><strong>15 Jul 2025:</strong> “repetitious content” was renamed <strong>“inauthentic content”</strong> — a clarification, nothing newly banned.</li>
+        <li><strong>Mid-Jul 2026</strong> split it into 3 named ineligible categories: <strong>(1) generic/repetitive</strong> — including “AI-generated content made with generic or unoriginal templates giving the impression of mass production without adding the creator's original, authentic insights or perspective”; <strong>(2) unsatisfying/off-putting</strong>; <strong>(3) AI personas advising on sensitive topics</strong> (health, finance, law, politics).</li>
+        <li><strong>A series with the same characters is allowed</strong> when each episode has a distinct storyline, focus or concept. Using AI to visualise a character or story <em>you invented</em> is listed as acceptable.</li>
+        <li><strong>Reused content (a separate rule):</strong> repurposing content already on YouTube or another source without significant original commentary, substantive modification, or educational/entertainment value. It catches narrating Reddit posts, Wikipedia, news feeds or other creators' clips verbatim — directly relevant to relationship channels.</li>
+        <li><strong>Enforcement note (Nov 2026):</strong> creators reported demonetisations on 16–23 Nov 2026 for “repetitive/inauthentic”, some with AdSense balances removed. The archived policy from 2 Nov matched the live page — <strong>the rules did not change that week; enforcement may have tightened</strong>. YouTube had not commented publicly by 24 Nov 2026.</li>
+        <li><strong>Appeal lesson (Princess chiamaka):</strong> a faceless prayer channel demonetised for reused content was reinstated on appeal by <strong>showing the creative process</strong>. Saying “my content is original” is not enough without showing the process.</li>
+        <li><strong>Natalie Fong:</strong> 5 faceless channels failed and 600+ videos deleted before she was monetised. She now teaches the updated policies with 25 examples of content that may hurt a channel.</li>
+      </ul>
+      <p class="src">Policy via secondary summaries — verify on YouTube's channel monetisation policies page before relying on it. Sources: <a href="https://www.revid.ai/youtube-ai-monetization-policy">Revid — AI monetization policy</a> · <a href="https://topfluencers.co/lists/youtube-growth-educators">Topfluencers</a> <span class="index-tag">INDEX</span></p>
+    </section>
+
+    <!-- 08 YPP -->
+    <section id="ypp" data-search="ypp partner program pakistan thresholds payment adsense tax rpm viewer location upload time 500 subscriber tier">
+      <div class="sec-head"><span class="sec-num">08</span><div><h2>Partner Program &amp; Pakistan specifics</h2><p>Official rules first, then what changes in Feb 2027, then the Pakistan facts most generic guides get wrong.</p></div></div>
+
+      <h3 class="subhead">Current thresholds <span class="official-tag">OFFICIAL</span></h3>
+      <ul class="tight">
+        <li><strong>1,000 subscribers + 4,000 qualified watch hours in the last 12 months</strong>, OR 1,000 subscribers + <strong>10 million qualified Shorts views in 90 days</strong>.</li>
+        <li>Also required: follow the channel monetisation policies; live in a YPP country; no active Community Guidelines strikes; 2-Step Verification on; advanced features access; one active AdSense for YouTube account linked.</li>
+        <li>Qualified = public long-form, and public Shorts in the Shorts Feed only. Private, unlisted, deleted, ad-campaign and Shorts-feed <em>hours</em> do not count toward the 4,000.</li>
+        <li>Apply in Studio → Earn → Apply Now. Review typically takes <strong>~1 month</strong>; appeal within 21 days if rejected; re-apply after 30 days (90 days if not the first rejection). <strong>Meeting the threshold does not guarantee entry</strong> — the whole channel is reviewed.</li>
+        <li>Monetisation may be turned off after <strong>6+ months</strong> without an upload or Post (current page).</li>
+        <li>Revenue share: <strong>55% long-form / 45% Shorts</strong> to the creator. No change in 2027.</li>
+      </ul>
+      <p class="src"><a href="https://support.google.com/youtube/answer/72851">YouTube Help — YPP overview &amp; eligibility</a> <span class="verified">VERIFIED LIVE</span> 5 Dec 2026.</p>
+
+      <h3 class="subhead">From 1 Feb 2027 <span class="official-tag">OFFICIAL ANNOUNCEMENT</span></h3>
+      <ul class="tight">
+        <li>New applicants for ads/Premium: 1,000 subs + <strong>8,000 qualified watch hours in 365 days OR 20M qualified Shorts views in 90 days</strong>.</li>
+        <li>Existing partners: status not impacted, but <strong>updated terms must be accepted by 31 Jan 2027</strong> or earnings pause from 1 Feb.</li>
+        <li>Fan-funding tier unchanged: 500 subs + 3,000 watch hours / 3M Shorts views (plus 3 public uploads in 90 days, per some pages).</li>
+        <li>Shorts Creator Pool from Feb 2027: <strong>10M qualified Shorts views in the trailing 90 days, each month</strong>, to earn that month. Falling below does not remove you from YPP, and long-form earnings continue.</li>
+        <li>New activity test replaces the 6-month rule: active = 1,000 qualified watch hours in 365 days OR 1M qualified Shorts views in 90 days OR 2 long-form / 5 Shorts per 90 days, with a 90-day recovery window.</li>
+        <li><strong>Open question:</strong> no source says whether an application sent before 1 Feb but still under review on that date is judged on the old or new bar (§11).</li>
+      </ul>
+      <div class="callout"><div class="cl">What 8,000 hours actually means in views</div>
+        <p>ShortsCrafter's arithmetic (illustration, not a promise): an 8-minute video watched 50% = 4 minutes per view. 8,000 hours = 480,000 minutes ≈ <strong>120,000 views in a year</strong> — across 40 videos, ~3,000 views each. With 2-minute videos you'd need <strong>4× as many views</strong>. This is why length + retention, not Shorts volume, is the monetisation plan.</p>
+      </div>
+
+      <h3 class="subhead">Pakistan — the facts that differ from generic guides</h3>
+      <ul class="tight">
+        <li><strong>Pakistan IS on the full YPP country list</strong> — a Pakistani channel earns ad revenue on the same terms as anywhere else.</li>
+        <li><strong>Pakistan is NOT on the 500-subscriber early tier list</strong> (per Which.pk, TubeMind and Lilach Bullock, checked Nov 2026) — so your real target is <strong>1,000 subs from day one</strong>. It's also not on the Super Chat / memberships / Super Thanks lists per Lilach Bullock. This contradicts many generic Pakistani guides — flagged in §09, and worth verifying in Studio &gt; Earn.</li>
+        <li><strong>Payment:</strong> AdSense, <strong>$100 threshold</strong>, wire transfer or cheque to a Pakistani bank (EFT/Hyperwallet: no, per Google's payment table via Lilach Bullock).</li>
+        <li><strong>Tax (secondary — verify with an adviser):</strong> since 1 Jul 2026, banks deduct under Income Tax Ordinance s.154B — <strong>5% if you're on the Active Taxpayer List, 10% if not</strong> (FBR rate card, tax year 2027). US tax info is required for all monetising creators.</li>
+        <li><strong>RPM is decided by viewer location, not yours.</strong> English content targeting US/UK is the lever; Urdu content watched mostly in Pakistan earns Pakistani rates (§03).</li>
+        <li><strong>Upload timing (secondary, not official):</strong> upload 2–5pm EST to index before the 7–11pm EST peak. PKT is EST+10, so 2pm EST = midnight PKT — <strong>schedule uploads; don't stay up</strong>.</li>
+        <li><strong>TubeMind (Ismail, Islamabad, since 2018):</strong> “You can live in Pakistan and earn American YouTube money… make content a Western audience watches: create in English… faceless formats do not even need you to speak live.” Ammar Nisar's course likewise lists <em>viewer geography</em> as a niche-evaluation factor. No mentor in this research offers a fuller Pakistan-specific playbook — that gap is noted in §11.</li>
+      </ul>
+      <p class="src">Sources: <a href="https://which.pk/business/guides/youtube-earning-pakistan/">Which.pk</a> · <a href="https://tubemind.io/blog/how-to-start-a-youtube-channel-in-pakistan">TubeMind</a> · <a href="https://www.lilachbullock.com/youtube-monetization-in-pakistan/">Lilach Bullock</a> <span class="index-tag">INDEX</span> — Pakistan-specific checks, Nov 2026.</p>
+
+      <h3 class="subhead">The Made-for-Kids trap for baby &amp; cartoon content</h3>
+      <p class="body">Animated baby characters plus family themes are signals YouTube uses to <strong>auto-classify a channel as Made for Kids</strong> — even when the creator doesn't label it that way. Classification disables comments, end screens, personalised ads, memberships and Super Thanks, and cuts RPM to roughly <strong>$1–$3 vs $5–$15</strong> for general-audience content. The FTC fine for COPPA misclassification runs up to <strong>$53,088 per violation</strong> (2025 figure). This is the single biggest structural risk in the baby-scolding-dad idea.</p>
+      <p class="src">Source: <a href="https://www.techtimes.com/articles/320340/20260713/ai-kids-cartoon-gold-rush-has-hidden-tax-coppa-cuts-revenue-80.htm">TechTimes — COPPA cuts revenue ~80%</a> <span class="index-tag">INDEX</span></p>
+    </section>
+
+    <!-- 09 CONTRADICTIONS -->
+    <section id="contradictions" data-search="contradictions disagree mentors conflict outlier bar ctr retention rpm tags shorts videos count">
+      <div class="sec-head"><span class="sec-num">09</span><div><h2>Where mentors disagree — and the resolution used here</h2><p>A knowledge base that hides disagreement is useless. Each conflict below names both sides and the working resolution this base adopts.</p></div></div>
+
+      <details open><summary><span class="cn">C1</span>How many videos before judging: 6 vs 15 vs 33 vs 50 vs 100</summary><div class="dbody">Adam Ivy 6 · Steffen Miro 15 · Matt Par 33 · Fabio Morena 50 · Roberto Blake / Colin and Samir 100. <strong>Resolution:</strong> they measure different things — first signal (6–15), niche verdict (15–33), outlier wait (33–50), skill/style (100). The 48-creator consensus is 30–50 before judging the <em>channel</em>. For the 90-day lock, use the ladder in §04: review at 10, decide at 20–30.</div></details>
+      <details><summary><span class="cn">C2</span>Outlier bar: 2× vs 3× vs 5× vs 10×</summary><div class="dbody">1of10 uses ≥2× · OutlierKit/manual use 3× · vidIQ flags 5× · ViralShooter uses 10× with a view floor. <strong>Resolution:</strong> the principle (video vs its own channel's median) is unanimous; the number is a tool setting. This base uses <strong>3×</strong>, kept constant.</div></details>
+      <details><summary><span class="cn">C3</span>Shorts test length: 20–30 vs 200 Shorts</summary><div class="dbody">Biolinky: judge at 20–30. Sydium: 200+ before the algorithm “consistently recognises” the niche — a 10× difference. <strong>Resolution:</strong> 200 is a single-guide outlier claim; 20–30 aligns with the long-form consensus and is the only feasible test in 90 days.</div></details>
+      <details><summary><span class="cn">C4</span>CTR vs channel size: rises vs falls</summary><div class="dbody">One benchmark table says CTR rises with size (&lt;1K subs: 4–6%; 1M+: 8–14%); another says it falls (&lt;1K: 6–10%; 100K+: 3–5%). <strong>Resolution:</strong> both are secondary compilations with different traffic-source mixes. YouTube's own <strong>2–10%</strong> band is the only official anchor — compare against your own channel, same traffic source.</div></details>
+      <details><summary><span class="cn">C5</span>Retention target: 30% vs 40% vs 50–60%</summary><div class="dbody">vidIQ: &gt;40% (5–15 min), &gt;30% (&gt;15 min). Other guides call 50–60% “good” for a 10-minute video. <strong>Resolution:</strong> vidIQ's is the coaching pass bar; 50%+ is excellent, not the pass mark.</div></details>
+      <details><summary><span class="cn">C6</span>Relationship RPM: $3–$8 vs $8–$20</summary><div class="dbody">Autober / faceless.my say $3–$8; FluxNote claims $8–$20 for US/UK relationship channels. <strong>Resolution:</strong> FluxNote's figure is unsourced in the excerpt and likely conflates CPM with RPM or a premium sub-niche. <strong>Plan on $3–$8.</strong></div></details>
+      <details><summary><span class="cn">C7</span>Finance RPM: $4.80–$12.80 vs $25–$60</summary><div class="dbody">vidIQ's stated model (Oct 2026, US long-form) vs an FT Creative roundup claim with no stated model. <strong>Resolution:</strong> plan on vidIQ's range.</div></details>
+      <details><summary><span class="cn">C8</span>Tags: useless vs still sold as a feature</summary><div class="dbody">Nick Nimmin: tags are useless, “delete that advice”. TubeBuddy still sells Tag Explorer and SEO scorecards. <strong>Resolution:</strong> Nimmin plus YouTube's own de-emphasis win — tags are at most a fill-in, never a growth lever.</div></details>
+      <details><summary><span class="cn">C9</span>Do Shorts help or hurt long-form?</summary><div class="dbody">AIR's 18,000-channel data: mixing helps in some niches, flips in gaming/science/entertainment at scale; optimal 25–40%. Some creators claim Shorts “ruin” a channel with dead subscribers. <strong>Resolution:</strong> AIR is correlational and niche-dependent. The actionable rule is ratio (25–40%) + same-audience linkage — not “Shorts good/bad”.</div></details>
+      <details><summary><span class="cn">C10</span>500-subscriber tier in Pakistan: available vs NOT available</summary><div class="dbody">Generic guides present the 500-sub tier as available; Pakistan-specific country-list checks (Nov 2026) say Pakistan is <strong>not</strong> on that list. <strong>Resolution:</strong> trust the Pakistan-specific checks over generic guides; verify in Studio &gt; Earn.</div></details>
+      <details><summary><span class="cn">C11</span>“Apply by 31 Jan 2027 to keep the 4,000-hour bar”</summary><div class="dbody">Several videos imply a 31 Jan apply-by deadline. Sirency and others warn YouTube has <strong>not</strong> announced a watch-hour deadline and has not said how pending applications are judged. <strong>Resolution:</strong> 31 Jan is officially the <em>terms-acceptance</em> deadline. The apply-by claim is <strong>unverified creator inference</strong>.</div></details>
+      <details><summary><span class="cn">C12</span>Volume vs quality cadence</summary><div class="dbody">Matt Par / BecomeViral: 2–3 better videos/week, not 7. Some faceless gurus push daily volume — several were excluded from the Topfluencers-2026 list for mass-produced AI uploads. <strong>Resolution:</strong> daily generic volume is exactly what the inauthentic-content policy targets; verified educators converge on 1–3 quality long-form/week.</div></details>
+    </section>
+
+    <!-- 10 MENTORS -->
+    <section id="mentors" data-search="mentors directory who teaches ammar think media nimmin vidiq roberto derral tubebuddy matt par faceless 2026">
+      <div class="sec-head"><span class="sec-num">10</span><div><h2>Mentor directory</h2><p>Who is actually verified active in 2026, what each one teaches, and where to start. Aprilynne Alter, Film Booth and Video Creators were <em>excluded</em> from the Topfluencers-2026 list for not uploading 3×+ in 90 days — famous does not mean current.</p></div></div>
+      <div class="filters" role="group" aria-label="Filter mentors">
+        <button type="button" data-filter="all" aria-pressed="true">All mentors</button>
+        <button type="button" data-filter="faceless" aria-pressed="false">Faceless specialists</button>
+        <button type="button" data-filter="pakistan" aria-pressed="false">Pakistan</button>
+        <button type="button" data-filter="general" aria-pressed="false">General growth</button>
+        <button type="button" data-filter="tool" aria-pressed="false">Tools</button>
+      </div>
+      <div class="mentor-grid" id="mentor-grid">
+        <article class="mentor" data-cat="faceless pakistan" data-search="ammar nisar pakistan urdu faceless automation tubetech niche research classes">
+          <h3>Ammar Nisar</h3><div class="role">Pakistan · Faceless automation, Urdu/Hindi · CEO, TubeTech Solutions, Lahore</div>
+          <p>The only mentor in this base teaching faceless YouTube <strong>in Urdu/Hindi</strong> with a structured multi-class niche-research sequence — and the only one with a dedicated “when to jump on a niche” class. Curriculum: mindset → algorithm basics → core concepts → Niche Research 1–3 → jumping timing → 1of10 → topic research → scripting → editing (incl. “Hollywood-style”) → voiceovers, SEO, thumbnails, analytics, monetisation, scaling. Physical batches in Lahore (Batch 16: 15 days, PKR 30,000 reported, from 6 Oct 2025) plus online LMS/Zoom; 5+ hours of free foundational content.</p>
+          <p><strong>Gap:</strong> no numeric thresholds (CTR, retention, outlier, test count) were found in the available summary — this base does not quote him giving numbers he wasn't shown giving.</p>
+          <div class="start"><strong>Start with:</strong> his free foundational classes. <a href="https://coursehit.com/ammar-nisar-youtube-automation-course">Course overview (CourseHit)</a> · <a href="https://www.shahidanwar.net/youtube-automation-course-ammar-nisar">Shahid Anwar's summary</a></div>
+          <div class="tags"><span class="mtag">FACELESS</span><span class="mtag">PAKISTAN</span><span class="mtag">URDU/HINDI</span></div>
+        </article>
+
+        <article class="mentor" data-cat="general" data-search="think media sean cannell 7 rs video ranking academy title formula formats">
+          <h3>Think Media / Sean Cannell</h3><div class="role">USA · General growth · Video Ranking Academy</div>
+          <p>Verified active 2026 (Podcast Ep. 474, Dec 2025; Ep. 538, Aug 2026). Teaches the 7 Rs system, niche = audience + problem + format in one sentence, the title formula, the 4 formats (How-To / How I / How They / I Tried), and native Test &amp; Compare. Notes the algorithm's shift toward viewer satisfaction.</p>
+          <p><strong>Limitation:</strong> business/creator-economy leaning, not faceless-specific. VRA is a paid course (price reported $99 in one review aggregator — unverified).</p>
+          <div class="start"><strong>Start with:</strong> <a href="https://pod.wave.co/podcast/the-think-media-podcast/474-dont-start-youtube-like-everyone-else-my-2026-strategy">Podcast Ep. 474 — 2026 strategy</a> · <a href="https://pod.wave.co/podcast/the-think-media-podcast/373-he-found-the-secret-to-viral-youtube-titles-for-any-channel-9cbb1ebc">Ep. 373 — viral titles</a></div>
+          <div class="tags"><span class="mtag">GENERAL</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="general" data-search="nick nimmin small creators search intent tags hook 30 seconds median">
+          <h3>Nick Nimmin</h3><div class="role">USA · Small creators · ~933K subs, median long-form views 4.6K</div>
+          <p>Educator since 2014. Teaches: search intent (“solve people's problems”); topic + thumbnail + hook are the only things that matter; tags are useless; the first 30 seconds tell the viewer they're in the right place; the algorithm is response-based; niche determines revenue from day one; his Rapid Growth Method runs niche → search optimisation → scroll-stopping thumbnails → watch/session time → series playlists.</p>
+          <div class="start"><strong>Start with:</strong> “7 PROVEN Ways You Can Get WATCH TIME On YouTube” (36K views, a 7.81× outlier on his own channel) and “Small YouTubers ALWAYS Grow Faster When They Do This” (23.5K, 5.09×) — find via his channel / the <a href="https://topfluencers.co/lists/youtube-growth-educators">Topfluencers list</a>. Video IDs were not verified in this research.</div>
+          <div class="tags"><span class="mtag">GENERAL</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="tool faceless" data-search="vidiq tool view framework niche finder outliers ctr retention benchmarks faceless rules">
+          <h3>vidIQ</h3><div class="role">Company channel + tool · Posts almost daily</div>
+          <p>Teaches the VIEW framework, the 30–50 idea test, CTR bands, retention bars, hook patterns, Watch Next linkage, and the 4-cause 0-views diagnosis. Tools: Niche Finder (free), Outliers, keyword research, Daily Ideas, AI Coach, Thumbnail Maker. Pricing (Nov 2026, secondary): Free 150 AI credits/mo · Boost $19/mo · MAX $39/mo — Boost alone is your whole tool budget.</p>
+          <div class="start"><strong>Start with:</strong> “The New Rules For Faceless Channels in 2026” — give the narrator an opinion, turn information into a show, build a recognisable visual style, make the writing the personality, pair expertise with a format. Guides: <a href="https://vidiq.com/how-to-get-more-views-on-youtube/">How to Get More Views in 2026</a></div>
+          <div class="tags"><span class="mtag">TOOL</span><span class="mtag">FACELESS</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="general" data-search="roberto blake creator economy avatar pillars profitable niches awesome creator academy">
+          <h3>Roberto Blake</h3><div class="role">USA · Creator economy · ~643K subs (Jan 2026)</div>
+          <p>YouTube Certified Educator, founder of Awesome Creator Academy. Teaches the audience avatar, niching down, content pillars, and that RPM is not the whole story — brand deals, affiliate and products count too; skits/comedy are harder to monetise. No numeric niche-validation thresholds found in his material.</p>
+          <div class="start"><strong>Start with:</strong> <a href="https://www.youtube.com/watch?v=XWPQnrXCiTQ">“Best Paying Niches on YouTube”</a> · <a href="https://www.youtube.com/watch?v=7fAO30vW3Gg">“The Most PROFITABLE YouTube Channels You Can Start Today”</a> · <a href="https://www.youtube.com/watch?v=oNGvHztJKaw">“Find Your Niche…”</a></div>
+          <div class="tags"><span class="mtag">GENERAL</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="general" data-search="derral eves youtube formula algorithm audience development buckets ctr avd vidsummit">
+          <h3>Derral Eves</h3><div class="role">USA · Algorithm &amp; audience development · Author, The YouTube Formula</div>
+          <p>WSJ-bestselling author (foreword by MrBeast), founder of VidSummit, MrBeast consultant. Claims 34 channels taken 0→1M and 101B client views (mentor claims). Teaches the viewer-based (not view-based) algorithm, 3–5 content buckets, the 3 surfaces (Search / Suggested / Browse), CTR as billboard and AVD as the most important metric, and consistency as a metrics-feedback requirement. His 2026 Friday-upload experiment: +216% views in 28 days.</p>
+          <p><strong>Limitation:</strong> high-level, enterprise-leaning; no niche-validation numbers; not faceless-specific.</p>
+          <div class="start"><strong>Start with:</strong> <em>The YouTube Formula</em> (book) · <a href="https://influencermarketinghub.com/derral-eves-explore-smarter-youtube-growth-vidsummit/">VidSummit 2026 keynote coverage</a></div>
+          <div class="tags"><span class="mtag">GENERAL</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="tool" data-search="tubebuddy tool keyword explorer ab testing legend pricing shorts monetisation">
+          <h3>TubeBuddy</h3><div class="role">Company channel + tool · YouTube-certified extension</div>
+          <p>Keyword Explorer, SEO Studio, bulk find/replace, retention analysis, competitor scorecards; Legend-tier A/B testing (~$29.99/mo reported). The 2026 verdict from multiple reviews: YouTube's free native Test &amp; Compare undercuts Legend for thumbnails — paying ~$300/year mainly for title testing is hard to justify for a beginner. Pro pricing varies by region and channel ($2.50–$12/mo reported) — verify on site.</p>
+          <div class="start"><strong>Start with:</strong> “How Shorts Monetization Actually Works in 2026 (10M Views Explained)” via the <a href="https://topfluencers.co/lists/youtube-growth-educators">Topfluencers list</a>.</div>
+          <div class="tags"><span class="mtag">TOOL</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="faceless" data-search="matt par tube mastery faceless 33 rule channels course content type">
+          <h3>Matt Par / Tube Mastery</h3><div class="role">USA · Faceless channels · Course: Tube Mastery and Monetization</div>
+          <p>Runs 9–12+ faceless channels; claims $30K+/month AdSense (old, unverified). Course $997 (webinar $497 reported), 83 lessons in the 2024 version. Teaches niche selection, the 3 phases (select → upload <strong>33 videos</strong> → scale/outsource), starting at 1 long-form/week, 2–3 better faceless videos/week rather than 7, and changing the content <em>type</em> inside a proven niche before abandoning the niche.</p>
+          <p><strong>Caution:</strong> course last updated 2024; <strong>no 2026 activity was independently verified</strong> in this research. His 33 rule is corroborated by the BecomeViral corpus; his current relevance should not be assumed.</p>
+          <div class="start"><strong>Start with:</strong> <a href="https://becomeviral.com/blog/how-many-videos-before-youtube-channel-takes-off">The 33 rule in the BecomeViral corpus</a></div>
+          <div class="tags"><span class="mtag">FACELESS</span><span class="mtag">2026 ACTIVITY UNVERIFIED</span></div>
+        </article>
+
+        <article class="mentor" data-cat="faceless" data-search="2026 verified faceless educators nadorb zinny blessing cap-editor decodingyt natalie fong george alexander blackman">
+          <h3>The 2026-verified faceless bench</h3><div class="role">From the Topfluencers-20 — all uploaded 3×+ in the last 90 days when checked (Oct 2026)</div>
+          <p><strong>Nadorb</strong> — faceless experiments (“I Tried Faceless YouTube For 100 Days”). <strong>Level up with Blessing</strong> — AI history documentaries, full workflow. <strong>Cap-editor</strong> — faceless editing, full Premiere Pro walkthroughs. <strong>The Zinny Studio</strong> — faceless AI avatar/animation. <strong>DecodingYT</strong> — Shorts formula: hooks, editing, curiosity gaps. <strong>Natalie Fong</strong> — monetisation policy, learned from 5 failed channels. <strong>Princess chiamaka</strong> — reused-content appeals. <strong>George Alexander</strong> — scripting (ex-Ali Abdaal scriptwriter): format choice → brain dump → hook/body/payoff/CTA structure. <strong>George Blackman</strong> — retention. <strong>Kevin Kolbe</strong> — watch time before the Feb 2027 rule change.</p>
+          <div class="start"><strong>Full list &amp; method:</strong> <a href="https://topfluencers.co/lists/youtube-growth-educators">Topfluencers — YouTube Growth Educators Worth Following in 2026</a>. Over 40 hype channels (income claims, “copy me”, mass-produced AI) were excluded from that list on purpose.</div>
+          <div class="tags"><span class="mtag">FACELESS</span><span class="mtag">ACTIVE 2026 ✓</span></div>
+        </article>
+
+        <article class="mentor" data-cat="pakistan" data-search="other pakistani mentors ghassan khan hasnain raza tanveer nandla hisham sarwar thin evidence guarantee">
+          <h3>Other Pakistani mentors — thinner evidence</h3><div class="role">Listed so you can judge them, not as endorsements</div>
+          <p><strong>Ghassan Khan</strong> (NextGen Automation Institute, DG Khan): 40-day Automation Mastery, 120+ lessons — but claims a “100% earning guarantee”; no such guarantee exists. BrandMentions score 50/100 on 0 verified mentions. <strong>Hasnain Raza</strong> (DigiLearn Academy, Rahim Yar Khan): faceless + AI tools; score 43/100, 4 mentions; a self-posted dashboard screenshot claimed 912,673 views / 13,215 subs / $6,786.49 — unverified. <strong>Tanveer Nandla</strong> (iSkills): SEO-first educator; his iVAM course covers AI faceless channels but he is not a faceless specialist. <strong>Hisham Sarwar</strong>: general freelancing/digital skills. <strong>Assessment:</strong> Ammar Nisar is the most faceless-specific Pakistani mentor found, with a structured Urdu/Hindi curriculum; the others are course sellers with thinner independent evidence and guarantee-style marketing.</p>
+          <div class="start"><strong>Directory:</strong> <a href="https://www.brandmentions.pk/youtube-mentors">BrandMentions.pk — YouTube mentors</a></div>
+          <div class="tags"><span class="mtag">PAKISTAN</span><span class="mtag">VERIFY BEFORE PAYING</span></div>
+        </article>
+
+        <article class="mentor" data-cat="tool" data-search="1of10 nexlev viewstats outlier tools pricing nate curtiss filter scores differ">
+          <h3>Outlier tools: 1of10 · NexLev · ViewStats</h3><div class="role">Tools that act as mentors — use them to point, then verify by hand</div>
+          <p><strong>1of10</strong> — outlier search; taught in Ammar Nisar's Class 9; Roberto Blake's “best ideation tool”. Basic $19/mo, Pro $89/mo (Jul 2026 comparison); free tier exists. Nate Curtiss filter: last 6 months, outlier ≥2, ≥50K views, ≥10 min. <strong>NexLev</strong> — niche finder with RPM estimates: Lite €13/mo, Pro €42/mo (Nov 2026, secondary). <strong>ViewStats</strong> — outlier search on Pro. All three compute outlier scores differently — use a tool to <em>find</em> a video, then check it against its channel's median yourself.</p>
+          <div class="tags"><span class="mtag">TOOL</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11 OPEN QUESTIONS -->
+    <section id="open" data-search="open questions could not verify unknown gaps pending application rpm pricing tax script steps biases">
+      <div class="sec-head"><span class="sec-num">11</span><div><h2>Open questions — what this base could not verify</h2><p>Marked plainly rather than filled in. Check these in YouTube Studio or with an adviser before acting on them.</p></div></div>
+      <ul class="tight">
+        <li><strong>Ammar Nisar's numeric thresholds and free-class links.</strong> The available summary gives curriculum structure but no CTR/retention/outlier/test-count numbers, and his individual free-class links (listed in a 30 Aug 2025 Facebook post) were not opened. He is never quoted in this base giving a number.</li>
+        <li><strong>Pending applications on 1 Feb 2027.</strong> YouTube has not published whether they're judged on the old or new bar.</li>
+        <li><strong>Pakistan on the 500-sub tier / Super Chat / memberships lists.</strong> Three Pakistan-specific sources (Nov 2026) say Pakistan is not on them; the generic YPP page doesn't break this down by country. Verify in Studio &gt; Earn.</li>
+        <li><strong>All RPM figures</strong> are estimates from secondary models or self-reported claims. YouTube publishes no per-view rate. The relationship ($8–$20) and finance ($25–$60) figures conflict with vidIQ's model.</li>
+        <li><strong>Matt Par's 2026 activity</strong> — none verified. The 33 rule stands on the BecomeViral corpus, not on his current output.</li>
+        <li><strong>“Baby scolding dad” as a taught niche</strong> — no mentor teaches it by that name. Its Made-for-Kids risk is inferred from COPPA/policy summaries, not from a ruling on a specific channel.</li>
+        <li><strong>George Alexander's script steps 4–5 and vidIQ's “six psychological biases” list</strong> — the excerpts consulted didn't include them in full. Not invented here; retrieve the originals before quoting.</li>
+        <li><strong>Tool pricing in PKR</strong> — US$/€ figures are as reported Nov 2026 and vary by region, channel size and sales. No PKR conversion is given (exchange rate not verified).</li>
+        <li><strong>Tax figures</strong> (FBR s.154B 5%/10%; US treaty treatment) come from secondary sources only — confirm with a tax adviser or in the AdSense tax form.</li>
+        <li><strong>The YPP overview page anomaly:</strong> the page fetched 5 Dec 2026 did not display the Feb 2027 notice in its returned text, though multiple secondary sources say the page carries it. Re-check the live page and the separate “Changes to the YouTube Partner Program” Help page in Studio.</li>
+        <li><strong>Realistic expectations, honestly labelled:</strong> one unattributed 100-day faceless summary reported 29 videos → 43,600 views, 701 subs, 1,300 watch hours (best video 3,900 views). Nadorb's faceless test reported 21,000 views / ~3,000 watch hours / 225 subs in 30 days — self-reported, and 3,000 hours in 30 days is unusually high; in his case <em>subscribers</em>, not hours, blocked monetisation. Treat both as anecdotes, not forecasts.</li>
+      </ul>
+    </section>
+
+    <!-- 12 SOURCES -->
+    <section id="sources" data-search="sources references links official primary secondary">
+      <div class="sec-head"><span class="sec-num">12</span><div><h2>Sources</h2><p>Primary and official sources were opened and read on 5 Dec 2026. Everything else is labelled index-level — a search snippet or secondary summary.</p></div></div>
+      <h3 class="subhead">Primary / official — verified live 5 Dec 2026</h3>
+      <ul class="tight">
+        <li><a href="https://support.google.com/youtube/answer/72851">YouTube Help — YPP overview &amp; eligibility</a></li>
+        <li><a href="https://vidiq.com/how-to-get-more-views-on-youtube/">vidIQ — How to Get More Views on YouTube in 2026</a></li>
+        <li><a href="https://vidiq.com/blog/post/increase-youtube-views/">vidIQ — Why Are My YouTube Videos Not Getting Views?</a></li>
+        <li><a href="https://coursehit.com/ammar-nisar-youtube-automation-course">Ammar Nisar course summary (secondary aggregator)</a></li>
+        <li><a href="https://becomeviral.com/blog/how-many-videos-before-youtube-channel-takes-off">BecomeViral — How Many Videos Before a Channel Takes Off?</a></li>
+        <li><a href="https://stickreel.com/faceless-youtube-channel-ideas">StickReel — 7 Faceless Channel Ideas (real examples)</a></li>
+        <li><a href="https://shortscrafter.com/blog/stick-figure-youtube-channel">ShortsCrafter — How to Start a Stick Figure Channel</a></li>
+        <li><a href="https://topfluencers.co/lists/youtube-growth-educators">Topfluencers — YouTube Growth Educators Worth Following in 2026</a></li>
+        <li><a href="https://alpha.outlierkit.com/resources/validate-youtube-niche-for-client/">OutlierKit — Validate a YouTube Niche</a></li>
+        <li><a href="https://www.sirency.com/blog/youtube-monetization-changes-2027">SirenCY — YouTube Monetization Changes 2027</a></li>
+      </ul>
+      <h3 class="subhead">Index / secondary</h3>
+      <ul class="tight">
+        <li><a href="https://pod.wave.co/podcast/the-think-media-podcast/474-dont-start-youtube-like-everyone-else-my-2026-strategy">Think Media Podcast Ep. 474</a> · <a href="https://pod.wave.co/podcast/the-think-media-podcast/373-he-found-the-secret-to-viral-youtube-titles-for-any-channel-9cbb1ebc">Ep. 373 (titles)</a></li>
+        <li><a href="https://vidpros.com/insiders/nick-nimmin-youtube-channel-growth/">Nick Nimmin via VidPros</a> · <a href="https://PimpMyViews.com/blog/youtube-channel-teardown-outliers">Nick Nimmin teardown (PimpMyViews)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=XWPQnrXCiTQ">Roberto Blake — Best Paying Niches</a> · <a href="https://www.youtube.com/watch?v=7fAO30vW3Gg">Most Profitable Channels</a> · <a href="https://www.youtube.com/watch?v=oNGvHztJKaw">Find Your Niche</a></li>
+        <li><a href="https://www.uscreen.tv/blog/youtube-success-derral-eves/">Derral Eves via Uscreen</a> · <a href="https://influencermarketinghub.com/derral-eves-explore-smarter-youtube-growth-vidsummit/">VidSummit 2026 keynote coverage</a></li>
+        <li><a href="https://vidiq.com/youtube-niche-finder/">vidIQ Niche Finder</a> · <a href="https://facelesscampus.com/learn/youtube-outlier-and-competitor-research/">FacelessCampus — outlier method</a> · <a href="https://viralshooter.com/blog/guides/find-youtube-niche">ViralShooter — niche guide</a></li>
+        <li><a href="https://www.searchenginejournal.com/youtube-updates-partner-program-terms-shorts-payout-rules/585331/">Search Engine Journal — 2027 YPP changes</a> · <a href="https://outlierkit.com/resources/youtube-partner-program-changes-2027/">OutlierKit — 2027 YPP changes</a></li>
+        <li><a href="https://www.revid.ai/youtube-ai-monetization-policy">Revid — AI / inauthentic-content policy</a> · <a href="https://www.techtimes.com/articles/320340/20260713/ai-kids-cartoon-gold-rush-has-hidden-tax-coppa-cuts-revenue-80.htm">TechTimes — Made-for-Kids / COPPA</a></li>
+        <li><a href="https://tubemind.io/blog/youtube-rpm-in-pakistan-2026">TubeMind — RPM in Pakistan</a> · <a href="https://which.pk/business/guides/youtube-earning-pakistan/">Which.pk — earning in Pakistan</a> · <a href="https://www.lilachbullock.com/youtube-monetization-in-pakistan/">Lilach Bullock — monetization in Pakistan</a></li>
+        <li><a href="https://biolinky.co/blog/youtube-shorts-strategy-2026">Biolinky — Shorts strategy</a> · <a href="https://sydium.com/blog/youtube-shorts-growth-guide">Sydium — Shorts growth</a> · <a href="https://air.io/en/audience-growth/do-youtube-shorts-help-your-long-form-videos-grow-data-from-18000-channels">AIR — 18,000-channel Shorts dataset</a></li>
+        <li><a href="https://faceless.my/niches/faceless-psychology-channel/">faceless.my — psychology channel RPM</a> · <a href="https://fluxnote.io/guides/faceless-youtube-channel-relationship-advice">FluxNote — relationship channel guide</a></li>
+      </ul>
+      <footer>Researched 5 Dec 2026 from live web sources. Mentor lessons are attributed opinion; anything tagged OFFICIAL is YouTube policy. Figures marked as estimates — RPM above all — are planning inputs, not promises. Re-verify the Feb 2027 Partner Program changes in YouTube Studio &gt; Earn before acting on them.</footer>
+    </section>
+  </main>
+</div>
+
+<script>
+// ---- 5-check scorecard (OutlierKit rule, in-memory only) ----
+var CHECKS = [
+  { id:'demand', title:'1 · Demand', go:'3+ related search terms over 1,000 searches/month', warn:'Only 1–2 terms clear 1,000/month', stop:'Nothing clears 500/month — veto check', veto:true },
+  { id:'competition', title:'2 · Competition density', go:'Most of the top 15 on-topic channels are under 20K subs, none over 100K', warn:'A few channels over 100K, but small ones are active', stop:'Top results all over 500K subs, no small channel active' },
+  { id:'outlier', title:'3 · Small-channel outlier rate', go:'50%+ of channels under 20K subs have a video at 3×+ their median', warn:'25–50% of small channels have a 3×+ outlier', stop:'Under 25% — veto check', veto:true },
+  { id:'monetisation', title:'4 · Monetisation paths', go:'2+ paths visible (ads, services, courses, products…) and one matches your plan', warn:'1 path matches your plan', stop:'No path fits (fatal for media-led channels; fine for service-led)' },
+  { id:'sponsor', title:'5 · Sponsor presence', go:'3+ brands sponsoring in the last 6 months, at least 1 backing several channels', warn:'1–2 brands seen', stop:'No sponsors at all' }
+];
+var state = {};
+var checksEl = document.getElementById('checks');
+CHECKS.forEach(function(c){
+  var row = document.createElement('div'); row.className = 'check-row';
+  var left = document.createElement('div');
+  left.innerHTML = '<div class="ct"></div><div class="cd"></div>';
+  left.querySelector('.ct').textContent = c.title + (c.veto ? ' — veto' : '');
+  left.querySelector('.cd').textContent = 'GO: ' + c.go + ' · Caution: ' + c.warn + ' · No-go: ' + c.stop;
+  var seg = document.createElement('div'); seg.className = 'seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label', c.title);
+  [['go','GO','b-go'],['warn','Caution','b-warn'],['stop','No-go','b-stop']].forEach(function(o){
+    var b = document.createElement('button'); b.type='button'; b.textContent=o[1]; b.className=o[2]; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){
+      state[c.id] = (state[c.id] === o[0]) ? null : o[0];
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      if (state[c.id]) b.setAttribute('aria-pressed','true');
+      renderVerdict();
+    });
+    seg.appendChild(b);
+  });
+  row.appendChild(left); row.appendChild(seg);
+  checksEl.appendChild(row);
+});
+function renderVerdict(){
+  var box = document.getElementById('verdict-box');
+  var done = CHECKS.filter(function(c){ return state[c.id]; });
+  if (done.length < CHECKS.length){ box.className='verdict'; box.innerHTML=''; return; }
+  var passes = CHECKS.filter(function(c){ return state[c.id]==='go'; }).length;
+  var vetoFail = CHECKS.some(function(c){ return c.veto && state[c.id]==='stop'; });
+  var big, txt;
+  if (vetoFail || passes <= 2){ big = 'NO-GO'; txt = 'Demand or the small-channel outlier rate failed, or 2 or fewer checks passed. “Without demand, nobody finds the videos. Without small-channel outliers, the niche only rewards channels that are already big.” Pick another niche — this is exactly the dead end the validation step exists to catch.'; }
+  else if (passes >= 4){ big = 'GO'; txt = passes + ' of 5 checks passed and neither veto check failed. The niche clears the mentors’ bar — move to the 20-title test, then test in batches (§04).'; }
+  else { big = 'GO — WITH CONDITIONS'; txt = '3 of 5 checks passed and neither veto check failed. Name the weak check before you commit, and design the test batch to answer it.'; }
+  box.className = 'verdict show';
+  box.innerHTML = '<div class="v-big"></div><p></p>';
+  box.querySelector('.v-big').textContent = big;
+  box.querySelector('p').textContent = txt;
+}
+
+// ---- Mentor filter ----
+var filterBtns = document.querySelectorAll('.filters button');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('#mentor-grid .mentor').forEach(function(m){
+      var cats = (m.getAttribute('data-cat')||'').split(' ');
+      m.classList.toggle('hidden', f !== 'all' && cats.indexOf(f) === -1);
+    });
+  });
+});
+
+// ---- Search (filters blocks inside sections) ----
+var searchInput = document.getElementById('kb-search');
+var searchCount = document.getElementById('search-count');
+var searchable = document.querySelectorAll('[data-search]');
+searchInput.addEventListener('input', function(){
+  var q = searchInput.value.trim().toLowerCase();
+  if (!q){ searchable.forEach(function(el){ el.classList.remove('hidden'); }); searchCount.textContent=''; return; }
+  var shown = 0;
+  searchable.forEach(function(el){
+    var hay = ((el.getAttribute('data-search')||'') + ' ' + el.textContent).toLowerCase();
+    var hit = q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+    el.classList.toggle('hidden', !hit);
+    if (hit) shown++;
+  });
+  searchCount.textContent = shown ? (shown + ' matching block' + (shown===1?'':'s') + ' — sections with no match are emptied.') : 'No matches. Try “outlier”, “CTR”, “RPM” or “baby”.';
+});
+
+// ---- Sidebar active state ----
+var navLinks = document.querySelectorAll('.navlist a');
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){
+      navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('section[id]').forEach(function(s){ obs.observe(s); });
+</script>
+</body>
+</html>

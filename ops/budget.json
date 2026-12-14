@@ -1,0 +1,34 @@
+{
+  "_comment": "Monthly credit caps per service. Changing caps = CEO decision (separate PR titled [RULES]). Ledger: ops/ledger/usage-YYYY-MM.jsonl",
+  "services": {
+    "vidiq": {
+      "match": "^mcp__vidIQ__",
+      "monthly_cap": 120,
+      "default_cost": 1,
+      "costs": {}
+    },
+    "tubealfred": {
+      "match": "^mcp__tubealfred__",
+      "monthly_cap": 40,
+      "default_cost": 1,
+      "costs": {}
+    },
+    "exa_agent": {
+      "match": "^mcp__Exa__agent_run$",
+      "monthly_cap": 0,
+      "default_cost": 1,
+      "costs": {}
+    }
+  },
+  "free_tools": [
+    "mcp__vidIQ__vidiq_balance",
+    "mcp__vidIQ__vidiq_get_profile",
+    "mcp__vidIQ__vidiq_user_channels",
+    "mcp__vidIQ__vidiq_generation_models_list",
+    "mcp__vidIQ__vidiq_job_poll",
+    "mcp__vidIQ__vidiq_jobs_list",
+    "mcp__vidIQ__vidiq_credit_usage_list"
+  ],
+  "publish_tools": "^mcp__vidIQ__vidiq_(video_upload|update_video|update_video_thumbnail|social_post_publish|social_post_draft_create|instagram_publish_reel|reply_to_comment|generate_comment_replies|youtube_comment_remove|media_remove|update_competitors|connect_youtube_channel|social_account_connect|social_account_remove)$",
+  "approval_required_tools": "^mcp__vidIQ__vidiq_(generate_video|image_generate|generate_thumbnail|refine_thumbnail|voiceover_generate|generate_music|audio_generate|sound_effect_generate|compose|compose_update|media_upscale|motion_graphics|edit_media|generate_clips|audio_separate_stems)$"
+}

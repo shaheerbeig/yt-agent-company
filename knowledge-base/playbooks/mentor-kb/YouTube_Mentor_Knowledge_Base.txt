@@ -1,0 +1,931 @@
+YouTube Mentor Knowledge Base
+
+ VerdictFindValidateTestPackagingFormats0 ViewsYPP & PakistanContradictionsMentorsOpen Questions
+
+Mentor Knowledge
+Base — YouTube
+
+Lessons combined from verified YouTube mentors, organised by topic. Source of truth for the 90-day YouTube-only lock: 5 Dec 2026 – 5 Mar 2027.
+
+ 01The verdict
+ 02Find a niche
+ 03Validate it
+ 04Test it
+ 05Titles, hooks, retention
+ 06Formats & angles
+ 070 views & mistakes
+ 08YPP & Pakistan
+ 09Where mentors disagree
+ 10Mentor directory
+ 11Open questions
+ 12Sources
+
+How to read the tags
+
+ OFFICIAL YouTube policy, not opinion.
+
+ VERIFIED LIVE Source opened and read on 5 Dec 2026.
+
+ INDEX Search snippet or secondary summary — treat with more caution.
+
+Source of truth · Researched 5 Dec 2026
+
+# What the mentors actually teach — combined, checked, and flagged where they disagree.
+
+Built from Ammar Nisar, Think Media, Nick Nimmin, vidIQ, Roberto Blake, Derral Eves, TubeBuddy, Matt Par and the 2026-verified faceless educators. Every number carries its source. Mentor opinion is never presented as YouTube policy — official rules are tagged and kept separate.
+
+ 90-day lock 5 Dec 2026 – 5 Mar 2027
+ Audience USA / UK, English, faceless
+ Budget PKR 5,000–10,000 / month
+ Time 2–3 h weekdays · 4–5 h weekends
+
+Read this first — time-sensitive
+
+## YouTube doubles the Partner Program bar on 1 Feb 2027 — inside your 90-day lock.
+
+Announced on YouTube's Official Blog on 10 Aug 2026, with operational detail on YouTube's separate “Changes to the YouTube Partner Program” Help page (reported by Search Engine Journal and Sirency, linked below): new applicants from 1 Feb 2027 need 8,000 qualified watch hours (was 4,000) or 20 million qualified Shorts views (was 10M). A channel started 5 Dec 2026 will almost certainly apply under the new bar. That makes long-form the monetisation route, with Shorts as discovery only — Shorts-feed views do not count toward watch hours.
+
+Until 31 Jan 2027
+4,000 hrs / 10M
+1,000 subs + 4,000 watch hours in 12 months, or 10M Shorts views in 90 days.
+
+From 1 Feb 2027
+8,000 hrs / 20M
+Subs unchanged at 1,000. Existing partners keep status but must accept updated terms by 31 Jan 2027.
+
+Two warnings: the main YPP overview page fetched on 5 Dec 2026 still showed the old figures in its body text — verify in YouTube Studio > Earn before planning. And YouTube has not published what happens to applications still pending on 1 Feb 2027. Do not treat 31 Jan as a guaranteed “apply by” deadline — that claim is unverified creator inference (see Contradiction 11).
+
+Sources: SirenCY — Monetization Changes 2027 · Search Engine Journal · YouTube Help — YPP eligibility OFFICIAL
+
+01
+
+## The verdict on your four interests
+Ranked by the evidence in this base — proven channels, RPM estimates, production cost, and policy risk. Not by hype.
+
+1
+
+### Psychology / self-improvement — stickman
+
+Strongest fit. Proven stickman channels exist (Psychology Insight, StickFigure Explains, Revers Hub), the topics are evergreen, US/UK long-form RPM estimates run $4–$10, production is cheap, and narration carries the video — no face, no expensive footage.
+ CORE NICHE — GO
+
+RPM: faceless.my · Autober INDEX — estimates, never guarantees.
+
+2
+
+### Relationship psychology
+
+Same engine, similar audience. RPM estimates conflict directly: $3–$8 (Autober) vs $8–$20 claimed (FluxNote). Plan on $3–$8; treat $8–$20 as unverified. One hard rule: narrating Reddit posts (r/relationships, r/AmItheAsshole) verbatim is exactly what the reused-content policy catches — stories must be rewritten with original commentary.
+ STRONG SECOND ANGLE
+
+FluxNote guide INDEX · Conflict flagged in §09.
+
+3
+
+### Stickman survival / “what if” stories
+
+Proven template: second-person, disaster + days + place (“Zombie Outbreak: 30 Days Locked Inside a Supermarket” — 3.2M views on a 56.7K-sub channel). Works as a second format inside the same channel family, with Shorts cut from each long video.
+ PROVEN FORMAT — TEST IT
+
+StickReel — 7 faceless ideas with real examples VERIFIED LIVE
+
+4
+
+### Baby scolding dad cartoon
+
+A real Shorts trend — role reversal, baby as boss/judge, warm payoff. But it carries the highest risk in this base: animated baby characters are a signal YouTube uses to auto-classify a channel as Made for Kids (comments, end screens and personalised ads off; RPM ~$1–$3), the same-situation-same-outcome template is what the repetitive/inauthentic-content rule targets, and no mentor teaches it as a curriculum niche. Use it only as a Shorts test angle inside a family-comedy-for-adults channel — never as the core long-form niche.
+ TEST ANGLE ONLY — HIGH RISK
+
+Examples: Daddy Mommy & Me · Baby Boss FIRES His Dad INDEX · Made-for-Kids risk in §08.
+
+Budget reality
+
+PKR 5,000–10,000/month covers one paid tool at most — vidIQ Boost ($19/mo) or 1of10 Basic ($19/mo), both ~US$19 as reported Nov 2026. Everything else in this base is free: YouTube autocomplete, the Studio Research tab, manual outlier checks, CapCut free, and YouTube's own free Test & Compare. Do not buy TubeBuddy Legend (~$29.99/mo reported) for A/B testing — YouTube's free native tool does titles and thumbnails now.
+
+02
+
+## Find a niche — the convergent method
+vidIQ, Nick Nimmin, Think Media, 1of10, OutlierKit and Ammar Nisar teach different flavours of the same thing: start from an audience and a proven outlier, never from a “best niches” list.
+
+Think Media / Sean Cannell
+
+### One sentence, or it's not a niche
+
+A channel must be describable in one sentence: specific audience + specific problem + specific format. “Go narrow and deep” — one medication, one regional fishing technique beats a broad category every time.
+
+Think Media Podcast Ep. 474 — 2026 strategy INDEX
+
+Nick Nimmin · via vidIQ
+
+### Search intent first
+
+“When you're thinking of search, you've got to think of intent of the viewer, what are people actually searching for that I can make content for?… The path there is to solve people's problems.” Method: YouTube autocomplete, Google Trends, repeated questions in comments, Studio Research/Trends.
+
+vidIQ — How to Get More Views in 2026 VERIFIED LIVE
+
+vidIQ
+
+### The 4 pre-commitment questions
+
+1) Can I produce 30–50 useful video ideas for this audience? 2) Is there evidence people want these topics? 3) Are smaller channels succeeding with related content? 4) Do I enjoy it enough to keep improving? A specific promise (“kettlebell workouts for people over 40”) gives YouTube a clear viewer; “fitness” gives it nothing.
+
+vidIQ VERIFIED LIVE
+
+Ammar Nisar · Pakistan, Urdu/Hindi
+
+### Niche research as a multi-class subject
+
+His reported curriculum puts core concepts before niche research (Classes 3–4), then Niche Research Parts 1–3 (Classes 5–7), then a dedicated class on when to jump on a niche (Class 8). Evaluation factors: audience demand, competition, content volume, recent channel performance, video formats, viewer geography, monetisation potential, production difficulty, content availability, long-term growth. His timing rule: “a niche should not be selected only because another creator is earning from it.”
+
+CourseHit summary of Ammar's course VERIFIED LIVE — secondary aggregator; curriculum is reported, not verified from his own channel. No numeric thresholds were found — see §11.
+
+Derral Eves · The YouTube Formula
+
+### Audience first, then 3–5 content buckets
+
+Identify the ideal viewer (demographics, psychographics, viewing behaviour), study competitors for what works and where the gaps are, then define 3–5 recurring content buckets the audience actually wants.
+
+Uscreen — Derral Eves on YouTube success INDEX
+
+Roberto Blake
+
+### Build the audience avatar
+
+An imaginary ideal viewer: what they value, demographics, geography, age, pain points, goals. Write ideas, target sponsors and align content to that avatar. Pillars: storytelling, emotional connection, variety within the pillars.
+
+“Find Your Niche and FINALLY Beat the Algorithm” INDEX — via AI summary, treat with caution.
+
+### Outlier-first discovery (1of10 / FacelessCampus method)
+
+- List the top 10 competitor channels in the niche. Sort each channel's uploads by Popular and by views/hour.
+
+- Build a format inventory, not a title list: count which formats repeat across several channels (“I tried X for 30 days”, “X explained in plain language”, “beginner vs pro”, “the mistake everyone makes with Y”).
+
+- A format that beats usual views on several channels is a pattern. One that worked once on one channel is a spike.
+
+- Use a separate research account that only clicks faceless videos, so your homepage shows the niche — not your personal taste.
+
+Source: FacelessCampus — outlier & competitor research INDEX
+
+The 20-title test
+
+Before committing to a niche, write 20 video titles. If you run dry at 12, the niche is too narrow — pick a wider angle. If all 20 sound like the same video, YouTube may agree with you (that's the repetitive-content risk). Converges with vidIQ's 30–50 idea test.
+
+ShortsCrafter — stick figure channel guide VERIFIED LIVE
+
+### Angles inside one niche — Think Media's 4 format machines
+
+### How-To
+Evergreen and searchable — but saturated. Search intent carries it.
+
+### How I
+Personal story and results. Your own journey as the proof.
+
+### How They
+Someone else's story — borrowed credibility when you have no results yet.
+
+### I Tried
+An experiment. “Document, don't create” — the equaliser for new creators with no case studies.
+
+For stickman, angles are title templates, not topics: “Zombie outbreak: 30 days locked inside a ___”, “Psychology of people who ___”, “How to actually ___ in N minutes”. Full angle list in §06.
+
+03
+
+## Validate it — before you make a single video
+The outlier is the central signal every mentor uses: a video's views compared to its own channel's usual views. Never compare a video to another channel's subscribers.
+
+### Why views-vs-subscribers misleads
+
+A 200K-view video means little on a 2M-sub channel; on a 500-sub channel it means viewers wanted that subject badly. Nick Nimmin's own teardown makes the point: 933K subs, but median long-form views of 4.6K — “subscriber count tells you about the past; the median tells you about now.” Always use the channel's median of its last 10–15 videos, never the average.
+
+Source: PimpMyViews — channel teardown INDEX
+
+### Outlier definitions disagree — pick one bar and keep it constant
+
+ | Method | Outlier definition | Pass bar
+
+ | Manual (WhatBlag / FacelessCampus) | Video views ÷ channel's median of last 10–15 videos | ≥ 3×
+
+ | vidIQ | Views ÷ channel's usual | flags 5×+
+
+ | 1of10 (Nate Curtiss filter) | Last 6 months, ≥50,000 views, ≥10 min long | ≥ 2×
+
+ | ViralShooter / 1of10 tab | Last 30 days; must also clear 100K views (long) / 500K (Short) | ≥ 10×
+
+ | OutlierKit | Small-channel outlier rate across the niche | ≥ 50% of channels <20K subs have a ≥3× video
+
+The principle is unanimous; the number is a tool setting. This base uses 3×, per the manual method. Worked example from OutlierKit: a 549-subscriber channel with a 5,975-view video = a 23.2× outlier. Warning: views far ahead of subs can be paid promotion — exclude those videos.
+
+### Run the check yourself — OutlierKit's 5-check scorecard
+
+Tap a verdict for each check, based on a niche you're researching. The decision rule is OutlierKit's own: demand and small-channel outlier rate carry a veto — if either is a no-go, the niche is a no-go no matter what else passes. The author states these are his working rules of thumb, not industry standards.
+
+Source: OutlierKit — Validate a YouTube Niche VERIFIED LIVE
+
+### vidIQ Niche Finder (free, no account)
+
+Viability score 0–100 = 40% inverted competition + 40% growth potential + 20% monetisation. Bands: viability ≥75 strong, 50–74 mixed, <50 limited · demand ≥70 high, 40–69 moderate · competition <40 low, 40–69 medium, ≥70 high · monetisation (0–10 scale) ≥7 high. Estimated RPM is US long-form; Shorts are modelled at just 2% of the long-form rate. Compare 2–3 ideas and pick steady demand with matchable competition. Note: vidIQ's demand score is relative (0–100), not a monthly search count — never quote it as search volume.
+
+Source: vidIQ Niche Finder INDEX
+
+### Pass / fail summary
+
+ | Check | Pass | Fail
+
+ | vidIQ viability | ≥ 75 | < 50
+
+ | Small channels with a ≥3× outlier | ≥ 50% of channels <20K subs | < 25%
+
+ | Demand (OutlierKit) | 3+ search terms >1,000/month | Nothing >500/month
+
+ | Competition (OutlierKit) | Top 15 mostly <20K subs, none >100K | Top all >500K, no small channel active
+
+ | Title test | 20 titles written easily | Dry at 12
+
+ | Idea test (vidIQ) | 30–50 ideas possible | No
+
+### RPM — estimates only, and they follow the viewer
+
+RPM follows the viewer's country, not the creator's. Pakistani audience ≈ $0.20–$1 per 1,000 views; mostly US/UK/CA English ≈ $5–$12; US/UK high-value niches $12–$25+. That is the entire economic case for English, US/UK-targeted content from Pakistan. YouTube publishes no per-view rate — every figure below is a secondary model or a creator claim.
+
+ | Niche (US/UK long-form) | Estimate | Trust note
+
+ | Psychology | $4 – $10 | Two sources agree on the range
+
+ | Dark psychology, 8–20 min | $4.58 – $8.40 | Model-generated — loosest estimate in this base
+
+ | Relationships | $3 – $8 vs $8 – $20 claimed | Direct conflict — plan on $3–$8 (§09)
+
+ | Investing / personal finance (vidIQ model) | $4.80 – $12.80 | Stated model, Oct 2026. A $25–$60 roundup claim conflicts — don't plan on it
+
+ | Made-for-Kids content | $1 – $3 | Structurally lower vs $5–$15 general audience
+
+ | Shorts (dark psychology) | $0.08 – $0.14 | Discovery money, not living money
+
+Sources: TubeMind — RPM in Pakistan 2026 · vidIQ — investing niche · AIEarnerMaker INDEX
+
+04
+
+## Test it — batches, ladders, and the kill decision
+“How many videos before I judge?” is the most-quantified disagreement in this whole base. The resolution: different numbers measure different things.
+
+ | Creator | Number | What it actually measures
+
+ | Adam Ivy | 6 | Video where YouTube worked out his audience cluster (earlier videos 100–300 views; video 6 jumped to 20K+)
+
+ | Caleb Boxx | 10 → 15 | First 10 normally get 10–100 views. Judge at 15: ~5,000 views on every other video, or quality/niche is off
+
+ | Steffen Miro | 15 | Any good niche should blow up within 15; if it flatlines, stop and go back to niche research
+
+ | Romayroh | 15–20 | Over 100,000 impressions = YouTube picked the channel up; under that, start a new channel
+
+ | Matt Par | 33 | One video takes off on average inside the first 33 — the “33 rule”
+
+ | Paddy Galloway | 30–50 | At 1–2/week — the establishment / skill phase
+
+ | Fabio Morena | 50 | 2/week for 6 months. No 100K-view video by then = something is wrong
+
+ | Roberto Blake · Colin and Samir | 100 | Enough data / truly develop a style. Biggest YouTubers had <5,000 subs after their first 100
+
+Corpus of 955 strategy videos, Oct 2026: BecomeViral — How Many Videos Before a Channel Takes Off? VERIFIED LIVE
+
+### Your ladder for the 90-day lock
+
+The 48-creator consensus in that corpus: do not judge a channel before 30–50 videos, and think in batches of 5–10 — never react emotionally to one video. Scaled to 90 days, the ladder is:
+
+<10
+Keep uploading
+No judgement. The first ~10 videos are calibration — YouTube is learning who the channel is for.
+
+10
+First review
+A few videos over 1,000 views = moderate signal, continue to 20–30. Nothing over 100 views = concerned — fix the content before spending more. Nothing over 1,000 impressions = possible account trust problem (Arnas).
+
+20–30
+The decision point
+Still nothing working = the pivot question. Check the kill test below before deciding it's the niche.
+
+33–50
+Niche verdict
+Matt Par's 33 and Fabio's 50 live here. 90% of creators quit within the first 20 (Dave Jeltema) — the ladder exists so you don't.
+
+Videos can take months
+
+One documented video sat ~4 months, another ~100 days, then did 300K views in a day. Evergreen videos can take 6 months to pick up. A flat first week is not a verdict — and the median long-form video gets only 234 views in its first week (vidIQ analysis of 38.2M videos), with 70.1% getting under 1,000.
+
+vidIQ — Why Are My Videos Not Getting Views? VERIFIED LIVE
+
+### Kill vs continue — run this test, not a gut feeling
+
+- Fabio Morena: after 50, check whether competitors in the same niche still pull views. If yes — your videos are the problem. If no — pivot.
+
+- Matt Par: if an evergreen niche has proven channels and you see no traction, change the content type inside the niche, not the niche. “Pulling the plug on a type of content” was his biggest growth lever.
+
+- Aprilynne Alter: 50 failures in the same lane = make a new hypothesis.
+
+- BecomeViral's plain version: “Are people starting 3 months ago and making 30k a month, and their videos suck? If so, it's a skill issue. Are there no new channels, and the biggest channels barely making 30k a month? Then it's probably not a good niche.”
+
+- Sunk-cost warning: “What you don't gain in money you gain in experience… If you lose the obsession after 20 or 30 videos, maybe go start another channel.”
+
+### Shorts vs long-form — different jobs, different tests
+
+- Long-form earns watch hours (YPP) and mid-roll ads. Shorts are discovery. Shorts-feed views do not count toward the 4,000/8,000 watch hours OFFICIAL.
+
+- Shorts judgement point — flagged conflict: Biolinky says judge at 20–30 Shorts, not 10 (3–5/week; the 20th Short regularly outperforms the first by 10×+). Sydium claims 200+ before the algorithm consistently recognises the niche. The 200 figure is a single-guide outlier claim — do not plan a 200-Short test inside 90 days at 2–3 h/day. Use 20–30.
+
+- Ratio (AIR, 18,000 channels, Mar 2025–Mar 2026): optimal Shorts share is 25–40% of uploads (~1–2 Shorts/week alongside long-form). Above 55% Shorts crowds out long-form; below 10% is essentially long-only. Mixing helped subs in fitness/food/business/education; it flipped in gaming/science/entertainment at scale. Correlational, not causal.
+
+- Shorts signals are swipe-away rate and watch-through, not CTR. Best Shorts run 20–45s (Sydium). A Short must serve the same audience and promise as the long-form it feeds, or the views don't convert (vidIQ).
+
+- vidIQ on testing directions: “Testing is often better than guessing… publish a small number of videos in each [direction] and compare both audience response and your willingness to keep creating them.”
+
+Sources: Biolinky — Shorts strategy 2026 · Sydium — Shorts growth guide · AIR — 18,000-channel dataset INDEX
+
+Cadence that fits your hours
+
+Matt Par / BecomeViral: start 1 long-form per week, raise later; faceless channels: 2–3 better videos/week, NOT 7/week. ShortsCrafter's stickman schedule: 1 horizontal 8–10 min video/week + 2–3 Shorts (60–90s) cut from it. That fits 2–3 h weekdays once scripting is counted. A daily-Shorts plan does not.
+
+### Thresholds to watch while testing
+
+ | Signal | Reading
+
+ | Impressions >1,000/video, no views | Skill / packaging problem — not a shadowban (BecomeViral)
+
+ | No video above 1,000 impressions after 10 uploads | Possible account trust problem (Arnas)
+
+ | >100,000 impressions after 15–20 videos | Channel has been picked up (Romayroh)
+
+ | First 10 videos at 10–100 views each | Normal (Caleb Boxx)
+
+ | Nothing over 100 views after 10 uploads | Content problem, not algorithm problem (BecomeViral)
+
+05
+
+## Titles, thumbnails, hooks, retention
+Diagnose in order. vidIQ's VIEW framework: Visibility (impressions) → Interest (CTR) → Engagement (retention) → Watch Next. Fix the weakest stage first — never all four at once.
+
+### Finding topics
+
+- YouTube + Google autocomplete, Studio Research/Trends, Google Trends, repeated comment questions, and outlier videos (§03).
+
+- Ammar Nisar, Class 10 (Topic Research): audience questions, competing channels, recent high-performing videos, search demand, recommended-feed trends — a mix of evergreen and emerging topics.
+
+- Do not copy an outlier 1:1. “Take a strategy and a format that is already working and plug in a new keyword” (BecomeViral). Copying the video itself is what the reused-content policy targets.
+
+### Title psychology
+
+Think Media / Sean Cannell
+
+### The formula
+Title Style + Reason to Click + Who It's For = Winning Title. Style: how-to (problem-solving) or story (curiosity). Reason: solve a problem, fix a mistake, surprise, reach a goal. Who: new moms, business owners, beginners…
+Sean Cannell, Instagram reel, Dec 2025 INDEX
+
+Jake Thomas · Think Media Podcast Ep. 373
+
+### Never be original with titles
+Model titles on previously successful videos. Three click-worthy emotions: fear, curiosity, desire.
+Podcast Ep. 373 INDEX
+
+vidIQ
+
+### What works
+Specific result/benefit, a clear question, a number (concrete scope), contrast or an unexpected outcome, an open loop the video genuinely resolves. Overpromising gets the click — then viewers leave and engagement weakens.
+
+Derral Eves
+
+### Under 60 characters
+Deliver on the title/thumbnail promise at the start, re-engage, deliver again at the end, tease a follow-up.
+
+Stickman titles: ask the question the video answers (“Why did the Roman Empire fall?”) and save cleverness for the script. “How to actually ___ in N minutes” — “actually” signals not-the-usual-advice. Lowercase, casual titles feel like a friend, not a guru.
+
+### Thumbnail psychology
+
+- vidIQ: one obvious focal point, readable contrast, face/emotion when it fits, minimal text, a visual question or result. Thumbnail and title must complement, not repeat each other — one establishes the topic, the other creates curiosity.
+
+- Nick Nimmin: clean, readable, high contrast, minimal text — thumbnails that “stop the scroll”.
+
+- Stickman-specific: a frame from the video is a weak thumbnail — white and flat, thin lines vanish in a grid. Use one large stick figure, an exaggerated expression, a saturated background, 2–4 words in heavy type. The expression does most of the work at thumbnail size.
+
+- Test, don't guess: YouTube Studio Test & Compare is free and native — up to 3 titles/thumbnails, winner decided by watch-time share, usually within 2 weeks. Shorts, premieres and made-for-kids videos can't be tested OFFICIAL. vidIQ's starting move: take your lowest-CTR video from the last 3 months, redesign it, run the test.
+
+### CTR benchmarks — the only official anchor is YouTube's own
+
+ | Source | Bands
+
+ | YouTube Help OFFICIAL | Half of all channels and videos sit at 2–10% impressions CTR. High CTR + low watch time = clickbait signal.
+
+ | vidIQ (directional) | 1–2% low · 2–4% average · 4–7% strong · 7–10% excellent
+
+ | Secondary compilations | 4–10% “healthy”, excellent 10%+, poor <2% — treat as rough only
+
+Never judge CTR in isolation: search viewers have stronger intent than homepage viewers, and a broader audience lowers CTR while raising total views. Compare a video to your own channel's typical CTR for the same traffic source.
+
+### The hook — mentors differ on the window, agree on the job
+
+- Shorts: hook in 1–2 seconds (Biolinky); the first 1–3 seconds need fast movement or a compelling question.
+
+- Nick Nimmin: the first 30 seconds must tell the viewer they're in the right place — not introduce yourself. “Hooks precede credibility, every single time.” Hook inside the first 5s, pattern interrupt every 30–60s. Keep a viewer past 30s and most continue.
+
+- vidIQ (Dan Carson): restate the promise and preview the payoff; show the result first, then explain how it happened; present the central problem immediately; open a question the video resolves. Cut logo animations, broad welcomes, and any background that can wait. A sharp drop in the first 30s = rewrite the opening before changing anything else.
+
+- Derral Eves: curiosity gap, pattern interrupt in the first 5s, Promise + Proof, data-as-hook (lead with a surprising number).
+
+- Think Media “Perfect Video Recipe”: Big Idea (topic/title/thumbnail) → Hook (curiosity, tension, tease, credibility) → Content (“Be brief. Be bright. Be fun. Be done.”) → Transition to another video — never announce the ending.
+
+- George Blackman (retention): hold back the main takeaway and build tension “without annoying your viewer”, so the retention graph stays flat.
+
+### Retention & viewer psychology
+
+ | Video length | vidIQ pass bar (avg % viewed) | Stretch
+
+ | 5–15 min | > 40% | 50%+ = excellent, not “pass”
+
+ | Over 15 min | > 30%
+
+- Read the graph: dips = skipped/left (repetition, long transition, tangent, promised answer too slow). Spikes = rewatched/shared — study that moment's pacing, subject and delivery, and reuse the pattern. Steep drop in the first 30s = weak hook. A gradual decline is normal.
+
+- Techniques (vidIQ): change the visual when the idea changes; examples instead of repeated explanation; preview what's next; break long processes into visible steps; remove dead air; chapters; vary delivery.
+
+- Derral Eves: average view duration is the most important metric; CTR + retention drive recommendations; satisfaction signals (likes, comments, shares, post-video subs) matter too.
+
+- George Alexander (scripting): hook → body → payoff → call to action; one emotion per video, amplified by the thumbnail, hook, body and ending — not four different emotions.
+
+- Packaging biases: vidIQ's Dan Carson teaches that six psychological biases decide whether a video gets watched or skipped. The article fetched for this base names that video but does not list all six — so they are not listed here rather than invented. Retrieve the vidIQ video before quoting them (§11).
+
+06
+
+## Formats & angles — with real channel proof
+A format beats volume. Across every proven example below, the pattern is the same: a title template, not a topic list — and narration carries the video.
+
+How to pick a format for a niche — the convergent rule
+
+ShortsCrafter's test: “Can the narrator's story be acted out by stick figures in a plain setting? If yes, the format adds something. If the viewer wants to see the real thing, stick figures get in the way.” Skip niches that need real footage or faces: product reviews, gaming, travel, news, reactions.
+
+ShortsCrafter VERIFIED LIVE
+
+### Proven stickman / cartoon channels (checked Nov 2026, via StickReel)
+
+Ink Explainer · 159K subs
+
+### Ancient humans / prehistory
+Top video: 18M views — “What Did Ancient Humans Actually Do All Day?” (11:12). Long-form 8–15 min, sources linked under the video.
+
+Nobody Gets In · 56.7K subs
+
+### Stickman survival, 2nd person
+Top video: 3.2M views — “Zombie Outbreak: 30 Days Locked Inside a Supermarket” (10:41). Long 8–12 min + Shorts parts. Title template: disaster + days + place. Sequels stretch to 150 days.
+
+Psychology Insight · 41.9K subs
+
+### Psychology explained
+Top video: 188K views — “Psychology Facts About People Who Stay Up Late” (6:48). Mid-length 5–8 min, evergreen topics.
+
+Revers Hub · 122K subs
+
+### “Psychology of people who…” Shorts
+Top video: 5M views — “Psychology of People Who Don't Get Tattoos” (0:56). Shorts 45–60s; the title is the format; comments arguing = engagement.
+
+StickFigure Explains · 113K subs
+
+### Self-improvement stickman
+Top video: 4.8M views — “how to actually quit any addiction in 9 minutes”. Long-form 6–10 min.
+
+Historically · 1.63M subs
+
+### Bizarre history, fast & funny
+Top video: 3.5M views — “The Shortest War EVER”. Long 10–30 min + Shorts. Hand-animated, “No AI” — the narrator's personality is the moat.
+
+stickmanstorys22 · 3.99K subs
+
+### Interactive stories
+Top video: 25K views — “14 floors up full reversed votes movie” (22:47). Story parts as Shorts, each ending on a viewer vote, full compilation as long-form. Proof a tiny channel can work this format.
+
+The shared lesson
+
+### Spend time on the script + first 10 seconds
+Every one of the seven runs on a repeatable title template and strong narration — not on upload volume.
+
+Source: StickReel — 7 faceless channel ideas with real examples VERIFIED LIVE
+
+### Angles inside one niche — psychology, worked out
+
+- Self-descriptive topics (viewers recognise themselves): night owls, overthinkers, people who replay conversations, people who can't stand silence, people who are always early.
+
+- “Psychology of people who ___” from both sides: tattoos vs no tattoos scored 166K vs 5M views — same format, opposite angle, a 30× difference. Always test both sides of a trait.
+
+- Cognitive biases — named effects viewers can catch themselves doing.
+
+- Relationship / social psychology: “Why we're attracted to people who are bad for us”, “Psychology of first impressions”.
+
+- Self-improvement: “how to actually stop overthinking in 7 minutes”.
+
+### Other faceless formats mentors teach
+
+### AI documentary
+Level up with Blessing's workflow: topic → script → scene prompts → footage → voiceover → CapCut edit → music/text → export. Worked example: the Roman Empire.
+
+### Listicle
+“Psychology of people who…” (Shorts, <60s) and “7 PROVEN Ways…” (Nimmin). Numbers promise concrete scope.
+
+### Narrated explainer
+Relationship advice: story → script (1,300–1,600 words for 8–10 min) → AI voiceover → stock/animation assembly in CapCut (free) or Descript ($15/mo).
+
+### Script lengths — plan your writing time
+
+ | Video | Words | Note
+
+ | Short, 30–60s | 110–130 | One idea, one payoff
+
+ | Short, 60–90s | 170–190 | 
+
+ | Long, 6–8 min | 950–1,100 | Under the mid-roll line
+
+ | Long, 8–10 min | 1,300–1,500 | 8 min is the mid-roll line — matters under the 8,000-hour bar
+
+ | Long, 10–12 min | 1,625–1,800 | 
+
+ | Long, 12–15 min | 1,950–2,250 | Picture changes ~every 5 seconds throughout
+
+Source: ShortsCrafter VERIFIED LIVE — arithmetic for planning, not a promise.
+
+### Baby scolding dad — the format as observed (not mentor-taught)
+
+Shorts-first, role reversal (baby as boss/judge), little or no dialogue, cute reactions, everyday family moments, warm payoff (a hug). Observed examples: “Dad Tried Everything… Baby Fixed It in 1 Second”; “What If Your Baby Reviewed You on YouTube?” (Baby Leo roasts dad, 1/10 rating); “Baby Boss FIRES His Dad!”; “Dibs on Daddy” — AI-animated and labelled altered/synthetic. No mentor in this base teaches it by name — it is an observed trend, and its Made-for-Kids and repetitive-template risks are covered in §07 and §08.
+
+Examples: Baby Leo roasts dad · Dibs on Daddy INDEX
+
+07
+
+## 0 views, common mistakes & demonetisation risk
+Almost every “0 views” case is one of four causes — and almost none of them is a shadowban.
+
+### vidIQ's 4-cause diagnosis
+
+### 1 · Weak packaging
+Impressions but low CTR → fix the title/thumbnail before re-editing anything.
+
+### 2 · No demand
+Barely any impressions → the topic was never validated. Go back to §03.
+
+### 3 · Poor retention
+Clicks but early exits; the graph drops in the first 30s → the hook must deliver on the title immediately; cut the slow intro; tighten pacing.
+
+### 4 · Weak channel signals
+The problem runs across many videos, or the channel is new with no audience data → tighten the niche, publish consistently, study your own overperformers.
+
+No impressions
+= demand / topic problem
+The video was never shown. Packaging can't fix a topic nobody wants.
+
+Impressions, no clicks
+= packaging problem
+Shown but not chosen. Title and thumbnail only.
+
+Clicks, no watch time
+= content problem
+Chosen but not kept. Hook and retention only.
+
+Source: vidIQ VERIFIED LIVE, updated 17 Jun 2026.
+
+### What YouTube itself says about few/no views
+
+- “YouTube needs time to identify the right audience… New videos may initially be shown to a small group… The channel has limited audience data.” Check: video is Public; no copyright/age/Guidelines restrictions; Studio → Analytics → Content for impressions, CTR, AVD and traffic sources.
+
+- Do not buy views, use view-exchange, or repeatedly watch your own video — invalid traffic is filtered. “YouTube does not guarantee a specific number of impressions or views.”
+
+- vidIQ adds: a new upload is tested for 24–72 hours with a small audience before a wider push. Confirm HD processing has finished. The first ~10 videos act as calibration.
+
+- Nick Nimmin, bluntly: “The reason you didn't get any views is because you haven't developed the skills to create the kind of content that would draw the right viewer — not because there was something wrong with the algorithm.” The algorithm is response-based.
+
+- Community warm-up advice (unverified — treat cautiously): spend 20–30 min/day watching/liking/commenting in-niche as a viewer; verify phone/ID for intermediate/advanced features; upload Shorts at 9:16, 1080×1920, with no TikTok watermark; niche keywords in the title and first two lines of the description.
+
+Sources: YouTube Help Community OFFICIAL (community thread) · Nick Nimmin via VidPros INDEX
+
+### Mistakes the mentors converge on
+
+- Random, unfocused content — dilutes channel focus and confuses recommendations. Never ask friends/family outside the niche to subscribe or watch (Nimmin, vidIQ, Think Media).
+
+- Chasing unrelated trends — one click, never a return (vidIQ).
+
+- Tags/hashtag obsession — tags are “useless many years ago — and still are today” (Nimmin). Spend that time on topic, thumbnail, hook.
+
+- Slow intro, logo, “welcome back” — cut it (vidIQ, Nimmin, Derral Eves).
+
+- Overpromising packaging — high CTR + low watch time reads as a clickbait signal OFFICIAL.
+
+- Copying a giant channel (Bright Side, The Infographics Show) with no model for your level — “That's not a niche problem. That's a modeling problem” (BecomeViral).
+
+- Volume over quality — daily generic AI uploads are exactly what the inauthentic-content rule targets (below).
+
+- Quitting at video 7–10 — 90% quit within the first 20 (Dave Jeltema).
+
+- No end screen / no next video — the session ends and the Watch Next stage fails (vidIQ).
+
+- Stickman-specific: auto-posting a generic video every day; the same character in the same situation with the same outcome (ShortsCrafter).
+
+### Demonetisation: AI, reused & inauthentic content OFFICIAL POLICY
+
+- AI is not banned. TeamYouTube FAQ: “Channels using AI can still be eligible for monetization, provided they follow YouTube's monetization policies.” Rejection risk is when content is “not clearly original” or YouTube “cannot tell that you made the content”.
+
+- 15 Jul 2025: “repetitious content” was renamed “inauthentic content” — a clarification, nothing newly banned.
+
+- Mid-Jul 2026 split it into 3 named ineligible categories: (1) generic/repetitive — including “AI-generated content made with generic or unoriginal templates giving the impression of mass production without adding the creator's original, authentic insights or perspective”; (2) unsatisfying/off-putting; (3) AI personas advising on sensitive topics (health, finance, law, politics).
+
+- A series with the same characters is allowed when each episode has a distinct storyline, focus or concept. Using AI to visualise a character or story you invented is listed as acceptable.
+
+- Reused content (a separate rule): repurposing content already on YouTube or another source without significant original commentary, substantive modification, or educational/entertainment value. It catches narrating Reddit posts, Wikipedia, news feeds or other creators' clips verbatim — directly relevant to relationship channels.
+
+- Enforcement note (Nov 2026): creators reported demonetisations on 16–23 Nov 2026 for “repetitive/inauthentic”, some with AdSense balances removed. The archived policy from 2 Nov matched the live page — the rules did not change that week; enforcement may have tightened. YouTube had not commented publicly by 24 Nov 2026.
+
+- Appeal lesson (Princess chiamaka): a faceless prayer channel demonetised for reused content was reinstated on appeal by showing the creative process. Saying “my content is original” is not enough without showing the process.
+
+- Natalie Fong: 5 faceless channels failed and 600+ videos deleted before she was monetised. She now teaches the updated policies with 25 examples of content that may hurt a channel.
+
+Policy via secondary summaries — verify on YouTube's channel monetisation policies page before relying on it. Sources: Revid — AI monetization policy · Topfluencers INDEX
+
+08
+
+## Partner Program & Pakistan specifics
+Official rules first, then what changes in Feb 2027, then the Pakistan facts most generic guides get wrong.
+
+### Current thresholds OFFICIAL
+
+- 1,000 subscribers + 4,000 qualified watch hours in the last 12 months, OR 1,000 subscribers + 10 million qualified Shorts views in 90 days.
+
+- Also required: follow the channel monetisation policies; live in a YPP country; no active Community Guidelines strikes; 2-Step Verification on; advanced features access; one active AdSense for YouTube account linked.
+
+- Qualified = public long-form, and public Shorts in the Shorts Feed only. Private, unlisted, deleted, ad-campaign and Shorts-feed hours do not count toward the 4,000.
+
+- Apply in Studio → Earn → Apply Now. Review typically takes ~1 month; appeal within 21 days if rejected; re-apply after 30 days (90 days if not the first rejection). Meeting the threshold does not guarantee entry — the whole channel is reviewed.
+
+- Monetisation may be turned off after 6+ months without an upload or Post (current page).
+
+- Revenue share: 55% long-form / 45% Shorts to the creator. No change in 2027.
+
+YouTube Help — YPP overview & eligibility VERIFIED LIVE 5 Dec 2026.
+
+### From 1 Feb 2027 OFFICIAL ANNOUNCEMENT
+
+- New applicants for ads/Premium: 1,000 subs + 8,000 qualified watch hours in 365 days OR 20M qualified Shorts views in 90 days.
+
+- Existing partners: status not impacted, but updated terms must be accepted by 31 Jan 2027 or earnings pause from 1 Feb.
+
+- Fan-funding tier unchanged: 500 subs + 3,000 watch hours / 3M Shorts views (plus 3 public uploads in 90 days, per some pages).
+
+- Shorts Creator Pool from Feb 2027: 10M qualified Shorts views in the trailing 90 days, each month, to earn that month. Falling below does not remove you from YPP, and long-form earnings continue.
+
+- New activity test replaces the 6-month rule: active = 1,000 qualified watch hours in 365 days OR 1M qualified Shorts views in 90 days OR 2 long-form / 5 Shorts per 90 days, with a 90-day recovery window.
+
+- Open question: no source says whether an application sent before 1 Feb but still under review on that date is judged on the old or new bar (§11).
+
+What 8,000 hours actually means in views
+
+ShortsCrafter's arithmetic (illustration, not a promise): an 8-minute video watched 50% = 4 minutes per view. 8,000 hours = 480,000 minutes ≈ 120,000 views in a year — across 40 videos, ~3,000 views each. With 2-minute videos you'd need 4× as many views. This is why length + retention, not Shorts volume, is the monetisation plan.
+
+### Pakistan — the facts that differ from generic guides
+
+- Pakistan IS on the full YPP country list — a Pakistani channel earns ad revenue on the same terms as anywhere else.
+
+- Pakistan is NOT on the 500-subscriber early tier list (per Which.pk, TubeMind and Lilach Bullock, checked Nov 2026) — so your real target is 1,000 subs from day one. It's also not on the Super Chat / memberships / Super Thanks lists per Lilach Bullock. This contradicts many generic Pakistani guides — flagged in §09, and worth verifying in Studio > Earn.
+
+- Payment: AdSense, $100 threshold, wire transfer or cheque to a Pakistani bank (EFT/Hyperwallet: no, per Google's payment table via Lilach Bullock).
+
+- Tax (secondary — verify with an adviser): since 1 Jul 2026, banks deduct under Income Tax Ordinance s.154B — 5% if you're on the Active Taxpayer List, 10% if not (FBR rate card, tax year 2027). US tax info is required for all monetising creators.
+
+- RPM is decided by viewer location, not yours. English content targeting US/UK is the lever; Urdu content watched mostly in Pakistan earns Pakistani rates (§03).
+
+- Upload timing (secondary, not official): upload 2–5pm EST to index before the 7–11pm EST peak. PKT is EST+10, so 2pm EST = midnight PKT — schedule uploads; don't stay up.
+
+- TubeMind (Ismail, Islamabad, since 2018): “You can live in Pakistan and earn American YouTube money… make content a Western audience watches: create in English… faceless formats do not even need you to speak live.” Ammar Nisar's course likewise lists viewer geography as a niche-evaluation factor. No mentor in this research offers a fuller Pakistan-specific playbook — that gap is noted in §11.
+
+Sources: Which.pk · TubeMind · Lilach Bullock INDEX — Pakistan-specific checks, Nov 2026.
+
+### The Made-for-Kids trap for baby & cartoon content
+
+Animated baby characters plus family themes are signals YouTube uses to auto-classify a channel as Made for Kids — even when the creator doesn't label it that way. Classification disables comments, end screens, personalised ads, memberships and Super Thanks, and cuts RPM to roughly $1–$3 vs $5–$15 for general-audience content. The FTC fine for COPPA misclassification runs up to $53,088 per violation (2025 figure). This is the single biggest structural risk in the baby-scolding-dad idea.
+
+Source: TechTimes — COPPA cuts revenue ~80% INDEX
+
+09
+
+## Where mentors disagree — and the resolution used here
+A knowledge base that hides disagreement is useless. Each conflict below names both sides and the working resolution this base adopts.
+
+ C1How many videos before judging: 6 vs 15 vs 33 vs 50 vs 100
+Adam Ivy 6 · Steffen Miro 15 · Matt Par 33 · Fabio Morena 50 · Roberto Blake / Colin and Samir 100. Resolution: they measure different things — first signal (6–15), niche verdict (15–33), outlier wait (33–50), skill/style (100). The 48-creator consensus is 30–50 before judging the channel. For the 90-day lock, use the ladder in §04: review at 10, decide at 20–30.
+ C2Outlier bar: 2× vs 3× vs 5× vs 10×
+1of10 uses ≥2× · OutlierKit/manual use 3× · vidIQ flags 5× · ViralShooter uses 10× with a view floor. Resolution: the principle (video vs its own channel's median) is unanimous; the number is a tool setting. This base uses 3×, kept constant.
+ C3Shorts test length: 20–30 vs 200 Shorts
+Biolinky: judge at 20–30. Sydium: 200+ before the algorithm “consistently recognises” the niche — a 10× difference. Resolution: 200 is a single-guide outlier claim; 20–30 aligns with the long-form consensus and is the only feasible test in 90 days.
+ C4CTR vs channel size: rises vs falls
+One benchmark table says CTR rises with size (<1K subs: 4–6%; 1M+: 8–14%); another says it falls (<1K: 6–10%; 100K+: 3–5%). Resolution: both are secondary compilations with different traffic-source mixes. YouTube's own 2–10% band is the only official anchor — compare against your own channel, same traffic source.
+ C5Retention target: 30% vs 40% vs 50–60%
+vidIQ: >40% (5–15 min), >30% (>15 min). Other guides call 50–60% “good” for a 10-minute video. Resolution: vidIQ's is the coaching pass bar; 50%+ is excellent, not the pass mark.
+ C6Relationship RPM: $3–$8 vs $8–$20
+Autober / faceless.my say $3–$8; FluxNote claims $8–$20 for US/UK relationship channels. Resolution: FluxNote's figure is unsourced in the excerpt and likely conflates CPM with RPM or a premium sub-niche. Plan on $3–$8.
+ C7Finance RPM: $4.80–$12.80 vs $25–$60
+vidIQ's stated model (Oct 2026, US long-form) vs an FT Creative roundup claim with no stated model. Resolution: plan on vidIQ's range.
+ C8Tags: useless vs still sold as a feature
+Nick Nimmin: tags are useless, “delete that advice”. TubeBuddy still sells Tag Explorer and SEO scorecards. Resolution: Nimmin plus YouTube's own de-emphasis win — tags are at most a fill-in, never a growth lever.
+ C9Do Shorts help or hurt long-form?
+AIR's 18,000-channel data: mixing helps in some niches, flips in gaming/science/entertainment at scale; optimal 25–40%. Some creators claim Shorts “ruin” a channel with dead subscribers. Resolution: AIR is correlational and niche-dependent. The actionable rule is ratio (25–40%) + same-audience linkage — not “Shorts good/bad”.
+ C10500-subscriber tier in Pakistan: available vs NOT available
+Generic guides present the 500-sub tier as available; Pakistan-specific country-list checks (Nov 2026) say Pakistan is not on that list. Resolution: trust the Pakistan-specific checks over generic guides; verify in Studio > Earn.
+ C11“Apply by 31 Jan 2027 to keep the 4,000-hour bar”
+Several videos imply a 31 Jan apply-by deadline. Sirency and others warn YouTube has not announced a watch-hour deadline and has not said how pending applications are judged. Resolution: 31 Jan is officially the terms-acceptance deadline. The apply-by claim is unverified creator inference.
+ C12Volume vs quality cadence
+Matt Par / BecomeViral: 2–3 better videos/week, not 7. Some faceless gurus push daily volume — several were excluded from the Topfluencers-2026 list for mass-produced AI uploads. Resolution: daily generic volume is exactly what the inauthentic-content policy targets; verified educators converge on 1–3 quality long-form/week.
+
+10
+
+## Mentor directory
+Who is actually verified active in 2026, what each one teaches, and where to start. Aprilynne Alter, Film Booth and Video Creators were excluded from the Topfluencers-2026 list for not uploading 3×+ in 90 days — famous does not mean current.
+
+ All mentors
+ Faceless specialists
+ Pakistan
+ General growth
+ Tools
+
+### Ammar Nisar
+Pakistan · Faceless automation, Urdu/Hindi · CEO, TubeTech Solutions, Lahore
+
+The only mentor in this base teaching faceless YouTube in Urdu/Hindi with a structured multi-class niche-research sequence — and the only one with a dedicated “when to jump on a niche” class. Curriculum: mindset → algorithm basics → core concepts → Niche Research 1–3 → jumping timing → 1of10 → topic research → scripting → editing (incl. “Hollywood-style”) → voiceovers, SEO, thumbnails, analytics, monetisation, scaling. Physical batches in Lahore (Batch 16: 15 days, PKR 30,000 reported, from 6 Oct 2025) plus online LMS/Zoom; 5+ hours of free foundational content.
+
+Gap: no numeric thresholds (CTR, retention, outlier, test count) were found in the available summary — this base does not quote him giving numbers he wasn't shown giving.
+
+Start with: his free foundational classes. Course overview (CourseHit) · Shahid Anwar's summary
+
+FACELESSPAKISTANURDU/HINDI
+
+### Think Media / Sean Cannell
+USA · General growth · Video Ranking Academy
+
+Verified active 2026 (Podcast Ep. 474, Dec 2025; Ep. 538, Aug 2026). Teaches the 7 Rs system, niche = audience + problem + format in one sentence, the title formula, the 4 formats (How-To / How I / How They / I Tried), and native Test & Compare. Notes the algorithm's shift toward viewer satisfaction.
+
+Limitation: business/creator-economy leaning, not faceless-specific. VRA is a paid course (price reported $99 in one review aggregator — unverified).
+
+Start with: Podcast Ep. 474 — 2026 strategy · Ep. 373 — viral titles
+
+GENERALACTIVE 2026 ✓
+
+### Nick Nimmin
+USA · Small creators · ~933K subs, median long-form views 4.6K
+
+Educator since 2014. Teaches: search intent (“solve people's problems”); topic + thumbnail + hook are the only things that matter; tags are useless; the first 30 seconds tell the viewer they're in the right place; the algorithm is response-based; niche determines revenue from day one; his Rapid Growth Method runs niche → search optimisation → scroll-stopping thumbnails → watch/session time → series playlists.
+
+Start with: “7 PROVEN Ways You Can Get WATCH TIME On YouTube” (36K views, a 7.81× outlier on his own channel) and “Small YouTubers ALWAYS Grow Faster When They Do This” (23.5K, 5.09×) — find via his channel / the Topfluencers list. Video IDs were not verified in this research.
+
+GENERALACTIVE 2026 ✓
+
+### vidIQ
+Company channel + tool · Posts almost daily
+
+Teaches the VIEW framework, the 30–50 idea test, CTR bands, retention bars, hook patterns, Watch Next linkage, and the 4-cause 0-views diagnosis. Tools: Niche Finder (free), Outliers, keyword research, Daily Ideas, AI Coach, Thumbnail Maker. Pricing (Nov 2026, secondary): Free 150 AI credits/mo · Boost $19/mo · MAX $39/mo — Boost alone is your whole tool budget.
+
+Start with: “The New Rules For Faceless Channels in 2026” — give the narrator an opinion, turn information into a show, build a recognisable visual style, make the writing the personality, pair expertise with a format. Guides: How to Get More Views in 2026
+
+TOOLFACELESSACTIVE 2026 ✓
+
+### Roberto Blake
+USA · Creator economy · ~643K subs (Jan 2026)
+
+YouTube Certified Educator, founder of Awesome Creator Academy. Teaches the audience avatar, niching down, content pillars, and that RPM is not the whole story — brand deals, affiliate and products count too; skits/comedy are harder to monetise. No numeric niche-validation thresholds found in his material.
+
+Start with: “Best Paying Niches on YouTube” · “The Most PROFITABLE YouTube Channels You Can Start Today” · “Find Your Niche…”
+
+GENERALACTIVE 2026 ✓
+
+### Derral Eves
+USA · Algorithm & audience development · Author, The YouTube Formula
+
+WSJ-bestselling author (foreword by MrBeast), founder of VidSummit, MrBeast consultant. Claims 34 channels taken 0→1M and 101B client views (mentor claims). Teaches the viewer-based (not view-based) algorithm, 3–5 content buckets, the 3 surfaces (Search / Suggested / Browse), CTR as billboard and AVD as the most important metric, and consistency as a metrics-feedback requirement. His 2026 Friday-upload experiment: +216% views in 28 days.
+
+Limitation: high-level, enterprise-leaning; no niche-validation numbers; not faceless-specific.
+
+Start with: The YouTube Formula (book) · VidSummit 2026 keynote coverage
+
+GENERALACTIVE 2026 ✓
+
+### TubeBuddy
+Company channel + tool · YouTube-certified extension
+
+Keyword Explorer, SEO Studio, bulk find/replace, retention analysis, competitor scorecards; Legend-tier A/B testing (~$29.99/mo reported). The 2026 verdict from multiple reviews: YouTube's free native Test & Compare undercuts Legend for thumbnails — paying ~$300/year mainly for title testing is hard to justify for a beginner. Pro pricing varies by region and channel ($2.50–$12/mo reported) — verify on site.
+
+Start with: “How Shorts Monetization Actually Works in 2026 (10M Views Explained)” via the Topfluencers list.
+
+TOOLACTIVE 2026 ✓
+
+### Matt Par / Tube Mastery
+USA · Faceless channels · Course: Tube Mastery and Monetization
+
+Runs 9–12+ faceless channels; claims $30K+/month AdSense (old, unverified). Course $997 (webinar $497 reported), 83 lessons in the 2024 version. Teaches niche selection, the 3 phases (select → upload 33 videos → scale/outsource), starting at 1 long-form/week, 2–3 better faceless videos/week rather than 7, and changing the content type inside a proven niche before abandoning the niche.
+
+Caution: course last updated 2024; no 2026 activity was independently verified in this research. His 33 rule is corroborated by the BecomeViral corpus; his current relevance should not be assumed.
+
+Start with: The 33 rule in the BecomeViral corpus
+
+FACELESS2026 ACTIVITY UNVERIFIED
+
+### The 2026-verified faceless bench
+From the Topfluencers-20 — all uploaded 3×+ in the last 90 days when checked (Oct 2026)
+
+Nadorb — faceless experiments (“I Tried Faceless YouTube For 100 Days”). Level up with Blessing — AI history documentaries, full workflow. Cap-editor — faceless editing, full Premiere Pro walkthroughs. The Zinny Studio — faceless AI avatar/animation. DecodingYT — Shorts formula: hooks, editing, curiosity gaps. Natalie Fong — monetisation policy, learned from 5 failed channels. Princess chiamaka — reused-content appeals. George Alexander — scripting (ex-Ali Abdaal scriptwriter): format choice → brain dump → hook/body/payoff/CTA structure. George Blackman — retention. Kevin Kolbe — watch time before the Feb 2027 rule change.
+
+Full list & method: Topfluencers — YouTube Growth Educators Worth Following in 2026. Over 40 hype channels (income claims, “copy me”, mass-produced AI) were excluded from that list on purpose.
+
+FACELESSACTIVE 2026 ✓
+
+### Other Pakistani mentors — thinner evidence
+Listed so you can judge them, not as endorsements
+
+Ghassan Khan (NextGen Automation Institute, DG Khan): 40-day Automation Mastery, 120+ lessons — but claims a “100% earning guarantee”; no such guarantee exists. BrandMentions score 50/100 on 0 verified mentions. Hasnain Raza (DigiLearn Academy, Rahim Yar Khan): faceless + AI tools; score 43/100, 4 mentions; a self-posted dashboard screenshot claimed 912,673 views / 13,215 subs / $6,786.49 — unverified. Tanveer Nandla (iSkills): SEO-first educator; his iVAM course covers AI faceless channels but he is not a faceless specialist. Hisham Sarwar: general freelancing/digital skills. Assessment: Ammar Nisar is the most faceless-specific Pakistani mentor found, with a structured Urdu/Hindi curriculum; the others are course sellers with thinner independent evidence and guarantee-style marketing.
+
+Directory: BrandMentions.pk — YouTube mentors
+
+PAKISTANVERIFY BEFORE PAYING
+
+### Outlier tools: 1of10 · NexLev · ViewStats
+Tools that act as mentors — use them to point, then verify by hand
+
+1of10 — outlier search; taught in Ammar Nisar's Class 9; Roberto Blake's “best ideation tool”. Basic $19/mo, Pro $89/mo (Jul 2026 comparison); free tier exists. Nate Curtiss filter: last 6 months, outlier ≥2, ≥50K views, ≥10 min. NexLev — niche finder with RPM estimates: Lite €13/mo, Pro €42/mo (Nov 2026, secondary). ViewStats — outlier search on Pro. All three compute outlier scores differently — use a tool to find a video, then check it against its channel's median yourself.
+
+TOOL
+
+11
+
+## Open questions — what this base could not verify
+Marked plainly rather than filled in. Check these in YouTube Studio or with an adviser before acting on them.
+
+- Ammar Nisar's numeric thresholds and free-class links. The available summary gives curriculum structure but no CTR/retention/outlier/test-count numbers, and his individual free-class links (listed in a 30 Aug 2025 Facebook post) were not opened. He is never quoted in this base giving a number.
+
+- Pending applications on 1 Feb 2027. YouTube has not published whether they're judged on the old or new bar.
+
+- Pakistan on the 500-sub tier / Super Chat / memberships lists. Three Pakistan-specific sources (Nov 2026) say Pakistan is not on them; the generic YPP page doesn't break this down by country. Verify in Studio > Earn.
+
+- All RPM figures are estimates from secondary models or self-reported claims. YouTube publishes no per-view rate. The relationship ($8–$20) and finance ($25–$60) figures conflict with vidIQ's model.
+
+- Matt Par's 2026 activity — none verified. The 33 rule stands on the BecomeViral corpus, not on his current output.
+
+- “Baby scolding dad” as a taught niche — no mentor teaches it by that name. Its Made-for-Kids risk is inferred from COPPA/policy summaries, not from a ruling on a specific channel.
+
+- George Alexander's script steps 4–5 and vidIQ's “six psychological biases” list — the excerpts consulted didn't include them in full. Not invented here; retrieve the originals before quoting.
+
+- Tool pricing in PKR — US$/€ figures are as reported Nov 2026 and vary by region, channel size and sales. No PKR conversion is given (exchange rate not verified).
+
+- Tax figures (FBR s.154B 5%/10%; US treaty treatment) come from secondary sources only — confirm with a tax adviser or in the AdSense tax form.
+
+- The YPP overview page anomaly: the page fetched 5 Dec 2026 did not display the Feb 2027 notice in its returned text, though multiple secondary sources say the page carries it. Re-check the live page and the separate “Changes to the YouTube Partner Program” Help page in Studio.
+
+- Realistic expectations, honestly labelled: one unattributed 100-day faceless summary reported 29 videos → 43,600 views, 701 subs, 1,300 watch hours (best video 3,900 views). Nadorb's faceless test reported 21,000 views / ~3,000 watch hours / 225 subs in 30 days — self-reported, and 3,000 hours in 30 days is unusually high; in his case subscribers, not hours, blocked monetisation. Treat both as anecdotes, not forecasts.
+
+12
+
+## Sources
+Primary and official sources were opened and read on 5 Dec 2026. Everything else is labelled index-level — a search snippet or secondary summary.
+
+### Primary / official — verified live 5 Dec 2026
+
+- YouTube Help — YPP overview & eligibility
+
+- vidIQ — How to Get More Views on YouTube in 2026
+
+- vidIQ — Why Are My YouTube Videos Not Getting Views?
+
+- Ammar Nisar course summary (secondary aggregator)
+
+- BecomeViral — How Many Videos Before a Channel Takes Off?
+
+- StickReel — 7 Faceless Channel Ideas (real examples)
+
+- ShortsCrafter — How to Start a Stick Figure Channel
+
+- Topfluencers — YouTube Growth Educators Worth Following in 2026
+
+- OutlierKit — Validate a YouTube Niche
+
+- SirenCY — YouTube Monetization Changes 2027
+
+### Index / secondary
+
+- Think Media Podcast Ep. 474 · Ep. 373 (titles)
+
+- Nick Nimmin via VidPros · Nick Nimmin teardown (PimpMyViews)
+
+- Roberto Blake — Best Paying Niches · Most Profitable Channels · Find Your Niche
+
+- Derral Eves via Uscreen · VidSummit 2026 keynote coverage
+
+- vidIQ Niche Finder · FacelessCampus — outlier method · ViralShooter — niche guide
+
+- Search Engine Journal — 2027 YPP changes · OutlierKit — 2027 YPP changes
+
+- Revid — AI / inauthentic-content policy · TechTimes — Made-for-Kids / COPPA
+
+- TubeMind — RPM in Pakistan · Which.pk — earning in Pakistan · Lilach Bullock — monetization in Pakistan
+
+- Biolinky — Shorts strategy · Sydium — Shorts growth · AIR — 18,000-channel Shorts dataset
+
+- faceless.my — psychology channel RPM · FluxNote — relationship channel guide
+
+ Researched 5 Dec 2026 from live web sources. Mentor lessons are attributed opinion; anything tagged OFFICIAL is YouTube policy. Figures marked as estimates — RPM above all — are planning inputs, not promises. Re-verify the Feb 2027 Partner Program changes in YouTube Studio > Earn before acting on them.
