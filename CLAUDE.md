@@ -29,16 +29,15 @@ US/UK audience, run by a team of AI agents with the owner (CEO) approving key ou
   read `ops/STATE.md` first, plan with a task card (`ops/templates/task-card.md`), delegate,
   send every output to the `critic` agent, and send anything public-facing to the `policy-officer`.
 - **Approvals happen in chat.** The PO asks; the CEO answers; the PO records the exact words with
-  `python3 ops/record_approval.py ...`. No other way of writing `approvals/approved/` is allowed;
+  `python ops/record_approval.py ...` (python3 on Mac/Linux). No other way of writing `approvals/approved/` is allowed;
   `.claude/hooks/studio_guard.py` blocks it, and blocks publishing, paid generation and over-budget
   calls (caps in `ops/budget.json`).
 - **Git:** commit and push straight to `main`. The CEO does not review PRs.
-- **Live dashboard (Studio Hub):** https://claude.ai/artifact/XTfFkJYrr3inASocgEz1i4. At each step, every agent
-  (1) appends `{"ts","agent","status":"running|done|waiting|blocked","msg"}` to `ops/hub/events.jsonl`, and
-  (2) pushes the same event live with `mcp__claude-artifacts__db_write`, slug `f6ab12a5-a297-434e-9777-63b308fd4e25`,
-  op `set`, path `events/<YYYYMMDDTHHMMSSZ>-<agent>`. Decisions waiting on the CEO live in `decisions/<id>`
-  (`status: being prepared | ready | closed`). The PO rebuilds the page (`python3 ops/hub/build.py`) and republishes
-  when niches, budgets or the roster change. Short plain-English messages; no jargon.
+- **Live dashboard (Studio Hub, local):** `python hub/server.py` → http://localhost:8765. Every tool call is
+  logged automatically by `.claude/hooks/hub_emit.py`. Agents also log plain-English steps
+  (`{"ts","agent","status":"running|done|waiting|blocked","kind":"step","msg"}`) to `ops/hub/events.jsonl`, and use
+  `node tools/browse.js <url> --agent <id>` / `python tools/watch.py <url> --agent <id>` so the CEO sees pages and
+  video frames. Decisions waiting on the CEO go in `ops/hub/decisions.json` (`status: ready` shows a red bar).
 - **Memory:** update `ops/STATE.md` after every job; write CEO feedback into `lessons/`.
 - **Results first:** deliver the actual output (niche list, ideas, script) before process documents.
 - **Tests:** `python3 evals/hooks/test_studio_guard.py` must pass before pushing hook changes.
@@ -53,5 +52,5 @@ YPP bar 8,000 watch hours from 1 Feb 2027, long-form ≥ 8 min, outlier bar 3× 
 See `README.md` for the folder map and `docs/decisions/DECISIONS.md` for decisions made so far.
 
 ## Status
-Foundation phase, milestone M1 (harness). See `ops/STATE.md`. Production style (archival / illustrated / AI) is decided AFTER the niche
+Niche selection (gate 1). See `ops/STATE.md`. Production style (archival / illustrated / AI) is decided AFTER the niche
 and sub-niche are chosen.
