@@ -8,8 +8,8 @@ Needs: Git, Python 3, Node 18+, ffmpeg, yt-dlp, Claude Code.
 ```
 git clone https://github.com/shaheerbeig/yt-agent-company.git
 cd yt-agent-company
-npm install playwright && npx playwright install chromium
-python3 hub/server.py
+npm install && npm run setup
+python hub/server.py      (Mac/Linux: python3)
 ```
 Open http://localhost:8765. In a second terminal, in the same folder, run `claude` and give the
 Product Owner a job. Hooks in `.claude/settings.json` stream every tool call to the hub, and the

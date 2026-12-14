@@ -1,0 +1,7 @@
+{
+  "name": "yt-agent-company",
+  "private": true,
+  "description": "Agent tools: real browser for the Studio Hub",
+  "scripts": { "hub": "python hub/server.py", "setup": "npx playwright install chromium" },
+  "dependencies": { "playwright": "^1.57.0" }
+}

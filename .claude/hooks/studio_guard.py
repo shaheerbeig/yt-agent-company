@@ -117,15 +117,15 @@ def pre(event):
     if tool in WRITE_TOOLS:
         p = str(ti.get("file_path") or ti.get("notebook_path") or "")
         if "approvals/approved" in p.replace("\\", "/"):
-            deny("agents may not write approvals. Put the packet in approvals/pending/ "
-                 "and open a PR; the CEO approves by merging it.")
+            deny("agents may not write approvals. Ask the CEO in chat; record the answer with ops/record_approval.py. "
+                 "")
     if tool == "Bash":
         cmd = str(ti.get("command", ""))
         sanctioned = re.fullmatch(r"\s*python3 ops/record_approval\.py(\s+(--[a-z]+(\s+(\"[^\"`$]*\"|'[^']*'|[^\s;&|<>`$]+))?))+\s*", cmd)
         if "record_approval.py" in cmd and not sanctioned:
             deny("run ops/record_approval.py on its own, with quoted arguments only.")
         if "approvals/approved" in cmd and BASH_WRITE_OPS.search(cmd):
-            deny("shell commands may not modify approvals/approved/ (CEO-only, via PR merge).")
+            deny("shell commands may not modify approvals/approved/ (CEO-only, via ops/record_approval.py).")
 
     try:
         budget = load_budget()
