@@ -7,7 +7,7 @@ Usage (wired in .claude/settings.json):
 
 Rules:
   R1 No self-approval: nothing may write into approvals/approved/ (only the
-     approve-on-merge GitHub Action does that when the CEO merges a PR).
+     ops/record_approval.py does that with the CEO's words from chat).
   R2 Publishing / public actions need a CEO approval file.
   R3 Paid generation (video, image, voice, music...) needs a CEO approval file.
   R4 Monthly credit caps per service (ops/budget.json), logged in ops/ledger/.
@@ -121,7 +121,7 @@ def pre(event):
                  "")
     if tool == "Bash":
         cmd = str(ti.get("command", ""))
-        sanctioned = re.fullmatch(r"\s*python3 ops/record_approval\.py(\s+(--[a-z]+(\s+(\"[^\"`$]*\"|'[^']*'|[^\s;&|<>`$]+))?))+\s*", cmd)
+        sanctioned = re.fullmatch(r"\s*python3? ops/record_approval\.py(\s+(--[a-z]+(\s+(\"[^\"`$]*\"|'[^']*'|[^\s;&|<>`$]+))?))+\s*", cmd)
         if "record_approval.py" in cmd and not sanctioned:
             deny("run ops/record_approval.py on its own, with quoted arguments only.")
         if "approvals/approved" in cmd and BASH_WRITE_OPS.search(cmd):
