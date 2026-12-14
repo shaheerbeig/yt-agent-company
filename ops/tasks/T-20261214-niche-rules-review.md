@@ -44,3 +44,4 @@ mechanically and two agents scoring the same niche reach the same verdict.
 | KB and our decisions conflict silently | Critic must list every conflict |
 
 ## Log
+- Round 1 (2026-12-14): critic FIX, avg 2.5/5. One hard gate failed (numbers without a source or an "our assumption" label). 10 fixes listed in the scorecard. Waiting on CEO answers for the conflicts before round 2.
