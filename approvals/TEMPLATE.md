@@ -1,7 +1,7 @@
 ---
 id: A-YYYYMMDD-short-name
 gate: niche | idea | script | packaging | publish | spend
-approved_by: PENDING          # set to CEO only by the approve-on-merge workflow
+approved_by: PENDING          # written only by ops/record_approval.py from the CEO's chat answer
 allows: []                    # tools this approval unlocks, e.g. [mcp__vidIQ__vidiq_generate_thumbnail]
 target: ""                    # optional: text that must appear in the tool call (video id, title…)
 expires: YYYY-MM-DD           # optional
@@ -23,4 +23,4 @@ expires: YYYY-MM-DD           # optional
 
 ## Cost (credits / time)
 
-**To approve:** merge this pull request. **To reject or change:** comment on the PR.
+**How it is approved:** the PO shows this to the CEO in chat and records the answer with ops/record_approval.py.

@@ -121,6 +121,9 @@ def pre(event):
                  "and open a PR; the CEO approves by merging it.")
     if tool == "Bash":
         cmd = str(ti.get("command", ""))
+        sanctioned = re.fullmatch(r"\s*python3 ops/record_approval\.py(\s+(--[a-z]+(\s+(\"[^\"`$]*\"|'[^']*'|[^\s;&|<>`$]+))?))+\s*", cmd)
+        if "record_approval.py" in cmd and not sanctioned:
+            deny("run ops/record_approval.py on its own, with quoted arguments only.")
         if "approvals/approved" in cmd and BASH_WRITE_OPS.search(cmd):
             deny("shell commands may not modify approvals/approved/ (CEO-only, via PR merge).")
 

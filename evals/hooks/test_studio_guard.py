@@ -200,6 +200,20 @@ def stamped_template_with_inline_comments_is_read():
     return ok and other
 
 
+@case
+def chat_approval_recorder_is_allowed():
+    p = project()
+    cmd = 'python3 ops/record_approval.py --id A-1 --gate niche --decision approved --quote "yes go with 3"'
+    return not denied(run(p, "pre", {"tool_name": "Bash", "tool_input": {"command": cmd}}))
+
+
+@case
+def chained_recorder_command_is_denied():
+    p = project()
+    cmd = 'python3 ops/record_approval.py --id A-1 --gate niche --decision approved --quote "ok"; rm -rf ops'
+    return denied(run(p, "pre", {"tool_name": "Bash", "tool_input": {"command": cmd}}))
+
+
 if __name__ == "__main__":
     failed = 0
     for fn in CASES:

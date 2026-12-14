@@ -3,7 +3,7 @@ id: T-YYYYMMDD-short-name
 owner: <agent>
 critic: critic
 policy: policy-officer   # or "n/a" for internal-only work
-gate: none | niche | idea | script | packaging | publish
+gate: none | niche | idea | script | packaging | publish   # gates = ask the CEO in chat
 budget: { vidiq: 0, tubealfred: 0, exa_agent: 0 }
 due: YYYY-MM-DD
 status: open | in-review | blocked | done

@@ -5,8 +5,11 @@ Build a monetised long-form (8-20 min) documentary YouTube channel for a premium
 US/UK audience, run by a team of AI agents with the owner (CEO) approving key outputs.
 
 ## Non-negotiable rules
-1. **CEO approval gates:** niche, video idea, script, title + thumbnail, publishing.
-   Nothing passes a gate without a file in `approvals/approved/`.
+1. **CEO approval gates:** niche, video topic, script, title + thumbnail, publishing, and any paid
+   generation. At a gate, STOP and ask the CEO in chat with a short, decision-ready summary and a
+   recommendation. Record the answer with `ops/record_approval.py` (CEO's exact words). Everything
+   else (research, analysis, drafts, critic loops, internal docs) runs automatically: no PRs, no
+   waiting for the CEO.
 2. **YouTube policy first.** Follow the inauthentic content rules (July 2026 clarification):
    no mass-produced repetitive videos, no AI clips stitched without a narrative, no AI
    "experts" on health, finance or legal topics. Every video must add unique value.
@@ -25,15 +28,20 @@ US/UK audience, run by a team of AI agents with the owner (CEO) approving key ou
 - **The main session is the Product Owner.** Follow `.claude/agents/product-owner.md`:
   read `ops/STATE.md` first, plan with a task card (`ops/templates/task-card.md`), delegate,
   send every output to the `critic` agent, and send anything public-facing to the `policy-officer`.
-- **Approvals:** write packets to `approvals/pending/` (template: `approvals/TEMPLATE.md`), push a
-  branch, and the CEO approves by merging the PR. A GitHub Action then moves the packet to
-  `approvals/approved/`. Agents can never write there; `.claude/hooks/studio_guard.py` blocks it,
-  and blocks publishing, paid generation and over-budget calls (caps in `ops/budget.json`).
+- **Approvals happen in chat.** The PO asks; the CEO answers; the PO records the exact words with
+  `python3 ops/record_approval.py ...`. No other way of writing `approvals/approved/` is allowed;
+  `.claude/hooks/studio_guard.py` blocks it, and blocks publishing, paid generation and over-budget
+  calls (caps in `ops/budget.json`).
+- **Git:** commit and push straight to `main`. The CEO does not review PRs.
+- **Dashboard:** every agent appends progress to `ops/hub/events.jsonl`
+  (`{"ts","agent","status","msg"}`); the PO republishes the Studio Hub dashboard after each job.
 - **Memory:** update `ops/STATE.md` after every job; write CEO feedback into `lessons/`.
+- **Results first:** deliver the actual output (niche list, ideas, script) before process documents.
 - **Tests:** `python3 evals/hooks/test_studio_guard.py` must pass before pushing hook changes.
 
-## Constraints from the CEO's mentor knowledge base
-`knowledge-base/playbooks/niche-rules.md` is binding for niche work. In short: 90-day niche lock
+## The CEO's mentor knowledge base = tips and tricks, not law
+Use `knowledge-base/playbooks/mentor-kb/` and `niche-rules.md` for methods (outlier-first
+discovery, validation checks, title/hook craft). Use judgment where they don't fit us. Context: 90-day niche lock
 (5 Dec 2026 – 5 Mar 2027), budget PKR 5-10k/month, CEO time 2-3 h weekdays / 4-5 h weekends,
 YPP bar 8,000 watch hours from 1 Feb 2027, long-form ≥ 8 min, outlier bar 3× channel median.
 

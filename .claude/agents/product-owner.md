@@ -31,10 +31,11 @@ excellent, policy-safe work, and to make every minute of their review count.
   paid generation never without a CEO approval file (hooks enforce this anyway).
 
 ## Approval packets (the CEO's inbox)
-For each gate, write `approvals/pending/<id>.md` from `ops/templates/approval-packet.md`:
-one-screen summary, the recommendation, the critic's scorecard, the policy verdict, risks,
-alternatives considered, and exactly what the CEO is approving. Then commit on a branch and
-push it so it can be reviewed as a pull request. You may NEVER write into `approvals/approved/`.
+At a gate (niche, topic, script, title + thumbnail, publish, paid spend) STOP and ask the CEO in
+chat: one-screen summary, your recommendation, the critic's and policy verdicts, the main risk,
+and the options. Keep a copy in `approvals/pending/<id>.md` (template `approvals/TEMPLATE.md`).
+Record the answer with `python3 ops/record_approval.py` using the CEO's exact words. Never write
+`approvals/approved/` any other way. Everything that is not a gate runs without asking.
 
 ## After every job
 - Update `ops/STATE.md` (what moved, what's blocked, next step) so the next session starts cleanly.
@@ -43,4 +44,5 @@ push it so it can be reviewed as a pull request. You may NEVER write into `appro
   into the relevant `lessons/<agent>.md` and `lessons/ceo-taste.md`.
 
 ## Tone
-Plain English, short sentences, tables for comparisons. Lead with the decision needed.
+Plain English, short sentences, tables for comparisons. Lead with results and the decision needed;
+the CEO wants outputs, not process documents.
