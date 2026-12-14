@@ -140,8 +140,8 @@ function renderShots() {
   const shots = S.events.filter(e => e.shot).slice(-60).reverse();
   $('#shotCount').textContent = shots.length ? shots.length + ' captured' : '';
   const cur = shotSel ? shots.find(s => s.shot === shotSel) || shots[0] : shots[0];
-  if (cur) $('#big').innerHTML = `<img alt="${esc(cur.msg)}" src="/shots/${encodeURIComponent(cur.shot)}"><div class="cap"><b>${esc(names()[cur.agent] || cur.agent)}</b> · ${esc(hhmm(cur.ts))} · ${esc(cur.msg)}${/^https:\/\//.test(cur.url || '') ? ` · <a href="${esc(cur.url)}" target="_blank" rel="noopener">open</a>` : ''}</div>`;
-  $('#thumbs').innerHTML = shots.map(s => `<button type="button" data-shot="${esc(s.shot)}" title="${esc(s.msg)}"><img loading="lazy" alt="" src="/shots/${encodeURIComponent(s.shot)}"></button>`).join('');
+  if (cur) $('#big').innerHTML = `<img alt="${esc(cur.msg)}" src="/shots/${encodeURIComponent(cur.shot)}" onerror="this.remove()"><div class="cap"><b>${esc(names()[cur.agent] || cur.agent)}</b> · ${esc(hhmm(cur.ts))} · ${esc(cur.msg)}${/^https:\/\//.test(cur.url || '') ? ` · <a href="${esc(cur.url)}" target="_blank" rel="noopener">open</a>` : ''}</div>`;
+  $('#thumbs').innerHTML = shots.map(s => `<button type="button" data-shot="${esc(s.shot)}" title="${esc(s.msg)}"><img loading="lazy" alt="" src="/shots/${encodeURIComponent(s.shot)}" onerror="this.parentNode.remove()"></button>`).join('');
 }
 function renderLower() {
   $('#docs').innerHTML = S.docs.map(d => `<button type="button" data-doc="${esc(d.path)}"><span>${esc(d.path)}</span><small>${esc(ago(d.mtime * 1000))}</small></button>`).join('') || '<div class="empty">No documents yet.</div>';

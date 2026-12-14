@@ -36,9 +36,12 @@ def events_from(offset=0):
     end = data.rfind(b"\n") + 1  # only whole lines
     for line in data[:end].splitlines():
         try:
-            out.append(json.loads(line))
+            e = json.loads(line)
         except json.JSONDecodeError:
-            pass
+            continue
+        if e.get("shot") and not os.path.isfile(os.path.join(SHOTS, os.path.basename(str(e["shot"])))):
+            e.pop("shot")  # picture taken on another machine; not here
+        out.append(e)
     return out, offset + end
 
 
