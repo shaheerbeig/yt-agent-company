@@ -6,7 +6,7 @@
 Streams ops/hub/events.jsonl live (Server-Sent Events) as agents work: every command they run,
 page they open, video frame they grab and document they write. Python standard library only.
 """
-import json, mimetypes, os, sys, time
+import json, mimetypes, os, posixpath, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -55,7 +55,7 @@ def docs():
             for fn in files:
                 if fn.endswith(DOC_EXT) and not fn.startswith("."):
                     p = os.path.join(dp, fn)
-                    items.append({"path": os.path.relpath(p, ROOT), "mtime": os.path.getmtime(p), "size": os.path.getsize(p)})
+                    items.append({"path": os.path.relpath(p, ROOT).replace(os.sep, "/"), "mtime": os.path.getmtime(p), "size": os.path.getsize(p)})
     return sorted(items, key=lambda x: -x["mtime"])[:60]
 
 
@@ -80,12 +80,15 @@ class H(BaseHTTPRequestHandler):
 
     def send(self, code, body, ctype="application/json"):
         b = body if isinstance(body, bytes) else body.encode()
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(b)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(b)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(b)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(b)
+        except (ConnectionError, OSError):
+            pass  # browser closed or refreshed mid-request: nothing to do
 
     def do_GET(self):
         u = urlparse(self.path)
@@ -102,8 +105,8 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/docs":
             return self.send(200, json.dumps({"docs": docs(), "budget": budget(), "decisions": read_json("ops/hub/decisions.json", {})}))
         if u.path == "/api/doc":
-            rel = os.path.normpath(q.get("path", [""])[0]).lstrip("/")
-            full = os.path.join(ROOT, rel)
+            rel = posixpath.normpath(q.get("path", [""])[0].replace("\\", "/")).lstrip("/")
+            full = os.path.join(ROOT, *rel.split("/"))
             ok = rel.endswith(DOC_EXT) and any(rel.startswith(d + "/") or rel == d for d in DOC_DIRS) and ".." not in rel
             if not ok or not os.path.isfile(full):
                 return self.send(404, '{"error":"not found"}')
@@ -136,13 +139,20 @@ class H(BaseHTTPRequestHandler):
                         self.wfile.write(b": ping\n\n"); last_ping = time.time()
                     self.wfile.flush()
                     time.sleep(0.5)
-            except (BrokenPipeError, ConnectionResetError):
+            except (ConnectionError, OSError):
                 return
         self.send(404, '{"error":"not found"}')
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (ConnectionError, OSError)):
+            return  # Windows reports closed browser tabs as errors; ignore them
+        super().handle_error(request, client_address)
+
+
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    srv = Server(("127.0.0.1", PORT), H)
     srv.daemon_threads = True
     print(f"Studio Hub live at http://localhost:{PORT}  (Ctrl+C to stop)")
     try:
