@@ -20,16 +20,16 @@ _Updated 2026-12-14_
 ## 🔌 Connections (checked 2026-12-14)
 | Tool | State |
 |---|---|
-| vidIQ | Connected, but **0 / 150 credits** (free plan, resets 2026-12-19). Still the same account |
+| vidIQ | ✅ New account connected: **150 / 150 credits** (free plan, refills 2027-01-14). Spend only on niche/outlier research; budget hook to guard it |
 | Exa (connector) | ✅ working |
 | Exa (plugin copy) | needs sign-in (not required: the connector works) |
-| TubeAlfred | ❌ **still needs sign-in** (claude.ai → Settings → Connectors) |
+| TubeAlfred | ✅ Working (tested). **1 credit per call, 49 left.** Use for targeted lookups; bulk scanning goes through the free YouTube Data API |
 | YouTube Transcriber, Image Deep Research, Research Desk, market-researcher | ✅ installed |
 | GitHub | ✅ repo attached; push works |
 | API keys (YouTube, Gemini, Pexels, Pixabay, Freesound) | CEO has them; entered via secure form when first needed (never in chat) |
 
 ## ⏳ Needed before / during execution
-1. CEO: sign in to TubeAlfred; confirm which vidIQ account to use.
+1. ~~CEO: sign in to TubeAlfred; confirm vidIQ account~~ ✅ done 2026-12-14
 2. CEO: approve `ARCHITECTURE.md` + `BATCH-FACTORY.md` (or request changes).
 3. Claude: save API keys as environment secrets (secure form), ideally in a dedicated `yt-agent-company` cloud environment instead of the Default one.
 4. Claude: vet and vendor the first skills (skill-creator, humanizer, ravsau packaging/outliers).
