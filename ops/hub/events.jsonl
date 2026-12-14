@@ -7,3 +7,5 @@
 {"ts":"2026-12-14T18:56:17Z","agent":"niche-scout","status":"running","msg":"context read; vidIQ balance 150 (cap for run 40); brainstorm done (55 candidate niches across 16 categories)"}
 {"ts":"2026-12-14T18:57:24Z","agent":"niche-scout","status":"running","msg":"vidIQ checks 4/8 done (psychology, stickman what-if, industrial disasters, business collapse) - 20 credits used"}
 {"ts":"2026-12-14T18:57:38Z","agent":"niche-scout","status":"running","msg":"vidIQ checks 8/8 done (+survival stories, aviation, heists/cons, cold war) - 40/40 credits used; now free web verification"}
+{"ts":"2026-12-14T19:00:07Z","agent":"niche-scout","status":"running","msg":"researched 22/52 niches (vidIQ + YouTube search + median/outlier checks on 20 channels)"}
+{"ts":"2026-12-14T19:00:58Z","agent":"niche-scout","status":"running","msg":"researched 38/52 niches; ~50 channels checked for median vs best video"}

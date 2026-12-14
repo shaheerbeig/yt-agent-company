@@ -33,8 +33,12 @@ US/UK audience, run by a team of AI agents with the owner (CEO) approving key ou
   `.claude/hooks/studio_guard.py` blocks it, and blocks publishing, paid generation and over-budget
   calls (caps in `ops/budget.json`).
 - **Git:** commit and push straight to `main`. The CEO does not review PRs.
-- **Dashboard:** every agent appends progress to `ops/hub/events.jsonl`
-  (`{"ts","agent","status","msg"}`); the PO republishes the Studio Hub dashboard after each job.
+- **Live dashboard (Studio Hub):** https://claude.ai/artifact/XTfFkJYrr3inASocgEz1i4. At each step, every agent
+  (1) appends `{"ts","agent","status":"running|done|waiting|blocked","msg"}` to `ops/hub/events.jsonl`, and
+  (2) pushes the same event live with `mcp__claude-artifacts__db_write`, slug `f6ab12a5-a297-434e-9777-63b308fd4e25`,
+  op `set`, path `events/<YYYYMMDDTHHMMSSZ>-<agent>`. Decisions waiting on the CEO live in `decisions/<id>`
+  (`status: being prepared | ready | closed`). The PO rebuilds the page (`python3 ops/hub/build.py`) and republishes
+  when niches, budgets or the roster change. Short plain-English messages; no jargon.
 - **Memory:** update `ops/STATE.md` after every job; write CEO feedback into `lessons/`.
 - **Results first:** deliver the actual output (niche list, ideas, script) before process documents.
 - **Tests:** `python3 evals/hooks/test_studio_guard.py` must pass before pushing hook changes.
