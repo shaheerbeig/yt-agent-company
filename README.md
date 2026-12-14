@@ -30,6 +30,7 @@ Every worker has a separate critic. Agents never grade their own work.
 | `CLAUDE.md` | Company rulebook every agent reads first |
 | `docs/discovery/` | Notes from the CEO ↔ Claude planning rounds |
 | `docs/decisions/` | Decision log (what we decided, when and why) |
+| `docs/architecture/` | System architecture + diagrams (start here) |
 | `docs/research/` | Research reports (tools, skills, policy, market) |
 | `knowledge-base/policy/` | YouTube policy, copyright and legal guardrails |
 | `knowledge-base/niches/` | Niche research, validation reports, scorecards |

@@ -22,3 +22,11 @@ tool use, thinking), not single-pass input → output.
 ## Round 4 (2026-12-10): repo + skills
 Repo created; plugins installed (TubeAlfred, YouTube Transcriber, Image Deep Research, Exa).
 Claude set up the folder layout and wrote `docs/research/skills-catalog.md`.
+
+## Round 5 (2026-12-14): reference reel, skills, architecture
+CEO shared a reference reel ("Asif Hub") and asked for more skills research plus an end-to-end
+architecture diagram. Claude analysed the reel (frames + transcript), adopted its operations layer
+(queue, broker, autoscaler, dashboard, photo filter) but not its multi-account/proxy farming or batch
+mass-production, and wrote `docs/architecture/ARCHITECTURE.md` (+ PNG diagrams), 
+`docs/research/reel-analysis-asif-hub.md`, `docs/research/skills-round-2.md`.
+Next: CEO reviews architecture → build Phase 1 (harness) → Phase 2 (niche finding).
