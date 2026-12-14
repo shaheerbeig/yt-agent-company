@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Studio Hub: live local control room for the agent company.
+
+  python3 hub/server.py            -> http://localhost:8765
+
+Streams ops/hub/events.jsonl live (Server-Sent Events) as agents work: every command they run,
+page they open, video frame they grab and document they write. Python standard library only.
+"""
+import json, mimetypes, os, sys, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EVENTS = os.path.join(ROOT, "ops", "hub", "events.jsonl")
+SHOTS = os.path.join(ROOT, "ops", "hub", "shots")
+DOC_DIRS = ["research", "docs", "knowledge-base/playbooks", "ops/tasks", "scripts", "approvals", "lessons"]
+DOC_EXT = (".md", ".json", ".txt")
+PORT = int(os.environ.get("HUB_PORT", sys.argv[1] if len(sys.argv) > 1 else 8765))
+
+
+def read_json(rel, default):
+    try:
+        return json.load(open(os.path.join(ROOT, rel), encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def events_from(offset=0):
+    try:
+        with open(EVENTS, "rb") as f:
+            f.seek(offset)
+            data = f.read()
+    except OSError:
+        return [], offset
+    out = []
+    end = data.rfind(b"\n") + 1  # only whole lines
+    for line in data[:end].splitlines():
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    return out, offset + end
+
+
+def docs():
+    items = []
+    for d in DOC_DIRS:
+        base = os.path.join(ROOT, d)
+        for dp, _, files in os.walk(base):
+            if "/cache" in dp or "/mentor-kb" in dp:
+                continue
+            for fn in files:
+                if fn.endswith(DOC_EXT) and not fn.startswith("."):
+                    p = os.path.join(dp, fn)
+                    items.append({"path": os.path.relpath(p, ROOT), "mtime": os.path.getmtime(p), "size": os.path.getsize(p)})
+    return sorted(items, key=lambda x: -x["mtime"])[:60]
+
+
+def budget():
+    cfg = read_json("ops/budget.json", {})
+    month = time.strftime("%Y-%m", time.gmtime())
+    used = {}
+    try:
+        for line in open(os.path.join(ROOT, "ops", "ledger", f"usage-{month}.jsonl"), encoding="utf-8"):
+            try:
+                r = json.loads(line); used[r.get("service")] = used.get(r.get("service"), 0) + float(r.get("cost", 0))
+            except json.JSONDecodeError:
+                pass
+    except OSError:
+        pass
+    return [{"name": k, "used": round(used.get(k, 0), 1), "cap": v.get("monthly_cap", 0)} for k, v in cfg.get("services", {}).items()]
+
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, code, body, ctype="application/json"):
+        b = body if isinstance(body, bytes) else body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        q = parse_qs(u.query)
+        if u.path in ("/", "/index.html"):
+            return self.send(200, open(os.path.join(ROOT, "hub", "index.html"), "rb").read(), "text/html; charset=utf-8")
+        if u.path == "/api/state":
+            evs, off = events_from(0)
+            state = {"agents": read_json("ops/hub/agents.json", {}), "decisions": read_json("ops/hub/decisions.json", {}),
+                     "events": evs[-800:], "offset": off, "docs": docs(), "budget": budget()}
+            nf = sorted(f for f in os.listdir(os.path.join(ROOT, "research", "niches")) if f.endswith("-niche-longlist.json")) if os.path.isdir(os.path.join(ROOT, "research", "niches")) else []
+            state["niches"] = read_json(os.path.join("research", "niches", nf[-1]), []) if nf else []
+            return self.send(200, json.dumps(state, ensure_ascii=False))
+        if u.path == "/api/docs":
+            return self.send(200, json.dumps({"docs": docs(), "budget": budget(), "decisions": read_json("ops/hub/decisions.json", {})}))
+        if u.path == "/api/doc":
+            rel = os.path.normpath(q.get("path", [""])[0]).lstrip("/")
+            full = os.path.join(ROOT, rel)
+            ok = rel.endswith(DOC_EXT) and any(rel.startswith(d + "/") or rel == d for d in DOC_DIRS) and ".." not in rel
+            if not ok or not os.path.isfile(full):
+                return self.send(404, '{"error":"not found"}')
+            return self.send(200, open(full, "rb").read()[:400000], "text/plain; charset=utf-8")
+        if u.path.startswith("/shots/"):
+            name = os.path.basename(u.path)
+            full = os.path.join(SHOTS, name)
+            if not os.path.isfile(full):
+                return self.send(404, b"", "text/plain")
+            return self.send(200, open(full, "rb").read(), mimetypes.guess_type(name)[0] or "application/octet-stream")
+        if u.path == "/stream":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "keep-alive")
+            self.end_headers()
+            off = int(q.get("from", ["0"])[0] or 0)
+            last_ping = time.time()
+            try:
+                while True:
+                    evs, off2 = events_from(off)
+                    if off2 < off:  # file was rewritten
+                        evs, off2 = events_from(0)
+                    off = off2
+                    for e in evs:
+                        self.wfile.write(f"data: {json.dumps(e, ensure_ascii=False)}\n\n".encode())
+                    if evs:
+                        self.wfile.write(f"event: offset\ndata: {off}\n\n".encode())
+                    if time.time() - last_ping > 15:
+                        self.wfile.write(b": ping\n\n"); last_ping = time.time()
+                    self.wfile.flush()
+                    time.sleep(0.5)
+            except (BrokenPipeError, ConnectionResetError):
+                return
+        self.send(404, '{"error":"not found"}')
+
+
+if __name__ == "__main__":
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    srv.daemon_threads = True
+    print(f"Studio Hub live at http://localhost:{PORT}  (Ctrl+C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass

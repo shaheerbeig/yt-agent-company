@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1113;--panel:#171a1d;--panel2:#1e2226;--line:#2a2f34;--ink:#eef1f3;--mute:#8e979f;--run:#36d07f;--red:#ff3b2f;--wait:#ffb020;--blue:#5ab0ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1}
+h2{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--wait);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(2vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top h1{font-size:22px}
+.live{display:flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.live.on .dot,.running .dot{background:var(--run);box-shadow:0 0 0 4px rgb(54 208 127/.25)}
+.live.off .dot{background:var(--red)}
+@media(prefers-reduced-motion:no-preference){.live.on .dot,.running .dot{animation:p 1.4s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 9px transparent}}}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
+.stat b{font:700 20px "Inter Tight",sans-serif;margin-right:6px}.stat{color:var(--mute);font-size:13px}
+.ask{background:var(--red);color:#fff;padding:12px max(2vw,16px);font-weight:600;display:none}
+.ask.show{display:block}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr) minmax(300px,1.2fr);gap:14px;padding:14px max(2vw,16px)}
+@media(max-width:1200px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.screens{grid-column:1/-1;order:-1}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.agents{display:grid;gap:8px;max-height:calc(100vh - 150px);overflow:auto}
+.agent{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;text-align:left;cursor:pointer}
+.agent .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.agent h3{font-size:15px}
+.agent .now{font-size:13px;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.agent.running{border-color:var(--run)}
+.agent.running .now{color:var(--ink)}
+.agent.error{border-color:var(--red)}
+.agent.off{opacity:.45}
+.screens .big{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
+.screens .big img{width:100%;height:100%;object-fit:contain}
+.screens .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,rgb(0 0 0/.85));font-size:13px}
+.screens .cap b{color:var(--run)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px;max-height:260px;overflow:auto}
+.thumbs button{padding:0;border-radius:8px;overflow:hidden;aspect-ratio:16/10;min-height:0;background:#000}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.empty{color:var(--mute);padding:24px;text-align:center}
+.term{font:12.5px/1.55 "JetBrains Mono",ui-monospace,monospace;background:#0a0b0c;border-radius:10px;padding:10px;height:calc(100vh - 210px);min-height:360px;overflow:auto}
+.term div{padding:2px 0;border-bottom:1px solid #15181a;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .t{color:#5d666e}.term .a{color:var(--blue)}.term .done{color:#cfd6dc}.term .running{color:var(--run)}.term .error{color:var(--red)}.term .step{color:var(--wait)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;padding:0 max(2vw,16px) 24px}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
+.docs{display:grid;gap:4px;max-height:380px;overflow:auto}
+.docs button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px}
+.docs small{color:var(--mute);white-space:nowrap}
+.meter{margin-top:10px}.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--run)}.bar i.hi{background:var(--red)}
+.scroll{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:700;font-variant-numeric:tabular-nums}
+tr{cursor:pointer}tr:hover td{background:var(--panel2)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(900px,94vw);max-height:88vh;padding:0}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+dialog .body{padding:16px;overflow:auto;max-height:calc(88vh - 60px)}
+dialog pre{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;margin:0}
+dialog img{width:100%;border-radius:8px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Studio Hub</h1>
+  <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Connecting…</span></span>
+  <div class="stats" id="stats"></div>
+</div>
+<div class="ask" id="ask"></div>
+<main class="grid">
+  <section class="panel"><h2>Agents <span id="agCount"></span></h2><div class="agents" id="agents"></div></section>
+  <section class="panel screens"><h2>What the agents are looking at <span id="shotCount"></span></h2>
+    <div class="big" id="big"><div class="empty">Screens appear here when an agent opens a page or watches a video.</div></div>
+    <div class="thumbs" id="thumbs"></div></section>
+  <section class="panel"><h2>Live activity</h2>
+    <div class="filters" id="filters"></div>
+    <div class="term" id="term" aria-live="polite"></div></section>
+</main>
+<div class="lower">
+  <section class="panel"><h2>Documents the agents wrote <button id="refreshDocs" type="button">Refresh</button></h2><div class="docs" id="docs"></div>
+    <h2 style="margin-top:18px">Credits this month</h2><div id="budget"></div></section>
+  <section class="panel"><h2>Niche candidates <span id="nCount"></span></h2>
+    <div class="filters"><button id="nTop" class="on" type="button">Top 10</button><button id="nBlue" type="button">Blue ocean</button><button id="nAll" type="button">All</button></div>
+    <div class="scroll"><table><thead><tr><th>Niche</th><th>Score</th><th>RPM est.</th></tr></thead><tbody id="nb"></tbody></table></div></section>
+</div>
+<dialog id="dlg"><header><h3 id="dlgT"></h3><button type="button" id="dlgX">Close</button></header><div class="body" id="dlgB"></div></dialog>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm = ts => { const d = new Date(ts); return isNaN(d) ? '' : d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'}); };
+const ago = ts => { const s = (Date.now() - new Date(ts)) / 1000; return s < 60 ? Math.max(0, Math.round(s)) + 's ago' : s < 3600 ? Math.round(s/60) + ' min ago' : s < 86400 ? Math.round(s/3600) + ' h ago' : Math.round(s/86400) + ' d ago'; };
+let S = {agents:{agents:[]}, events:[], niches:[], docs:[], budget:[], decisions:{}}, filter = '', shotSel = null, nmode = 'top';
+const names = () => Object.fromEntries((S.agents.agents || []).map(a => [a.id, a.name]));
+
+function agentState(a, last) {
+  if (!last) return a.built ? 'idle' : 'planned';
+  const fresh = Date.now() - new Date(last.ts) < 10 * 60 * 1000;
+  if (last.status === 'error') return 'error';
+  if (last.status === 'running' && fresh) return 'running';
+  if (last.status === 'waiting') return 'waiting';
+  return 'idle';
+}
+function renderAgents() {
+  const lastBy = {}, lastStep = {};
+  for (const e of S.events) { lastBy[e.agent] = e; if (e.kind !== 'tool') lastStep[e.agent] = e; }
+  const roster = (S.agents.agents || []).slice();
+  for (const id of Object.keys(lastBy)) if (!roster.find(a => a.id === id)) roster.push({id, name: id, built: true, role: ''});
+  let running = 0;
+  $('#agents').innerHTML = roster.map(a => { const l = lastBy[a.id], st = agentState(a, l); if (st === 'running') running++;
+    const txt = l ? l.msg : (a.built ? a.role : 'Not built yet · ' + (a.milestone || ''));
+    return `<button type="button" class="agent ${st}${a.built || l ? '' : ' off'}" data-id="${esc(a.id)}"><div class="row"><h3>${esc(a.name)}</h3><span class="dot"></span></div><div class="now">${esc(txt)}</div><small style="color:var(--mute)">${l ? esc(ago(l.ts)) : ''}</small></button>`; }).join('');
+  $('#agCount').textContent = running + ' working';
+  const today = new Date().toDateString(), td = S.events.filter(e => new Date(e.ts).toDateString() === today);
+  const n = k => td.filter(k).length;
+  $('#stats').innerHTML = [[running, 'agents working'], [n(e => e.tool === 'Bash' && e.status === 'running'), 'commands today'], [n(e => (e.kind === 'browse' || e.tool === 'WebFetch') && e.status !== 'running'), 'pages opened'], [n(e => e.kind === 'frame'), 'video frames'], [n(e => /Writing|Editing/.test(e.msg) && e.status === 'done'), 'files written']].map(([v,l]) => `<span class="stat"><b>${v}</b>${esc(l)}</span>`).join('');
+}
+function renderTerm(append) {
+  const nm = names(), t = $('#term'), stick = t.scrollTop + t.clientHeight > t.scrollHeight - 40;
+  const rows = (append || S.events.slice(-400)).filter(e => !filter || e.agent === filter);
+  const html = rows.map(e => `<div><span class="t">${esc(hhmm(e.ts))}</span> <span class="a">${esc(nm[e.agent] || e.agent)}</span> <span class="${e.kind === 'step' ? 'step' : esc(e.status)}">${e.status === 'running' && e.kind === 'tool' ? '▸ ' : e.status === 'error' ? '✗ ' : ''}${esc(e.msg)}</span></div>`).join('');
+  if (append) t.insertAdjacentHTML('beforeend', html); else t.innerHTML = html || '<div class="empty">Waiting for agents…</div>';
+  if (stick || !append) t.scrollTop = t.scrollHeight;
+}
+function renderFilters() {
+  const nm = names(), ids = [...new Set(S.events.map(e => e.agent))];
+  $('#filters').innerHTML = `<button type="button" data-f="" class="${filter ? '' : 'on'}">All</button>` + ids.map(id => `<button type="button" data-f="${esc(id)}" class="${filter === id ? 'on' : ''}">${esc(nm[id] || id)}</button>`).join('');
+}
+function renderShots() {
+  const shots = S.events.filter(e => e.shot).slice(-60).reverse();
+  $('#shotCount').textContent = shots.length ? shots.length + ' captured' : '';
+  const cur = shotSel ? shots.find(s => s.shot === shotSel) || shots[0] : shots[0];
+  if (cur) $('#big').innerHTML = `<img alt="${esc(cur.msg)}" src="/shots/${encodeURIComponent(cur.shot)}"><div class="cap"><b>${esc(names()[cur.agent] || cur.agent)}</b> · ${esc(hhmm(cur.ts))} · ${esc(cur.msg)}${/^https:\/\//.test(cur.url || '') ? ` · <a href="${esc(cur.url)}" target="_blank" rel="noopener">open</a>` : ''}</div>`;
+  $('#thumbs').innerHTML = shots.map(s => `<button type="button" data-shot="${esc(s.shot)}" title="${esc(s.msg)}"><img loading="lazy" alt="" src="/shots/${encodeURIComponent(s.shot)}"></button>`).join('');
+}
+function renderLower() {
+  $('#docs').innerHTML = S.docs.map(d => `<button type="button" data-doc="${esc(d.path)}"><span>${esc(d.path)}</span><small>${esc(ago(d.mtime * 1000))}</small></button>`).join('') || '<div class="empty">No documents yet.</div>';
+  $('#budget').innerHTML = S.budget.map(b => { const p = b.cap ? Math.min(100, b.used / b.cap * 100) : (b.used ? 100 : 0); return `<div class="meter"><div style="display:flex;justify-content:space-between"><span>${esc(b.name)}</span><span>${esc(b.used)} / ${esc(b.cap)}</span></div><div class="bar"><i class="${p > 80 ? 'hi' : ''}" style="width:${p}%"></i></div></div>`; }).join('');
+  const asks = (S.decisions.waiting_on_ceo || []).filter(x => x.status === 'ready');
+  $('#ask').classList.toggle('show', asks.length > 0);
+  $('#ask').textContent = asks.map(x => 'Your decision: ' + x.title + '. ' + x.detail).join('  ·  ');
+  const r = S.niches.filter(n => nmode === 'all' || (nmode === 'top' ? n.top10 : n.blue_ocean)).sort((a,b) => b.total - a.total);
+  $('#nCount').textContent = S.niches.length ? S.niches.length + ' found' : '';
+  $('#nb').innerHTML = r.map(n => `<tr data-n="${esc(n.id)}"><td><b>${esc(n.name)}</b><br><small style="color:var(--mute)">${esc(n.one_liner || '')}</small></td><td class="n">${esc(n.total)}</td><td><small>${esc(String(n.rpm_estimate_usd || '').slice(0, 60))}</small></td></tr>`).join('') || '<tr><td colspan="3" class="empty">No niches yet.</td></tr>';
+}
+function open(title, html) { $('#dlgT').textContent = title; $('#dlgB').innerHTML = html; $('#dlg').showModal(); }
+$('#dlgX').onclick = () => $('#dlg').close();
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; renderFilters(); renderTerm(); return; }
+  const s = e.target.closest('[data-shot]'); if (s) { shotSel = s.dataset.shot; renderShots(); return; }
+  const a = e.target.closest('.agent'); if (a) { filter = a.dataset.id; renderFilters(); renderTerm(); $('#term').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { const r = await fetch('/api/doc?path=' + encodeURIComponent(d.dataset.doc)); open(d.dataset.doc, `<pre>${esc(r.ok ? await r.text() : 'Could not open.')}</pre>`); return; }
+  const n = e.target.closest('[data-n]'); if (n) { const x = S.niches.find(v => v.id === n.dataset.n); if (!x) return;
+    const safe = u => /^https:\/\//.test(u || '') ? u : '';
+    open(x.name, `<p>${esc(x.one_liner || '')}</p><p style="color:var(--mute)">${Object.entries(x.scores || {}).map(([k,v]) => esc(k) + ' ' + esc(v)).join(' · ')} · total ${esc(x.total)}/40</p><p><b>RPM:</b> ${esc(x.rpm_estimate_usd || '')}</p>` +
+      (x.proof_channels?.length ? '<h3>Proof channels</h3><ul>' + x.proof_channels.map(c => `<li>${safe(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)} ${c.subs ? '· ' + esc(c.subs) : ''} ${c.note ? '· ' + esc(c.note) : ''}</li>`).join('') + '</ul>' : '') +
+      (x.example_ideas?.length ? '<h3>Example videos</h3><ul>' + x.example_ideas.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '') + (x.main_risk ? `<p><b>Main risk:</b> ${esc(x.main_risk)}</p>` : '')); }
+});
+for (const [id, m] of [['#nTop','top'],['#nBlue','blue'],['#nAll','all']]) $(id).onclick = () => { nmode = m; for (const b of ['#nTop','#nBlue','#nAll']) $(b).classList.toggle('on', b === id); renderLower(); };
+const refreshDocs = async () => { try { const r = await (await fetch('/api/docs')).json(); S.docs = r.docs; S.budget = r.budget; S.decisions = r.decisions; renderLower(); } catch {} };
+$('#refreshDocs').onclick = refreshDocs;
+
+let pending = [], timer = null;
+function connect(offset) {
+  const es = new EventSource('/stream?from=' + offset);
+  es.onopen = () => { $('#live').className = 'live on'; $('#liveTxt').textContent = 'Live'; };
+  es.onmessage = m => { try { pending.push(JSON.parse(m.data)); } catch { return; }
+    if (!timer) timer = setTimeout(() => { const add = pending; pending = []; timer = null; S.events.push(...add); if (S.events.length > 3000) S.events = S.events.slice(-2000);
+      renderAgents(); renderTerm(add); if (add.some(e => e.shot)) renderShots(); if (add.some(e => !filter || true)) renderFilters();
+      if (add.some(e => /Writing|Editing/.test(e.msg) && e.status === 'done')) refreshDocs(); }, 250); };
+  es.addEventListener('offset', m => { offset = +m.data; });
+  es.onerror = () => { $('#live').className = 'live off'; $('#liveTxt').textContent = 'Reconnecting…'; es.close(); setTimeout(() => connect(offset), 2000); };
+}
+(async () => {
+  try { S = await (await fetch('/api/state')).json(); } catch { $('#liveTxt').textContent = 'Server not running'; return; }
+  renderAgents(); renderFilters(); renderTerm(); renderShots(); renderLower();
+  connect(S.offset);
+  setInterval(renderAgents, 15000); setInterval(refreshDocs, 60000);
+})();
+}
+</script>
+</body>
+</html>
