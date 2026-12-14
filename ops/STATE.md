@@ -1,27 +1,28 @@
-# STATE — handoff file (every agent reads this first, updates it last)
+# STATE: handoff file (every agent reads this first, updates it last)
 
-_Last updated: 2026-12-14 by product-owner_
+_Last updated: 2026-12-14 by product-owner (cloud session)_
 
-## Phase
-M1 Harness (branch `m1-harness`). Next: M2 research tools, M3 niche team.
+## Where we are
+- Harness done: rules (CLAUDE.md), guard hooks, critic loop, chat approvals, live Studio Hub (`python hub/server.py`).
+- Niche longlist done: research/niches/2026-12-14-niche-longlist.md (55 niches, top 10).
+- Validation done: research/niches/2026-12-14-validation.md
+  - GO: Forgotten everyday America 1950s-80s · Dead car brands · Rise-and-fall of US/UK brands
+  - MAYBE: survival stories, industrial disasters, Cold War · NO: stickman psychology
+  - PO recommendation: ONE channel combining the 3 GO niches ("What happened to the America and Britain we grew up
+    with"), one deep story per video, no "100 things" slideshows.
 
-## Done
-- Hooks (`.claude/hooks/studio_guard.py`): no self-approval, publish/generation need approval files, monthly credit caps. 18/18 tests; live self-approval attempt blocked.
-- Agents: product-owner, critic, policy-officer.
-- Templates: task card, scorecard, approval packet.
-- Niche rulebook from the mentor KB: `knowledge-base/playbooks/niche-rules.md`.
+## WAITING ON THE CEO (gate 1: niche)
+Ask the CEO to choose: (1) the combined channel [recommended], (2) everyday America alone, (3) dead car brands alone,
+(4) other. Record the answer with `python ops/record_approval.py --id A-20261214-niche --gate niche --decision approved --quote "<CEO's words>"`.
 
-## Open questions for the CEO
-1. KB favours psychology/self-improvement stickman; D1 says documentary. Proposal: keep format open, niche team scores both.
-2. Cadence: 3-4/month (D12) vs mentors' ≥1/week; at 3-4/month only ~10 videos fit inside the 90-day lock.
-3. CEO review time: 1-2 h/week (D9) vs KB's 2-3 h weekdays.
-4. RPM: no free data source for other channels' RPM -> make it a scored estimate, not a hard gate?
+## Next after the niche is chosen (automatic, no CEO needed)
+1. outlier-analyst: watch the top 5 outlier videos for the chosen niche; write why they work.
+2. angle-miner (PO does it until built): 30-50 video ideas from proven outliers, ranked.
+3. critic scores the idea list; then ask the CEO to pick topics (gate 2).
 
-## In review
-- Niche rulebook, round 1: critic FIX 2.5/5 (`ops/tasks/T-20261214-niche-rules-review.scorecard.md`). Round 2 rewrite waits on the CEO's answers to the open questions.
+## Credits (Dec 2026)
+vidIQ: 75 of 150 left (cap 120 logged use). TubeAlfred: 0 left (spent by the validator without approval).
 
-## Blocked / waiting
-- YouTube Data API key (needed in M2; will be asked via secure form).
-
-## Next step
-M2: yt_search, yt_outliers, quota manager + cache.
+## Known limits
+- From cloud servers YouTube blocks full video reads; run watch.py on the CEO's computer for transcripts.
+- YouTube Data API key not set yet (put YOUTUBE_API_KEY in .env locally).

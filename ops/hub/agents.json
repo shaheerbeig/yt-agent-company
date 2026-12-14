@@ -1,32 +1,182 @@
 {
-  "agents": [
-    {"id": "product-owner", "name": "Product Owner", "dept": "Control", "milestone": "M1", "built": true, "role": "Plans, delegates, runs critic loops, asks you at gates"},
-    {"id": "critic", "name": "Critic", "dept": "Control", "milestone": "M1", "built": true, "role": "Scores every output with fresh eyes: ship, fix or kill"},
-    {"id": "policy-officer", "name": "Policy Officer", "dept": "Control", "milestone": "M1", "built": true, "role": "YouTube policy, copyright, Made-for-Kids; can veto"},
-    {"id": "niche-scout", "name": "Niche Scout", "dept": "Niche", "milestone": "M3", "built": true, "role": "Finds niches with outlier proof"},
-    {"id": "niche-validator", "name": "Niche Validator", "dept": "Niche", "milestone": "M3", "built": false, "role": "Checks demand, outliers, RPM, competition with data"},
-    {"id": "red-team", "name": "Red Team", "dept": "Niche", "milestone": "M3", "built": false, "role": "Argues why each shortlisted niche will fail"},
-    {"id": "angle-miner", "name": "Sub-niche & Angle Miner", "dept": "Ideas", "milestone": "M4", "built": false, "role": "Sub-niche, angles, formats, example videos"},
-    {"id": "outlier-analyst", "name": "Outlier Analyst", "dept": "Ideas", "milestone": "M4", "built": false, "role": "Watches outlier videos and explains why they work"},
-    {"id": "script-writer", "name": "Script Writer", "dept": "Script", "milestone": "M5", "built": false, "role": "Human-sounding scripts, hooks, retention beats"},
-    {"id": "fact-checker", "name": "Fact Checker", "dept": "Script", "milestone": "M5", "built": false, "role": "Every claim gets a source that resolves"},
-    {"id": "director", "name": "Director", "dept": "Production", "milestone": "M6", "built": false, "role": "Shot list, style, characters, motion, sound into a master prompt"},
-    {"id": "asset-hunter", "name": "Asset Hunter", "dept": "Production", "milestone": "M6", "built": false, "role": "Free licensed footage, archives, images; logs licences"},
-    {"id": "editor", "name": "Editor & Voice", "dept": "Production", "milestone": "M6", "built": false, "role": "Voiceover, assembly, captions, QA loop"},
-    {"id": "title-crew", "name": "Title Crew", "dept": "Packaging", "milestone": "M7", "built": false, "role": "Title options tested against outlier patterns"},
-    {"id": "thumbnail-designer", "name": "Thumbnail Designer", "dept": "Packaging", "milestone": "M7", "built": false, "role": "Thumbnail concepts and mock-ups"},
-    {"id": "radar", "name": "Weekly Radar", "dept": "Monitor", "milestone": "M8", "built": false, "role": "Weekly trend and competitor watch"}
-  ],
-  "gates": ["Niche", "Topics", "Script", "Title + thumbnail", "Publish"],
-  "current_gate": 0,
-  "milestones": [
-    {"id": "M1", "name": "Harness: rules, guard, critic loop", "status": "done"},
-    {"id": "M2", "name": "Research tools: search, outliers, quota", "status": "next"},
-    {"id": "M3", "name": "Niche team", "status": "running"},
-    {"id": "M4", "name": "Ideas team", "status": "planned"},
-    {"id": "M5", "name": "Script team", "status": "planned"},
-    {"id": "M6", "name": "Production crew", "status": "planned"},
-    {"id": "M7", "name": "Packaging: titles, thumbnails", "status": "planned"},
-    {"id": "M8", "name": "Publishing and weekly radar", "status": "planned"}
-  ]
+ "agents": [
+  {
+   "id": "product-owner",
+   "name": "Product Owner",
+   "dept": "Control",
+   "milestone": "M1",
+   "built": true,
+   "role": "Plans, delegates, runs critic loops, asks you at gates"
+  },
+  {
+   "id": "critic",
+   "name": "Critic",
+   "dept": "Control",
+   "milestone": "M1",
+   "built": true,
+   "role": "Scores every output with fresh eyes: ship, fix or kill"
+  },
+  {
+   "id": "policy-officer",
+   "name": "Policy Officer",
+   "dept": "Control",
+   "milestone": "M1",
+   "built": true,
+   "role": "YouTube policy, copyright, Made-for-Kids; can veto"
+  },
+  {
+   "id": "niche-scout",
+   "name": "Niche Scout",
+   "dept": "Niche",
+   "milestone": "M3",
+   "built": true,
+   "role": "Finds niches with outlier proof"
+  },
+  {
+   "id": "niche-validator",
+   "name": "Niche Validator",
+   "dept": "Niche",
+   "milestone": "M3",
+   "built": true,
+   "role": "Checks demand, outliers, RPM, competition with data"
+  },
+  {
+   "id": "red-team",
+   "name": "Red Team",
+   "dept": "Niche",
+   "milestone": "M3",
+   "built": false,
+   "role": "Argues why each shortlisted niche will fail"
+  },
+  {
+   "id": "angle-miner",
+   "name": "Sub-niche & Angle Miner",
+   "dept": "Ideas",
+   "milestone": "M4",
+   "built": false,
+   "role": "Sub-niche, angles, formats, example videos"
+  },
+  {
+   "id": "outlier-analyst",
+   "name": "Outlier Analyst",
+   "dept": "Ideas",
+   "milestone": "M4",
+   "built": true,
+   "role": "Watches outlier videos and explains why they work"
+  },
+  {
+   "id": "script-writer",
+   "name": "Script Writer",
+   "dept": "Script",
+   "milestone": "M5",
+   "built": false,
+   "role": "Human-sounding scripts, hooks, retention beats"
+  },
+  {
+   "id": "fact-checker",
+   "name": "Fact Checker",
+   "dept": "Script",
+   "milestone": "M5",
+   "built": false,
+   "role": "Every claim gets a source that resolves"
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "dept": "Production",
+   "milestone": "M6",
+   "built": false,
+   "role": "Shot list, style, characters, motion, sound into a master prompt"
+  },
+  {
+   "id": "asset-hunter",
+   "name": "Asset Hunter",
+   "dept": "Production",
+   "milestone": "M6",
+   "built": false,
+   "role": "Free licensed footage, archives, images; logs licences"
+  },
+  {
+   "id": "editor",
+   "name": "Editor & Voice",
+   "dept": "Production",
+   "milestone": "M6",
+   "built": false,
+   "role": "Voiceover, assembly, captions, QA loop"
+  },
+  {
+   "id": "title-crew",
+   "name": "Title Crew",
+   "dept": "Packaging",
+   "milestone": "M7",
+   "built": false,
+   "role": "Title options tested against outlier patterns"
+  },
+  {
+   "id": "thumbnail-designer",
+   "name": "Thumbnail Designer",
+   "dept": "Packaging",
+   "milestone": "M7",
+   "built": false,
+   "role": "Thumbnail concepts and mock-ups"
+  },
+  {
+   "id": "radar",
+   "name": "Weekly Radar",
+   "dept": "Monitor",
+   "milestone": "M8",
+   "built": false,
+   "role": "Weekly trend and competitor watch"
+  }
+ ],
+ "gates": [
+  "Niche",
+  "Topics",
+  "Script",
+  "Title + thumbnail",
+  "Publish"
+ ],
+ "current_gate": 0,
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Harness: rules, guard, critic loop",
+   "status": "done"
+  },
+  {
+   "id": "M2",
+   "name": "Research tools: search, outliers, quota",
+   "status": "next"
+  },
+  {
+   "id": "M3",
+   "name": "Niche team",
+   "status": "running"
+  },
+  {
+   "id": "M4",
+   "name": "Ideas team",
+   "status": "planned"
+  },
+  {
+   "id": "M5",
+   "name": "Script team",
+   "status": "planned"
+  },
+  {
+   "id": "M6",
+   "name": "Production crew",
+   "status": "planned"
+  },
+  {
+   "id": "M7",
+   "name": "Packaging: titles, thumbnails",
+   "status": "planned"
+  },
+  {
+   "id": "M8",
+   "name": "Publishing and weekly radar",
+   "status": "planned"
+  }
+ ]
 }

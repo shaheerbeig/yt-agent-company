@@ -3,9 +3,9 @@
   {
    "id": "D-niche-pick",
    "gate": "Niche",
-   "title": "Pick the niche to test",
-   "status": "being prepared",
-   "detail": "55 niches found and scored. The top 6 are now being checked against YouTube data; then you pick here in chat."
+   "title": "Pick the niche",
+   "status": "ready",
+   "detail": "Validation done. Recommended: one channel combining Forgotten everyday America + Dead car brands + Brand rise-and-fall. Answer in Claude."
   }
  ]
 }
