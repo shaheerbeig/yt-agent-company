@@ -28,6 +28,7 @@ Every worker has a separate critic. Agents never grade their own work.
 | Folder | What lives there |
 |---|---|
 | `CLAUDE.md` | Company rulebook every agent reads first |
+| `docs/STATUS.md` | **What is done, what is needed, what is next** |
 | `docs/discovery/` | Notes from the CEO ↔ Claude planning rounds |
 | `docs/decisions/` | Decision log (what we decided, when and why) |
 | `docs/architecture/` | System architecture + diagrams (start here) |

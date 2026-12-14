@@ -4,7 +4,7 @@
 |---|------|----------|-----|--------|
 | D1 | 2026-12-06 | Long-form documentary, 8-20 min | Owner's choice; documentary RPM is commonly reported at $5-12 | Decided |
 | D2 | 2026-12-06 | Target US/UK; avoid South Asian audience skew | Higher RPM | Decided |
-| D3 | 2026-12-06 | No Shorts for the first ~3 months; later only as cut-downs | Shorts pull a broad, low-RPM audience and confuse a new channel's signals | Proposed by Claude, not yet confirmed |
+| D3 | 2026-12-06 | No Shorts for the first ~3 months; later only as cut-downs | Shorts pull a broad, low-RPM audience and confuse a new channel's signals | Decided (2026-12-14) |
 | D4 | 2026-12-06 | Budget: Claude Pro + free/in-house tools; spend only where needed | Owner's constraint | Decided |
 | D5 | 2026-12-06 | RPM floor $2-3; aim higher | Owner's choice | Decided |
 | D6 | 2026-12-06 | CEO approves niche, idea, script, title/thumbnail, publishing | Owner wants to validate every output | Decided |
@@ -13,3 +13,6 @@
 | D9 | 2026-12-10 | CEO review time: 1-2 h/week | Sets agent output pace | Decided |
 | D10 | 2026-12-10 | Harness: worker + separate critic, hooks as hard guardrails, evals, lessons files, routines → PRs | Agents overrate their own work (Anthropic harness research) | Proposed, pending build |
 | D11 | 2026-12-06 | Fully AI-generated video is off the table for now | ~5,400+ vidIQ credits per 12-min video; vidIQ is on the free plan (150/month) | Proposed |
+| D12 | 2026-12-14 | Batch production (~10 videos per batch), publish only 3-4 per month | CEO likes batch/queue pipelines; slow publishing stays within YouTube policy | Decided |
+| D13 | 2026-12-14 | No multi-account rotation or proxies to multiply free tiers, not even for experiments. Scale with rate limiting, caching, fail-over to *other* services, local models, and paying for the one real bottleneck | Breaks service terms; ban risk reaches the channel's Google account | Decided (Claude's line) |
+| D14 | 2026-12-14 | Build our own Batch Factory + Studio Hub (queue, workers, broker, photo filter, thumbnail lab, dashboard) | Inspired by the reference reel, legal version | Proposed |
