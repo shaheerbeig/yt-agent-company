@@ -180,10 +180,21 @@ Harness rules:
 
 ---
 
-## 4. Operating rhythm (what runs while you're away)
+## 4. Operating rhythm: agents run by *mode*, not all daily
 
-| When | What runs | Output |
-|---|---|---|
+| Agent | Mode | How often | Why |
+|---|---|---|---|
+| Niche team (Scout, Analyst, Audience, Red Team) | **Project**: deep, one-off | Once, at the start (days of work). Then a **quarterly health check**, or on alarm | A niche is a long-term bet; re-deciding it often is a cost, not a benefit |
+| Sub-niche selection | Project | Once, after Gate 1. Reviewed **monthly** with our own analytics | Stable positioning; changes only on evidence |
+| Angle & format miner + Outlier Forensics | **Per batch** | Every 2-3 weeks, before each batch of ~10 ideas | We need *fresh ideas* per batch: new outliers, new angles, formats that are starting to work or wear out |
+| Radar (lightweight) | **Monitor** | Weekly (cheap scan of ~20 competitor channels) | Catch a competitor's breakout or a trending topic between batches |
+| PO digest | Monitor | Daily, only when something changed | Keeps you informed without noise |
+| Learning run | Monitor | Weekly, after we publish | Our own analytics → lessons → Format Bible |
+| Production crews | On demand | Per batch | Work exists only when a batch is approved |
+
+Pro allows 5 routine runs/day; this plan uses about 1 a day on average.
+
+---|---|---|
 | Daily 07:00 (routine) | **Radar**: competitor channels, new outliers, trend spikes in our niche | `knowledge-base/radar/YYYY-MM-DD.md` |
 | Daily 19:00 (routine) | **PO digest**: what moved, what's blocked, what needs you | PR / notification |
 | Weekly Mon (routine) | **Learning run**: analytics → lessons → playbook updates; policy watch | PR with playbook changes |
