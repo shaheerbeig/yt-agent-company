@@ -1,1 +1,2 @@
 {"ts": "2026-12-14T15:00:00", "service": "tubealfred", "tool": "mcp__tubealfred__youtube_channel_get", "cost": 1.0, "note": "connection test"}
+{"ts": "2026-12-14T19:06:00Z", "service": "vidiq", "tool": "mcp__vidIQ__vidiq_outliers", "cost": 40.0, "note": "niche-scout: 8 outlier searches (balance 150 -> 110)"}
