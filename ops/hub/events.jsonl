@@ -9,3 +9,6 @@
 {"ts":"2026-12-14T18:57:38Z","agent":"niche-scout","status":"running","msg":"vidIQ checks 8/8 done (+survival stories, aviation, heists/cons, cold war) - 40/40 credits used; now free web verification"}
 {"ts":"2026-12-14T19:00:07Z","agent":"niche-scout","status":"running","msg":"researched 22/52 niches (vidIQ + YouTube search + median/outlier checks on 20 channels)"}
 {"ts":"2026-12-14T19:00:58Z","agent":"niche-scout","status":"running","msg":"researched 38/52 niches; ~50 channels checked for median vs best video"}
+{"ts":"2026-12-14T19:03:05Z","agent":"niche-scout","status":"running","msg":"researched 55/55 niches; RPM sources collected (vidIQ niche pages); scoring and writing report"}
+{"ts":"2026-12-14T19:06:47Z","agent":"niche-scout","status":"running","msg":"report written: research/niches/2026-12-14-niche-longlist.md + .json (55 niches, top 10, 7 blue-ocean)"}
+{"ts":"2026-12-14T19:06:47Z","agent":"niche-scout","status":"done","msg":"niche longlist done; top pick Rise-and-fall of forgotten US/UK brands (37/40); vidIQ 40/40 credits used"}
