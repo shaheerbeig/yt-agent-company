@@ -4,7 +4,7 @@ kind            source         what it returns
 autocomplete    autocomplete   YouTube search suggestions for a phrase (demand signal, free)
 yt_search       youtube        top N search results: video, channel, views, duration
 yt_channel      youtube        a channel's last N uploads with views + median of long-form
-yt_channel_age  youtube_full   date of the channel's first upload (new-channel test)
+yt_channel_age  youtube        date the channel was created, from its About page (new-channel test)
 yt_video        youtube_full   full video stats: likes, comments, upload date, subs, tags
 yt_api          yt_api         any YouTube Data API v3 GET (needs YOUTUBE_API_KEY), counts quota units
 """
@@ -15,7 +15,7 @@ from . import core
 TTL = {"autocomplete": 86400, "yt_search": 86400, "yt_channel": 3 * 86400, "yt_channel_age": 30 * 86400,
        "yt_video": 3 * 86400, "yt_api": 86400}
 SOURCE = {"autocomplete": "autocomplete", "yt_search": "youtube", "yt_channel": "youtube",
-          "yt_channel_age": "youtube_full", "yt_video": "youtube_full", "yt_api": "yt_api"}
+          "yt_channel_age": "youtube", "yt_video": "youtube_full", "yt_api": "yt_api"}
 API_COST = {"search": 100, "videos": 1, "channels": 1, "playlistItems": 1}
 
 
@@ -90,12 +90,23 @@ def yt_channel(p):
 
 
 def yt_channel_age(p):
+    """When the channel was created ("Joined ..." on its About page). One light page request, no video reads."""
+    import datetime as _dt, re
     url = p["url"].rstrip("/")
-    d = ytdlp(["--skip-download", "--playlist-reverse", "--playlist-items", "1", url + "/videos"])
-    entries = d.get("entries") or []
-    first = entries[0] if entries else {}
-    return {"url": url, "first_upload": first.get("upload_date"), "first_video": first.get("title"),
-            "subs": first.get("channel_follower_count")}
+    req = urllib.request.Request(url + "/about", headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "en-US,en;q=0.9",
+        "Cookie": "CONSENT=YES+1; SOCS=CAI"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        h = r.read().decode("utf-8", "replace")
+    if "Sign in to confirm" in h and "joinedDateText" not in h:
+        raise BotCheck("about page asked to sign in")
+    m = re.search(r'"joinedDateText":\{"content":"Joined ([^"]+)"', h) or re.search(r'Joined ([A-Z][a-z]{2} \d{1,2}, \d{4})', h)
+    if not m:
+        raise RuntimeError("no join date on the About page")
+    joined = _dt.datetime.strptime(m.group(1).strip(), "%b %d, %Y").strftime("%Y%m%d")
+    subs = re.search(r'"([\d.,]+[KMB]?) subscribers"', h)
+    # first_upload kept as the field name the scorers read; it holds the channel's join date
+    return {"url": url, "joined": joined, "first_upload": joined, "subs_text": subs.group(1) if subs else None}
 
 
 def yt_video(p):

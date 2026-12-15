@@ -1,6 +1,6 @@
-# Studio architecture v2: niche first
+# Studio architecture v3: niche first, 360° deep dive per niche
 
-_Revised 2026-12-15 at the CEO's request. Everything after niche selection is paused until the niche is locked._
+_Revised 2026-12-15 (v3: every niche gets its own deep dive and is stored in a niche database)._ _ Everything after niche selection is paused until the niche is locked._
 
 ## The one goal right now
 Pick ONE sub-niche, with its angle and format, where we have proof that:
@@ -14,25 +14,15 @@ Pick ONE sub-niche, with its angle and format, where we have proof that:
 ```mermaid
 flowchart TB
   CEO((CEO)):::ceo
-  subgraph HUB[Studio Hub: localhost:8765, live]
-    UI[Agents · Screens · Live activity · Factory · Documents]
-  end
-  subgraph FACTORY[Factory: Asif-style job engine, no tokens]
-    Q[(Job queue<br/>SQLite)] --> W1[worker] & W2[worker] & W3[worker] & W4[worker]
-    SUP[Supervisor<br/>autoscaler + health monitor] -.spawns / restarts.-> W1
-    BR[Resource broker<br/>rate limits · quotas · credits] -.permits.-> W1
-    W1 --> C[(Cache + results)]
-  end
-  S1[1. Niche Discovery agent<br/>whole YouTube universe: finance, news, health,<br/>military, dynasties, ... 150-300 sub-niches] -->|seed queries| Q
-  C --> SC[Scorer script<br/>demand · engagement · outliers · saturation · new-channel wins]
-  SC --> S2[2. Niche Validator agent<br/>mentor-KB patterns, edge cases, style<br/>→ top 20]
-  S2 -->|deep data jobs| Q
-  C --> S3[3. Angle & Format analysts, 4 in parallel<br/>5 niches each: what angle, format, titles,<br/>scripts, why people engage → top 8]
-  S3 --> S4[4. Tournament<br/>advocate vs prosecutor per niche, judge scores<br/>8 → 3 → 1, fixed scorecard, max 3 rounds]
-  S4 --> CEO
-  CEO -->|approve| LOCK[Niche locked for 90 days → company switches on]
-  FACTORY -. events .-> HUB
-  S1 & S2 & S3 & S4 -. events, screenshots .-> HUB
+  S1[1. Discovery agent<br/>60-80 niches across every category<br/>finance, news, health, military, dynasties...] --> SCAN
+  SCAN[2. Scan - Factory, free<br/>search + channel sizes per niche<br/>→ ranked list on the hub] --> DRILL
+  DRILL[3a. Drill - Factory, free, per niche<br/>A-Z search suggestions → ~20 sub-niche searches<br/>→ 80 channels → outlier videos → channel ages] --> PACK[data pack per niche]
+  PACK --> DD[3b. Deep-dive agent, ONE per niche, 3 in parallel<br/>sub-niches · angles · formats · 30+ topics<br/>search / engagement / competition · risks · verdict]
+  DD --> DB[(niches.db + dossiers/*.md<br/>every niche, sub-niche, angle,<br/>format, topic, risk)]
+  DB --> BOARD[5. Board + Validator<br/>stress tests → 8 finalists<br/>sub-niche + angle + format]
+  BOARD --> T[6. Tournament<br/>advocate vs prosecutor, judge<br/>8 → 3 → 1]
+  T --> CEO
+  CEO -->|approve| LOCK[Niche locked for 90 days]
   classDef ceo fill:#e8251a,color:#fff,stroke:#e8251a
 ```
 
@@ -52,22 +42,33 @@ many at once. **Agents read compact data packs** and do what only they can: judg
 | Live board | Studio Hub "Factory" panel: queue, workers, sources | real time |
 
 ## Stages, inputs and outputs
-| # | Stage | Who | Output |
+| # | Stage | Who | Output (research/niche/) |
 |---|---|---|---|
-| 1 | Discovery | `niche-discovery` agent + Factory (autocomplete, search) | `research/niche/01-universe.json` (150-300 sub-niches with seed queries) |
-| 2 | Validation | `niche-scorer` script + `niche-validator` agent | `02-scores.json`, `02-top20.md` |
-| 3 | Angle & format | 4 × `angle-analyst` agents in parallel + Factory deep jobs (video stats, transcripts of top openings) | `03-angles/<niche>.md`, `03-top8.md` |
-| 4 | Tournament | `advocate`, `prosecutor`, `judge` agents (+ research-desk llm-council / decision-matrix skills where installed) | `04-tournament.md`, `04-final-pick.md` |
-| 5 | CEO gate | you | approval recorded; niche locked |
+| 1 | Discovery | `niche-discovery` agent | `01-universe.json`: 60-80 niches, seed queries, drill stems |
+| 2 | Scan | Factory + `niche.py score` (no tokens) | `02-scores.md/json` (ranked list, shown on the hub), `03-deepdive-list.json` |
+| 3a | Drill | Factory, `niche.py drill-all` (no tokens) | per niche: ~115 A-Z/why/how suggestions, ~20 sub-niche searches, 80 channels, 15 outlier videos, 25 channel ages |
+| 3b | Deep dive | `niche-deep-dive` agent, one per niche, 3 at a time | `packs/<id>.json` → `dossiers/<id>.md/.json` → `niches.db` |
+| 5 | Shortlist | `niche.py board` + `niche-validator` agent + critic | `05-board.md`, `06-shortlist.md/json` (8 × sub-niche + angle + format) |
+| 6 | Tournament | `advocate`, `prosecutor`, `judge`, policy officer, critic | `04-tournament.md`, `04-final-pick.md` |
+| 7 | CEO gate | you | approval recorded; niche locked |
+
+Every stage resumes: run `/find-niche` again after a stop and it carries on.
+
+### Measurement rules (what the numbers mean)
+- **Outlier** = a long-form video (8+ min) with 3x+ its channel's median views (median of the last 15 long-form uploads).
+- **Small channel** = median under 20K views AND under 100K subscribers (where known). Channels with a median
+  under 500 views are ignored for ratios (too tiny to mean anything).
+- **New channel** = joined YouTube in the last 12 months (the "Joined" date on its About page).
+- Sub-niche searches skip games, songs, movie scenes, kids' content and non-English searches (US/UK audience).
 
 ## The scorecard (same for every niche, every round)
 | Factor | Measured by | Weight |
 |---|---|---|
 | Search demand | autocomplete depth and breadth; vidIQ volume (finalists) | 20 |
 | Engagement | median views/subs of small channels; likes + comments per 1K views | 20 |
-| Small-channel breakouts | # channels with median < 20K views that have a 3x+ video in the last 12 months | 20 |
+| Small-channel breakouts | # small channels (see above) with a 3x+ video | 20 |
 | Saturation (inverse) | top-3 channels' share of views; uploads in last 90 days | 15 |
-| New-channel wins | channels started in last 12 months now with 3x+ hits | 15 |
+| New-channel wins | channels that joined in the last 12 months with 3x+ videos | 15 |
 | Fit for us | faceless, US/UK, producible on our budget, policy-safe | 10 |
 Hard stops: Made-for-Kids risk, AI narrator giving health, finance or legal advice, reused or re-read content as the format.
 

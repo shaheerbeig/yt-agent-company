@@ -2,16 +2,17 @@
 
 _Last updated: 2026-12-15 by product-owner_
 
-## Phase: NICHE FIRST (pipeline v2)
-Old research was deleted at the CEO's request. Start over with `/find-niche` (see docs/architecture/ARCHITECTURE.md).
+## Phase: NICHE FIRST (pipeline v3: 360° deep dive per niche)
+Run `/find-niche`. It resumes from whatever exists in research/niche/.
 
-| Stage | Output | Status |
+| Step | Output | Status |
 |---|---|---|
-| 1 Discovery | research/niche/01-universe.json | not started |
-| 2 Validation → top 20 | 02-scores.md, 02-top20.json, 03-packs/ | not started |
-| 3 Angles & formats → top 8 | 03-angles/*.md, 03-top8.md | not started |
-| 4 Tournament → 1 | 04-tournament.md, 04-final-pick.md | not started |
-| 5 CEO approval | approvals/approved/A-niche.md | waiting |
+| 1 Discovery | 01-universe.json | not started |
+| 2 Scan | 02-scores.md, 03-deepdive-list.json | not started |
+| 3 Drill + deep dives | packs/, dossiers/, niches.db | not started |
+| 5 Shortlist → 8 | 05-board.md, 06-shortlist.md | not started |
+| 6 Tournament → 1 | 04-tournament.md, 04-final-pick.md | not started |
+| 7 CEO approval | approvals/approved/A-niche.md | waiting |
 
 ## How to run (on the CEO's computer)
 Window 1: `python hub/server.py` (open http://localhost:8765)

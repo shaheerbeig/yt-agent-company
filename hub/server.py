@@ -25,6 +25,32 @@ def read_json(rel, default):
         return default
 
 
+def niche_list():
+    """Every scanned niche (02-scores.json), merged with its deep-dive result from niches.db where one exists."""
+    scan = read_json(os.path.join("research", "niche", "02-scores.json"), [])
+    status = read_json(os.path.join("research", "niche", "03-drill-status.json"), {})
+    deep = {}
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        import nichedb
+        deep = {r["id"]: r for r in nichedb.all_niches()}
+    except Exception:
+        pass
+    out = []
+    for r in scan:
+        d = deep.get(r["id"], {})
+        out.append({"id": r["id"], "name": r["name"], "category": r.get("category"), "scan": r.get("score"),
+                    "data_ok": r.get("data_ok"), "drill": status.get(r["id"]), "potential": d.get("potential"),
+                    "verdict": d.get("verdict"), "best_subniche": d.get("best_subniche"), "best_angle": d.get("best_angle"),
+                    "best_format": d.get("best_format"), "search": d.get("search_score"),
+                    "engagement": d.get("engagement_score"), "competition": d.get("competition_score"),
+                    "summary": d.get("summary"), "top_risk": d.get("top_risk"), "n_topics": d.get("n_topics"),
+                    "dossier": f"research/niche/dossiers/{r['id']}.md" if d else None,
+                    "small_breakouts": r.get("small_breakouts"), "outlier_rate": r.get("outlier_rate"),
+                    "top3_share": r.get("top3_share")})
+    return out
+
+
 def events_from(offset=0):
     try:
         with open(EVENTS, "rb") as f:
@@ -99,8 +125,7 @@ class H(BaseHTTPRequestHandler):
             evs, off = events_from(0)
             state = {"agents": read_json("ops/hub/agents.json", {}), "decisions": read_json("ops/hub/decisions.json", {}),
                      "events": evs[-800:], "offset": off, "docs": docs(), "budget": budget()}
-            nf = sorted(f for f in os.listdir(os.path.join(ROOT, "research", "niches")) if f.endswith("-niche-longlist.json")) if os.path.isdir(os.path.join(ROOT, "research", "niches")) else []
-            state["niches"] = read_json(os.path.join("research", "niches", nf[-1]), []) if nf else []
+            state["niches"] = niche_list()
             return self.send(200, json.dumps(state, ensure_ascii=False))
         if u.path == "/api/factory":
             try:

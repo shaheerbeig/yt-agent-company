@@ -14,7 +14,7 @@
    "dept": "Control",
    "milestone": "now",
    "built": true,
-   "role": "Job queue + workers: fetches YouTube data at scale, free"
+   "role": "Job queue + workers: scans and drills every niche, free"
   },
   {
    "id": "niche-discovery",
@@ -22,27 +22,27 @@
    "dept": "Niche",
    "milestone": "now",
    "built": true,
-   "role": "Maps every category on YouTube into 150-300 sub-niches"
+   "role": "Maps every category on YouTube into 60-80 niches"
+  },
+  {
+   "id": "niche-deep-dive",
+   "name": "3 \u00b7 Niche Deep Dive",
+   "dept": "Niche",
+   "milestone": "now",
+   "built": true,
+   "role": "One per niche: sub-niches, angles, formats, topics, verdict \u2192 niche database"
   },
   {
    "id": "niche-validator",
-   "name": "2 \u00b7 Niche Validator",
+   "name": "5 \u00b7 Niche Validator",
    "dept": "Niche",
    "milestone": "now",
    "built": true,
-   "role": "Scores with data + mentor patterns, picks the top 20"
-  },
-  {
-   "id": "angle-analyst",
-   "name": "3 \u00b7 Angle & Format Analysts",
-   "dept": "Niche",
-   "milestone": "now",
-   "built": true,
-   "role": "What angle, format, titles and scripts work per niche; why people engage"
+   "role": "Stress-tests the dossiers, picks 8 finalists"
   },
   {
    "id": "advocate",
-   "name": "4 \u00b7 Advocates",
+   "name": "6 \u00b7 Advocates",
    "dept": "Tournament",
    "milestone": "now",
    "built": true,
@@ -50,7 +50,7 @@
   },
   {
    "id": "prosecutor",
-   "name": "4 \u00b7 Prosecutors",
+   "name": "6 \u00b7 Prosecutors",
    "dept": "Tournament",
    "milestone": "now",
    "built": true,
@@ -58,7 +58,7 @@
   },
   {
    "id": "judge",
-   "name": "4 \u00b7 Judge",
+   "name": "6 \u00b7 Judge",
    "dept": "Tournament",
    "milestone": "now",
    "built": true,
@@ -101,21 +101,26 @@
   },
   {
    "id": "N2",
-   "name": "Validation \u2192 top 20",
+   "name": "Scan \u2192 ranked list",
    "status": "planned"
   },
   {
    "id": "N3",
-   "name": "Angles & formats \u2192 top 8",
+   "name": "Deep dive every niche",
    "status": "planned"
   },
   {
    "id": "N4",
-   "name": "Tournament \u2192 1",
+   "name": "Shortlist \u2192 8",
    "status": "planned"
   },
   {
    "id": "N5",
+   "name": "Tournament \u2192 1",
+   "status": "planned"
+  },
+  {
+   "id": "N6",
    "name": "Your approval",
    "status": "planned"
   }

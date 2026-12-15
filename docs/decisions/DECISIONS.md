@@ -28,3 +28,11 @@ cache. Scripts collect data (free, parallel); agents only analyse. Still no prox
 
 ## D17 · Tournament instead of open-ended debate (2026-12-15) · PROPOSED by PO, CEO invited disagreement
 Fixed scorecard, eliminating rounds, max 3 rounds, so agents can't drift into polite agreement or argue forever.
+
+## D18 · 360° deep dive per niche, stored in a niche database (2026-12-15) · DECIDED by CEO
+Every niche with enough data gets its own investigation: the Factory drills it (A-Z search suggestions, sub-niche
+searches, channels, outlier videos, channel ages) for free, then one deep-dive agent writes a dossier (sub-niches,
+angles, formats, 30+ topics, the three must-haves, risks, verdict) that is stored in research/niche/niches.db. The
+validator and tournament then work from all dossiers. Replaces the v2 "top 20 → angle analysts" step.
+Fixes found while testing: "new channel" now means joined in the last 12 months (v2 wrongly read the newest upload);
+"small channel" also needs under 100K subscribers; non-English and junk searches are filtered out.

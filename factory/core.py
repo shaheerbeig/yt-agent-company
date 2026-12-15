@@ -2,7 +2,7 @@
 
 All state lives in ops/factory.db so many worker processes can share it safely (WAL mode).
 """
-import json, os, sqlite3, time
+import random, json, os, sqlite3, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.environ.get("FACTORY_DB") or os.path.join(ROOT, "ops", "factory.db")
@@ -36,9 +36,17 @@ def connect():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     con = sqlite3.connect(DB_PATH, timeout=30, isolation_level=None)
     con.row_factory = sqlite3.Row
-    con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA busy_timeout=30000")
-    con.executescript(SCHEMA)
+    for i in range(60):  # several processes may open a brand-new database at once
+        try:
+            if con.execute("PRAGMA journal_mode").fetchone()[0].lower() != "wal":
+                con.execute("PRAGMA journal_mode=WAL")
+            con.executescript(SCHEMA)
+            break
+        except sqlite3.OperationalError as e:
+            if "locked" not in str(e) or i == 59:
+                raise
+            time.sleep(0.25 + random.random() * 0.25)
     return con
 
 

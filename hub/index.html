@@ -113,9 +113,9 @@ a{color:var(--blue)}
 <div class="lower">
   <section class="panel"><h2>Documents the agents wrote <button id="refreshDocs" type="button">Refresh</button></h2><div class="docs" id="docs"></div>
     <h2 style="margin-top:18px">Credits this month</h2><div id="budget"></div></section>
-  <section class="panel"><h2>Niche candidates <span id="nCount"></span></h2>
-    <div class="filters"><button id="nTop" class="on" type="button">Top 10</button><button id="nBlue" type="button">Blue ocean</button><button id="nAll" type="button">All</button></div>
-    <div class="scroll"><table><thead><tr><th>Niche</th><th>Score</th><th>RPM est.</th></tr></thead><tbody id="nb"></tbody></table></div></section>
+  <section class="panel"><h2>Niches <span id="nCount"></span></h2>
+    <div class="filters"><button id="nTop" class="on" type="button">Deep-dived</button><button id="nBlue" type="button">Strong</button><button id="nAll" type="button">All scanned</button></div>
+    <div class="scroll"><table><thead><tr><th>Niche</th><th>Scan</th><th>Deep dive</th></tr></thead><tbody id="nb"></tbody></table></div></section>
 </div>
 <dialog id="dlg"><header><h3 id="dlgT"></h3><button type="button" id="dlgX">Close</button></header><div class="body" id="dlgB"></div></dialog>
 <script>
@@ -173,9 +173,12 @@ function renderLower() {
   const asks = (S.decisions.waiting_on_ceo || []).filter(x => x.status === 'ready');
   $('#ask').classList.toggle('show', asks.length > 0);
   $('#ask').textContent = asks.map(x => 'Your decision: ' + x.title + '. ' + x.detail).join('  ·  ');
-  const r = S.niches.filter(n => nmode === 'all' || (nmode === 'top' ? n.top10 : n.blue_ocean)).sort((a,b) => b.total - a.total);
-  $('#nCount').textContent = S.niches.length ? S.niches.length + ' found' : '';
-  $('#nb').innerHTML = r.map(n => `<tr data-n="${esc(n.id)}"><td><b>${esc(n.name)}</b><br><small style="color:var(--mute)">${esc(n.one_liner || '')}</small></td><td class="n">${esc(n.total)}</td><td><small>${esc(String(n.rpm_estimate_usd || '').slice(0, 60))}</small></td></tr>`).join('') || '<tr><td colspan="3" class="empty">No niches yet.</td></tr>';
+  const pick = n => nmode === 'all' ? true : nmode === 'top' ? n.potential != null : n.verdict === 'strong';
+  const r = S.niches.filter(pick).sort((a,b) => (b.potential ?? -1) - (a.potential ?? -1) || (b.scan ?? 0) - (a.scan ?? 0));
+  const dd = S.niches.filter(n => n.potential != null).length;
+  $('#nCount').textContent = S.niches.length ? `${S.niches.length} scanned · ${dd} deep-dived` : '';
+  const vc = {strong:'#36d07f', maybe:'#f5c542', weak:'#8e979f', reject:'#ff3b2f'};
+  $('#nb').innerHTML = r.map(n => `<tr data-n="${esc(n.id)}"><td><b>${esc(n.name)}</b><br><small style="color:var(--mute)">${esc(n.best_subniche ? n.best_subniche + ' · ' + (n.best_angle || '') : (n.category || ''))}</small></td><td class="n">${esc(n.scan ?? '')}</td><td>${n.potential != null ? `<b style="color:${vc[n.verdict] || '#fff'}">${esc(n.verdict)}</b> ${esc(n.potential)}` : `<small style="color:var(--mute)">${esc(n.drill || (n.data_ok ? 'queued' : 'thin data'))}</small>`}</td></tr>`).join('') || `<tr><td colspan="3" class="empty">${nmode === 'all' ? 'No niches scanned yet.' : 'No deep dives yet. Try "All scanned".'}</td></tr>`;
 }
 function open(title, html) { $('#dlgT').textContent = title; $('#dlgB').innerHTML = html; $('#dlg').showModal(); }
 $('#dlgX').onclick = () => $('#dlg').close();
@@ -185,10 +188,8 @@ document.addEventListener('click', async e => {
   const a = e.target.closest('.agent'); if (a) { filter = a.dataset.id; renderFilters(); renderTerm(); $('#term').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
   const d = e.target.closest('[data-doc]'); if (d) { const r = await fetch('/api/doc?path=' + encodeURIComponent(d.dataset.doc)); open(d.dataset.doc, `<pre>${esc(r.ok ? await r.text() : 'Could not open.')}</pre>`); return; }
   const n = e.target.closest('[data-n]'); if (n) { const x = S.niches.find(v => v.id === n.dataset.n); if (!x) return;
-    const safe = u => /^https:\/\//.test(u || '') ? u : '';
-    open(x.name, `<p>${esc(x.one_liner || '')}</p><p style="color:var(--mute)">${Object.entries(x.scores || {}).map(([k,v]) => esc(k) + ' ' + esc(v)).join(' · ')} · total ${esc(x.total)}/40</p><p><b>RPM:</b> ${esc(x.rpm_estimate_usd || '')}</p>` +
-      (x.proof_channels?.length ? '<h3>Proof channels</h3><ul>' + x.proof_channels.map(c => `<li>${safe(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)} ${c.subs ? '· ' + esc(c.subs) : ''} ${c.note ? '· ' + esc(c.note) : ''}</li>`).join('') + '</ul>' : '') +
-      (x.example_ideas?.length ? '<h3>Example videos</h3><ul>' + x.example_ideas.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '') + (x.main_risk ? `<p><b>Main risk:</b> ${esc(x.main_risk)}</p>` : '')); }
+    if (x.dossier) { const r = await fetch('/api/doc?path=' + encodeURIComponent(x.dossier)); if (r.ok) { open(x.name, `<pre>${esc(await r.text())}</pre>`); return; } }
+    open(x.name, `<p>Scan score <b>${esc(x.scan)}</b> · small-channel breakouts ${esc(x.small_breakouts)} · outlier rate ${esc(x.outlier_rate)} · top-3 share ${esc(x.top3_share)}</p><p style="color:var(--mute)">Deep dive: ${esc(x.drill || (x.data_ok ? 'waiting' : 'not enough data to dig'))}</p>`); }
 });
 for (const [id, m] of [['#nTop','top'],['#nBlue','blue'],['#nAll','all']]) $(id).onclick = () => { nmode = m; for (const b of ['#nTop','#nBlue','#nAll']) $(b).classList.toggle('on', b === id); renderLower(); };
 const FC = {done:'#36d07f', running:'#5ab0ff', queued:'#8e979f', failed:'#ff3b2f'};
