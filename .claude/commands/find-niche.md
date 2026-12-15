@@ -26,6 +26,7 @@ from whatever already exists in research/niche/ (skip any stage whose output fil
    - the runner-up
    Put it in ops/hub/decisions.json with status "ready". When the CEO answers, record it with
    `python ops/record_approval.py --id A-niche --gate niche --decision approved --quote "<CEO's words>"`.
-Throughout: log plain-English steps to ops/hub/events.jsonl, update ops/STATE.md after each stage, and commit and
-push to main after each stage.
+Throughout: log plain-English steps to ops/hub/events.jsonl, and update ops/STATE.md after each stage.
+Everything stays on this computer (files in research/niche/, shown live on the hub). Do not commit or push during
+the run; git is not part of the decision.
 $ARGUMENTS
