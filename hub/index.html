@@ -48,7 +48,16 @@ button.on{background:var(--ink);color:var(--bg)}
 .empty{color:var(--mute);padding:24px;text-align:center}
 .term{font:12.5px/1.55 "JetBrains Mono",ui-monospace,monospace;background:#0a0b0c;border-radius:10px;padding:10px;height:calc(100vh - 210px);min-height:360px;overflow:auto}
 .term div{padding:2px 0;border-bottom:1px solid #15181a;white-space:pre-wrap;overflow-wrap:anywhere}
-.term .t{color:#5d666e}.term .a{color:var(--blue)}.term .done{color:#cfd6dc}.term .running{color:var(--run)}.term .error{color:var(--red)}.term .step{color:var(--wait)}
+.term .t{color:#5d666e}.term .a{color:var(--blue)}
+.band-f{padding:0 max(2vw,16px) 14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.sub{font-size:13px;color:var(--mute);margin-bottom:6px}
+.qbar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin-bottom:10px}
+.qbar i{display:block;height:100%}
+.small-list{display:grid;gap:4px;font-size:13px}
+.small-list div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.st-up{color:var(--run)}.st-degraded{color:var(--wait)}.st-down{color:var(--red)}.term .done{color:#cfd6dc}.term .running{color:var(--run)}.term .error{color:var(--red)}.term .step{color:var(--wait)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;padding:0 max(2vw,16px) 24px}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
@@ -68,6 +77,15 @@ dialog .body{padding:16px;overflow:auto;max-height:calc(88vh - 60px)}
 dialog pre{white-space:pre-wrap;font:13px/1.6 "JetBrains Mono",monospace;margin:0}
 dialog img{width:100%;border-radius:8px}
 a{color:var(--blue)}
+.band-f{padding:0 max(2vw,16px) 14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.sub{font-size:13px;color:var(--mute);margin-bottom:6px}
+.qbar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin-bottom:10px}
+.qbar i{display:block;height:100%}
+.small-list{display:grid;gap:4px;font-size:13px}
+.small-list div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.st-up{color:var(--run)}.st-degraded{color:var(--wait)}.st-down{color:var(--red)}
 </style>
 </head>
 <body>
@@ -86,6 +104,12 @@ a{color:var(--blue)}
     <div class="filters" id="filters"></div>
     <div class="term" id="term" aria-live="polite"></div></section>
 </main>
+<section class="band-f"><div class="panel"><h2>Factory: data engine <span id="fSup"></span></h2>
+  <div class="fgrid">
+    <div><div class="qbar" id="qbar"></div><div id="fStages" class="small-list"></div></div>
+    <div><h3 class="sub">Workers</h3><div id="fWorkers" class="small-list"></div></div>
+    <div><h3 class="sub">Sources</h3><div id="fSources" class="small-list"></div></div>
+  </div></div></section>
 <div class="lower">
   <section class="panel"><h2>Documents the agents wrote <button id="refreshDocs" type="button">Refresh</button></h2><div class="docs" id="docs"></div>
     <h2 style="margin-top:18px">Credits this month</h2><div id="budget"></div></section>
@@ -167,6 +191,18 @@ document.addEventListener('click', async e => {
       (x.example_ideas?.length ? '<h3>Example videos</h3><ul>' + x.example_ideas.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : '') + (x.main_risk ? `<p><b>Main risk:</b> ${esc(x.main_risk)}</p>` : '')); }
 });
 for (const [id, m] of [['#nTop','top'],['#nBlue','blue'],['#nAll','all']]) $(id).onclick = () => { nmode = m; for (const b of ['#nTop','#nBlue','#nAll']) $(b).classList.toggle('on', b === id); renderLower(); };
+const FC = {done:'#36d07f', running:'#5ab0ff', queued:'#8e979f', failed:'#ff3b2f'};
+async function factory() {
+  let f; try { f = await (await fetch('/api/factory')).json(); } catch { return; }
+  if (f.error) { $('#fSup').textContent = 'not started'; return; }
+  const t = f.totals || {}, tot = Object.values(t).reduce((a,b) => a + b, 0);
+  const sup = f.supervisor, alive = sup && Date.now()/1000 - sup.beat < 10;
+  $('#fSup').textContent = alive ? `running · ${sup.workers} workers (autoscale ${sup.min}-${sup.max})` : 'stopped (start: python -m factory run)';
+  $('#qbar').innerHTML = tot ? ['done','running','queued','failed'].map(k => t[k] ? `<i title="${k}: ${t[k]}" style="width:${t[k]/tot*100}%;background:${FC[k]}"></i>` : '').join('') : '';
+  $('#fStages').innerHTML = Object.entries(f.by_stage || {}).map(([st, c]) => `<div><span>${esc(st)}</span><span>${esc(c.done || 0)} done · ${esc(c.queued || 0)} waiting · ${esc(c.running || 0)} running${c.failed ? ' · ' + esc(c.failed) + ' failed' : ''}</span></div>`).join('') || '<div><span class="mute">No jobs yet</span></div>';
+  $('#fWorkers').innerHTML = (f.workers || []).map(w => `<div><span>${esc(w.id)} ${w.alive ? '' : '(not responding)'}</span><span>${esc(w.state === 'busy' ? w.job_label : 'idle')} · ${esc(w.done)} done</span></div>`).join('') || '<div><span class="mute">No workers</span></div>';
+  $('#fSources').innerHTML = (f.sources || []).map(s => `<div><span>${esc(s.label)}</span><span class="st-${esc(s.state)}">${esc(s.state)} · ${esc(s.ok)} ok${s.errors ? ' · ' + esc(s.errors) + ' errors' : ''}${s.daily_units ? ' · ' + esc(s.used_today) + '/' + esc(s.daily_units) + ' today' : ''}</span></div>`).join('');
+}
 const refreshDocs = async () => { try { const r = await (await fetch('/api/docs')).json(); S.docs = r.docs; S.budget = r.budget; S.decisions = r.decisions; renderLower(); } catch {} };
 $('#refreshDocs').onclick = refreshDocs;
 
@@ -186,6 +222,7 @@ function connect(offset) {
   renderAgents(); renderFilters(); renderTerm(); renderShots(); renderLower();
   connect(S.offset);
   setInterval(renderAgents, 15000); setInterval(refreshDocs, 60000);
+  factory(); setInterval(factory, 2000);
 })();
 }
 </script>

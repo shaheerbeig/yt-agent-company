@@ -1,0 +1,6 @@
+{
+  "youtube": {"label": "YouTube pages (search, channel lists)", "rate_per_sec": 1.5, "burst": 4, "max_concurrency": 5},
+  "youtube_full": {"label": "YouTube video & channel details", "rate_per_sec": 0.5, "burst": 2, "max_concurrency": 2},
+  "autocomplete": {"label": "YouTube search suggestions", "rate_per_sec": 3.0, "burst": 6, "max_concurrency": 4},
+  "yt_api": {"label": "YouTube Data API (needs key)", "rate_per_sec": 2.0, "burst": 5, "max_concurrency": 2, "daily_units": 9000}
+}

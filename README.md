@@ -43,3 +43,12 @@ Every worker has a separate critic. Agents never grade their own work.
 | `approvals/` | Items waiting for or given CEO approval |
 | `lessons/` | One lessons file per agent, built from CEO feedback |
 | `tools/` | In-house tools (scripts for FFmpeg, transcripts, etc.) |
+
+
+## Niche pipeline v2 (2026-12-15)
+- `factory/`: data engine (job queue, workers, autoscaler, rate limits, health, cache). `python -m factory run`
+- `pipeline/niche.py`: turns agent output into Factory jobs and Factory results into scores and data packs
+- `research/niche/`: stage outputs (01 universe → 02 scores and top 20 → 03 angles → 04 tournament and final pick)
+- `.claude/agents/`: niche-discovery, niche-validator, angle-analyst, advocate, prosecutor, judge, critic, policy-officer
+- `.claude/commands/find-niche.md`: run the whole thing with `/find-niche`
+- `hub/`: live control room (`python hub/server.py`), including the Factory panel

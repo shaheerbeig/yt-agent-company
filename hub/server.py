@@ -102,6 +102,20 @@ class H(BaseHTTPRequestHandler):
             nf = sorted(f for f in os.listdir(os.path.join(ROOT, "research", "niches")) if f.endswith("-niche-longlist.json")) if os.path.isdir(os.path.join(ROOT, "research", "niches")) else []
             state["niches"] = read_json(os.path.join("research", "niches", nf[-1]), []) if nf else []
             return self.send(200, json.dumps(state, ensure_ascii=False))
+        if u.path == "/api/factory":
+            try:
+                sys.path.insert(0, ROOT)
+                from factory import core as fcore
+                con = fcore.connect()
+                st = fcore.status(con)
+                con.close()
+                st["by_stage"] = {}
+                for r in st.pop("by"):
+                    d = st["by_stage"].setdefault(r["stage"], {})
+                    d[r["status"]] = d.get(r["status"], 0) + r["n"]
+                return self.send(200, json.dumps(st, default=str))
+            except Exception as e:  # factory not set up yet
+                return self.send(200, json.dumps({"error": str(e)}))
         if u.path == "/api/docs":
             return self.send(200, json.dumps({"docs": docs(), "budget": budget(), "decisions": read_json("ops/hub/decisions.json", {})}))
         if u.path == "/api/doc":

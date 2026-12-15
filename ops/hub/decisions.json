@@ -1,11 +1,1 @@
-{
- "waiting_on_ceo": [
-  {
-   "id": "D-niche-pick",
-   "gate": "Niche",
-   "title": "Pick the niche",
-   "status": "ready",
-   "detail": "Validation done. Recommended: one channel combining Forgotten everyday America + Dead car brands + Brand rise-and-fall. Answer in Claude."
-  }
- ]
-}
+{"waiting_on_ceo": []}

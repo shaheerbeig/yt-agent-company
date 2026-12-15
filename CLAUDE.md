@@ -43,7 +43,7 @@ US/UK audience, run by a team of AI agents with the owner (CEO) approving key ou
 - **Tests:** `python3 evals/hooks/test_studio_guard.py` must pass before pushing hook changes.
 
 ## The CEO's mentor knowledge base = tips and tricks, not law
-Use `knowledge-base/playbooks/mentor-kb/` and `niche-rules.md` for methods (outlier-first
+Use `knowledge-base/playbooks/mentor-kb/` for methods (outlier-first
 discovery, validation checks, title/hook craft). Use judgment where they don't fit us. Context: 90-day niche lock
 (5 Dec 2026 – 5 Mar 2027), budget PKR 5-10k/month, CEO time 2-3 h weekdays / 4-5 h weekends,
 YPP bar 8,000 watch hours from 1 Feb 2027, long-form ≥ 8 min, outlier bar 3× channel median.
@@ -51,6 +51,7 @@ YPP bar 8,000 watch hours from 1 Feb 2027, long-form ≥ 8 min, outlier bar 3× 
 ## Where things are
 See `README.md` for the folder map and `docs/decisions/DECISIONS.md` for decisions made so far.
 
-## Status
-Niche selection (gate 1). See `ops/STATE.md`. Production style (archival / illustrated / AI) is decided AFTER the niche
-and sub-niche are chosen.
+## Status: NICHE FIRST
+Only the niche pipeline runs now (`/find-niche`, see docs/architecture/ARCHITECTURE.md). Data is collected by the
+Factory (`python -m factory run`), never by spending agent tokens on scraping. Script, production and packaging are
+paused until the CEO approves the niche. No proxies or account rotation, ever (D13).

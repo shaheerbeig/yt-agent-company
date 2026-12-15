@@ -1,34 +1,20 @@
-{"ts": "2026-12-14T15:00:00Z", "agent": "product-owner", "status": "done", "msg": "Connected vidIQ (150 credits) and TubeAlfred; checked both", "approx_time": true}
-{"ts": "2026-12-14T17:30:00Z", "agent": "product-owner", "status": "done", "msg": "Built the guard: no self-approval, no publishing or paid generation without your yes, credit caps", "approx_time": true}
-{"ts": "2026-12-14T17:50:00Z", "agent": "product-owner", "status": "done", "msg": "Guard tests 18/18; a live agent tried to approve itself twice and was blocked", "approx_time": true}
-{"ts": "2026-12-14T18:20:00Z", "agent": "critic", "status": "done", "msg": "Reviewed the niche rulebook: FIX, 2.5/5 (rules too rigid, unmeasurable parts)", "approx_time": true}
-{"ts": "2026-12-14T18:50:00Z", "agent": "product-owner", "status": "done", "msg": "Switched approvals to chat (no PRs); mentor KB now used as tips, not law; 21/21 tests", "approx_time": true}
-{"ts":"2026-12-14T18:55:50Z","agent":"niche-scout","status":"running","msg":"started niche scouting run"}
-{"ts":"2026-12-14T18:56:17Z","agent":"niche-scout","status":"running","msg":"context read; vidIQ balance 150 (cap for run 40); brainstorm done (55 candidate niches across 16 categories)"}
-{"ts":"2026-12-14T18:57:24Z","agent":"niche-scout","status":"running","msg":"vidIQ checks 4/8 done (psychology, stickman what-if, industrial disasters, business collapse) - 20 credits used"}
-{"ts":"2026-12-14T18:57:38Z","agent":"niche-scout","status":"running","msg":"vidIQ checks 8/8 done (+survival stories, aviation, heists/cons, cold war) - 40/40 credits used; now free web verification"}
-{"ts":"2026-12-14T19:00:07Z","agent":"niche-scout","status":"running","msg":"researched 22/52 niches (vidIQ + YouTube search + median/outlier checks on 20 channels)"}
-{"ts":"2026-12-14T19:00:58Z","agent":"niche-scout","status":"running","msg":"researched 38/52 niches; ~50 channels checked for median vs best video"}
-{"ts":"2026-12-14T19:03:05Z","agent":"niche-scout","status":"running","msg":"researched 55/55 niches; RPM sources collected (vidIQ niche pages); scoring and writing report"}
-{"ts":"2026-12-14T19:06:47Z","agent":"niche-scout","status":"running","msg":"report written: research/niches/2026-12-14-niche-longlist.md + .json (55 niches, top 10, 7 blue-ocean)"}
-{"ts":"2026-12-14T19:06:47Z","agent":"niche-scout","status":"done","msg":"niche longlist done; top pick Rise-and-fall of forgotten US/UK brands (37/40); vidIQ 40/40 credits used"}
-{"ts":"2026-12-14T19:07:55Z","agent":"niche-validator","status":"running","msg":"Started checking 7 shortlisted niches against live YouTube search data"}
-{"ts": "2026-12-14T19:11:19Z", "agent": "niche-validator", "status": "running", "msg": "Rise-and-fall brands: 13 small channels broke out (3x+), 5 of 7 top hits from 2026, but big channels take 87% of views. GO"}
-{"ts": "2026-12-14T19:11:20Z", "agent": "niche-validator", "status": "running", "msg": "1950s-80s everyday America: strongest data, 26 small channels with 3x+ hits, big channels only 12% of views. GO"}
-{"ts": "2026-12-14T19:11:21Z", "agent": "niche-validator", "status": "running", "msg": "True survival stories: hits mostly TV re-uploads and movies; only 10 real small-channel breakouts. MAYBE"}
-{"ts": "2026-12-14T19:11:23Z", "agent": "niche-validator", "status": "running", "msg": "Industrial disasters: 9 small-channel breakouts; leaders own the classic cases; low search volume. MAYBE"}
-{"ts": "2026-12-14T19:11:24Z", "agent": "niche-validator", "status": "running", "msg": "Dead car brands: 19 small channels with 3x+ hits, recent (Pontiac 197x, Saturn 59x). GO"}
-{"ts": "2026-12-14T19:11:25Z", "agent": "niche-validator", "status": "running", "msg": "Cold War: hits are mostly long re-uploaded compilations; vidIQ shows spy/secrets searches down ~48%. MAYBE"}
-{"ts": "2026-12-14T19:11:26Z", "agent": "niche-validator", "status": "running", "msg": "Stickman psychology: huge numbers but clone farms, mostly PK/IN searchers, policy risk. NO"}
-{"ts":"2026-12-14T19:13:31Z","agent":"niche-validator","status":"done","msg":"Validation done. Top 3: everyday America 50s-80s, dead car brands, brand rise-and-fall (all GO). vidIQ 35 credits used"}
-{"ts":"2026-12-14T19:14:17Z","agent":"niche-validator","kind":"browse","status":"running","msg":"Opening https://www.youtube.com/results?search_query=what+happened+to+pontiac","url":"https://www.youtube.com/results?search_query=what+happened+to+pontiac"}
-{"ts":"2026-12-14T19:14:22Z","agent":"niche-validator","kind":"browse","status":"done","msg":"Looked at: what happened to pontiac - YouTube","url":"https://www.youtube.com/results?search_query=what+happened+to+pontiac","shot":"20261214T191422-niche-validator.png"}
-{"ts": "2026-12-14T19:14:22Z", "agent": "outlier-analyst", "status": "running", "kind": "step", "msg": "Watching https://www.youtube.com/watch?v=5Ne5WQCcJfs", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs"}
-{"ts": "2026-12-14T19:14:24Z", "agent": "outlier-analyst", "status": "error", "kind": "step", "msg": "Could not read https://www.youtube.com/watch?v=5Ne5WQCcJfs"}
-{"ts": "2026-12-14T19:14:43Z", "agent": "outlier-analyst", "status": "running", "kind": "step", "msg": "Watching https://www.youtube.com/watch?v=5Ne5WQCcJfs", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs"}
-{"ts": "2026-12-14T19:14:45Z", "agent": "outlier-analyst", "status": "running", "kind": "frame", "msg": "thumbnail of '100 Forgotten Memories of Life in 1970s Britain'", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs", "shot": "20261214T191445-outlier-analyst-174.jpg"}
-{"ts": "2026-12-14T19:14:45Z", "agent": "outlier-analyst", "status": "running", "kind": "frame", "msg": "25% of '100 Forgotten Memories of Life in 1970s Britain'", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs", "shot": "20261214T191445-outlier-analyst-327.jpg"}
-{"ts": "2026-12-14T19:14:45Z", "agent": "outlier-analyst", "status": "running", "kind": "frame", "msg": "50% of '100 Forgotten Memories of Life in 1970s Britain'", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs", "shot": "20261214T191445-outlier-analyst-459.jpg"}
-{"ts": "2026-12-14T19:14:45Z", "agent": "outlier-analyst", "status": "running", "kind": "frame", "msg": "75% of '100 Forgotten Memories of Life in 1970s Britain'", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs", "shot": "20261214T191445-outlier-analyst-662.jpg"}
-{"ts": "2026-12-14T19:14:45Z", "agent": "outlier-analyst", "status": "done", "kind": "step", "msg": "Looked at '100 Forgotten Memories of Life in 1970s Britain' (limited mode: no transcript from this server)", "url": "https://www.youtube.com/watch?v=5Ne5WQCcJfs"}
-{"ts":"2026-12-14T19:14:53Z","agent":"product-owner","status":"running","kind":"step","msg":"Local Studio Hub tested end to end: browser, video frames and live feed"}
+{"ts": "2026-12-15T12:38:42Z", "agent": "niche-discovery", "status": "running", "kind": "step", "msg": "Queued 14 discovery jobs for 3 niches"}
+{"ts": "2026-12-15T12:38:42Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory started (workers 1-4)"}
+{"ts": "2026-12-15T12:38:42Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 0 done, 14 waiting, 0 running, 0 failed · 4 workers"}
+{"ts": "2026-12-15T12:38:46Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Put 1 unfinished job(s) back in the queue"}
+{"ts": "2026-12-15T12:38:48Z", "agent": "factory", "status": "done", "kind": "factory", "msg": "Factory idle: 14 done, 0 waiting, 0 running, 0 failed · 1 workers"}
+{"ts": "2026-12-15T12:38:48Z", "agent": "factory", "status": "done", "kind": "factory", "msg": "Factory stopped"}
+{"ts": "2026-12-15T12:38:48Z", "agent": "niche-validator", "status": "running", "kind": "step", "msg": "Queued 112 channel checks (112 channels found in search)"}
+{"ts": "2026-12-15T12:38:48Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory started (workers 1-6)"}
+{"ts": "2026-12-15T12:38:48Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 14 done, 112 waiting, 0 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:39:04Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 31 done, 91 waiting, 4 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:39:20Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 47 done, 75 waiting, 4 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:39:36Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 63 done, 59 waiting, 4 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:39:52Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 79 done, 43 waiting, 4 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:40:08Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 95 done, 27 waiting, 4 running, 0 failed · 6 workers"}
+{"ts": "2026-12-15T12:40:22Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Put 1 unfinished job(s) back in the queue"}
+{"ts": "2026-12-15T12:40:24Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Factory: 111 done, 11 waiting, 4 running, 0 failed · 4 workers"}
+{"ts": "2026-12-15T12:40:26Z", "agent": "factory", "status": "running", "kind": "factory", "msg": "Put 1 unfinished job(s) back in the queue"}
+{"ts": "2026-12-15T12:40:40Z", "agent": "factory", "status": "done", "kind": "factory", "msg": "Factory idle: 126 done, 0 waiting, 0 running, 0 failed · 1 workers"}
+{"ts": "2026-12-15T12:40:40Z", "agent": "factory", "status": "done", "kind": "factory", "msg": "Factory stopped"}
+{"ts": "2026-12-15T12:40:40Z", "agent": "niche-validator", "status": "done", "kind": "step", "msg": "Scored 3 niches; #1 Collapse of royal dynasties (60.8)"}
